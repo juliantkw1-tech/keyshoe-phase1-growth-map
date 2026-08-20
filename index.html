@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keyshoe Phase 1 Growth Map</title>
+  <style>
+    :root {
+      --bg: #f7f3ec;
+      --paper: #fffaf2;
+      --ink: #1d1b18;
+      --muted: #6f6254;
+      --line: #ddcdb8;
+      --accent: #9b6b35;
+      --accent-dark: #5e3b1f;
+      --soft: #eee2d1;
+      --green: #2e6f55;
+      --blue: #314b7a;
+      --shadow: 0 18px 45px rgba(57, 39, 20, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(155,107,53,.16), transparent 34rem),
+        linear-gradient(135deg, #f8f1e7 0%, #fffaf2 50%, #efe0cc 100%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .page { max-width: 1220px; margin: 0 auto; padding: 28px; }
+    .hero {
+      border: 1px solid rgba(155,107,53,.2);
+      background: rgba(255,250,242,.86);
+      box-shadow: var(--shadow);
+      border-radius: 34px;
+      padding: 34px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::after {
+      content: "PHASE 1";
+      position: absolute;
+      right: -12px;
+      top: 8px;
+      font-weight: 900;
+      font-size: clamp(64px, 12vw, 170px);
+      letter-spacing: -.08em;
+      color: rgba(155,107,53,.08);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--accent-dark);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 78px);
+      line-height: .95;
+      letter-spacing: -.055em;
+      margin: 20px 0 18px;
+      max-width: 880px;
+    }
+    .hero p.lead {
+      font-size: clamp(18px, 2vw, 24px);
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0 0 26px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .meta {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .meta span { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+    .meta strong { display: block; font-size: 18px; margin-top: 4px; }
+
+    section {
+      margin-top: 28px;
+      background: rgba(255,250,242,.74);
+      border: 1px solid rgba(155,107,53,.18);
+      border-radius: 30px;
+      box-shadow: 0 10px 30px rgba(57,39,20,.07);
+      padding: 28px;
+    }
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -.04em;
+    }
+    .section-title p { margin: 0; max-width: 520px; color: var(--muted); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(110px, 1fr));
+      gap: 10px;
+      align-items: stretch;
+    }
+    .node {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px 12px;
+      min-height: 100px;
+    }
+    .node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-size: 20px;
+      z-index: 2;
+    }
+    .node span {
+      display: inline-flex;
+      width: 30px; height: 30px;
+      align-items: center; justify-content: center;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .node strong { display: block; font-size: 14px; line-height: 1.2; }
+    .node small { display: block; color: var(--muted); margin-top: 6px; }
+
+    .loop {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .loop-svg {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 16px;
+      min-height: 380px;
+    }
+    .loop-list {
+      display: grid;
+      gap: 12px;
+    }
+    .loop-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .loop-item strong { color: var(--accent-dark); }
+
+    .weeks {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .week-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .week-card span {
+      color: var(--accent);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+    }
+    .week-card h3 { margin: 8px 0; font-size: 20px; }
+    .week-card p { margin: 0; color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .day-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .day-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 30px rgba(57,39,20,.11);
+    }
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .day-num {
+      font-weight: 900;
+      color: #fff;
+      background: var(--accent-dark);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 13px;
+    }
+    .status {
+      color: var(--green);
+      background: rgba(46,111,85,.1);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .day-card h3 { margin: 0 0 12px; font-size: 20px; letter-spacing: -.02em; }
+    .day-card p { margin: 8px 0; color: var(--muted); }
+    .day-card strong { color: var(--ink); }
+    .day-card .next {
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+
+    .priority-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .priority {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+    }
+    .priority h3 { margin: 0 0 8px; }
+    .priority ul { margin: 0; padding-left: 20px; color: var(--muted); }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 34px 0 10px;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 16px 0;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,250,242,.94);
+      box-shadow: 0 8px 24px rgba(57,39,20,.1);
+      backdrop-filter: blur(10px);
+    }
+    .button-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ui-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: #fff;
+      color: var(--accent-dark);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, color .15s ease;
+    }
+    .ui-button:hover { transform: translateY(-1px); }
+    .ui-button[aria-pressed="true"] { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .card-toggle { padding: 6px 10px; font-size: 12px; }
+    .day-card.is-collapsed > :not(.day-top) { display: none; }
+    .day-card[hidden] { display: none; }
+
+    @media (max-width: 980px) {
+      .meta-grid, .weeks, .priority-grid { grid-template-columns: repeat(2, 1fr); }
+      .flow { grid-template-columns: repeat(2, 1fr); }
+      .node:not(:last-child)::after { display: none; }
+      .loop { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 16px; }
+      .hero, section { padding: 20px; border-radius: 24px; }
+      .meta-grid, .weeks, .priority-grid, .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="toolbar" aria-label="Page controls">
+      <div class="button-group" aria-label="Language">
+        <button class="ui-button language-button" type="button" data-lang="th" aria-pressed="true">TH</button>
+        <button class="ui-button language-button" type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="button-group week-filters" aria-label="Filter sessions">
+        <button class="ui-button week-button" type="button" data-week-filter="all" aria-pressed="true">ทั้งหมด</button>
+        <button class="ui-button week-button" type="button" data-week-filter="1" aria-pressed="false">สัปดาห์ 1</button>
+        <button class="ui-button week-button" type="button" data-week-filter="2" aria-pressed="false">สัปดาห์ 2</button>
+        <button class="ui-button week-button" type="button" data-week-filter="3" aria-pressed="false">สัปดาห์ 3</button>
+        <button class="ui-button week-button" type="button" data-week-filter="4" aria-pressed="false">สัปดาห์ 4</button>
+        <button class="ui-button week-button" type="button" data-week-filter="5" aria-pressed="false">สัปดาห์ 5</button>
+      </div>
+    </nav>
+    <header class="hero">
+      <span class="eyebrow">Keyshoe Project 00 · Business HQ</span>
+      <h1>Phase 1 Growth Map</h1>
+      <p class="lead">30-Day Business Infrastructure Programme สำหรับ session 9:00–10:00 AM ของ Ju × UJ เพื่อสร้าง backbone ของธุรกิจ ก่อนเข้าสู่ Phase 2 — Operations & SOP.</p>
+      <div class="meta-grid">
+        <div class="meta"><span>Time Slot</span><strong>9:00–10:00 AM</strong></div>
+        <div class="meta"><span>Duration</span><strong>30 Sessions</strong></div>
+        <div class="meta"><span>Main Phase</span><strong>Business Infrastructure</strong></div>
+        <div class="meta"><span>Close Loop</span><strong>00F / 00G Log</strong></div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-title">
+        <h2>Year-1 Direction Flow</h2>
+        <p>ภาพรวมจาก foundation ไปสู่การบริหารจริง: งานทุกวันต้องช่วยให้ระบบนี้ค่อย ๆ สมบูรณ์ขึ้น.</p>
+      </div>
+      <div class="flow">
+        <div class="node"><span>1</span><strong>Year-1 Foundation</strong><small>เป้าหมายและกรอบคิด</small></div>
+        <div class="node"><span>2</span><strong>SKU Architecture</strong><small>บริการและราคา</small></div>
+        <div class="node"><span>3</span><strong>Accounting Link</strong><small>รายได้ ต้นทุน margin</small></div>
+        <div class="node"><span>4</span><strong>Job Workflow</strong><small>enquiry → collection</small></div>
+        <div class="node"><span>5</span><strong>Data Standard</strong><small>ข้อมูลขั้นต่ำ</small></div>
+        <div class="node"><span>6</span><strong>SOP & Records</strong><small>มาตรฐานการทำงาน</small></div>
+        <div class="node"><span>7</span><strong>KPI Dashboard</strong><small>ตัวเลขบริหาร</small></div>
+        <div class="node"><span>8</span><strong>Phase 2 Entry</strong><small>Operations & SOP</small></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>UJ × JU Session Loop</h2>
+        <p>ทุก 1 ชั่วโมงไม่ใช่แค่คุย แต่ต้องจบด้วย output, log และ next action.</p>
+      </div>
+      <div class="loop">
+        <div class="loop-svg">
+          <svg viewBox="0 0 560 360" width="100%" height="100%" role="img" aria-label="Session loop flow chart">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#9b6b35"/>
+              </marker>
+            </defs>
+            <circle cx="280" cy="180" r="120" fill="none" stroke="#ddcdb8" stroke-width="18"/>
+            <g font-family="system-ui" font-size="14" font-weight="700" text-anchor="middle">
+              <rect x="222" y="20" width="116" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="280" y="50">Prepare</text>
+              <rect x="392" y="96" width="128" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="456" y="126">9–10 Session</text>
+              <rect x="392" y="220" width="128" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="456" y="250">Build Output</text>
+              <rect x="222" y="292" width="116" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="280" y="322">00F / 00G</text>
+              <rect x="40" y="220" width="128" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="104" y="250">Next Task</text>
+              <rect x="40" y="96" width="128" height="48" rx="18" fill="#fff" stroke="#ddcdb8"/><text x="104" y="126">Adjust Plan</text>
+            </g>
+            <path d="M333 60 C390 70 430 86 450 101" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <path d="M496 145 C515 174 513 207 494 226" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <path d="M423 268 C386 301 348 312 335 316" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <path d="M222 316 C172 303 135 280 119 267" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <path d="M76 220 C50 179 59 150 78 137" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <path d="M166 103 C196 72 233 59 240 57" fill="none" stroke="#9b6b35" stroke-width="3" marker-end="url(#arrow)"/>
+            <text x="280" y="176" text-anchor="middle" font-family="system-ui" font-size="25" font-weight="900" fill="#1d1b18">Plan → Execute</text>
+            <text x="280" y="205" text-anchor="middle" font-family="system-ui" font-size="18" fill="#6f6254">Record → Improve</text>
+          </svg>
+        </div>
+        <div class="loop-list">
+          <div class="loop-item"><strong>1. Prepare</strong><br/>Ju ดู calendar header และเตรียมข้อมูลที่ UJ ขอ</div>
+          <div class="loop-item"><strong>2. 9–10 Session</strong><br/>เราทำงานตาม daily purpose แต่เปลี่ยนได้ถ้ามีปัญหาสำคัญกว่า</div>
+          <div class="loop-item"><strong>3. Build Output</strong><br/>ทุกวันต้องมีสิ่งที่จับต้องได้: framework, checklist, map, model หรือ decision</div>
+          <div class="loop-item"><strong>4. Record</strong><br/>ปิด session ด้วย timestamped log ใน 00F / 00G</div>
+          <div class="loop-item"><strong>5. Next</strong><br/>กำหนดงานถัดไปและปรับ roadmap ถ้าความจริงเปลี่ยน</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>4-Week Structure</h2>
+        <p>Phase 1 ถูกแบ่งเป็นก้อนเล็ก เพื่อให้เห็นว่าทั้ง 30 วันกำลังสร้างอะไร.</p>
+      </div>
+      <div class="weeks">
+        
+<div class="week-card">
+  <span>Week 1</span>
+  <h3>Business Backbone</h3>
+  <p>วางโครงธุรกิจ: เป้าหมาย, SKU, finance, workflow, data</p>
+</div>
+
+
+<div class="week-card">
+  <span>Week 2</span>
+  <h3>Operational Spine</h3>
+  <p>ทำให้ intake → quotation → work order → QC มีโครงชัด</p>
+</div>
+
+
+<div class="week-card">
+  <span>Week 3</span>
+  <h3>Money + Measurement</h3>
+  <p>เชื่อมวัสดุ, purchasing, costing, pricing, KPI</p>
+</div>
+
+
+<div class="week-card">
+  <span>Week 4</span>
+  <h3>Control + Transition</h3>
+  <p>ทำ dashboard, SOP, CRM, photo evidence, review และเข้า Phase 2</p>
+</div>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>30-Day Session Programme</h2>
+        <p>เปิดดูแต่ละวันเพื่อรู้ว่า session นั้นทำอะไร ต้องเตรียมอะไร และ output คืออะไร.</p>
+      </div>
+      <div class="cards">
+        
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D01</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Year-1 Foundation</h3>
+  <p><strong>Purpose:</strong> กำหนดปลายทาง 1 ปีของ Keyshoe</p>
+  <p><strong>Need from Ju:</strong> ภาพรวมธุรกิจ, ปัญหาหลัก, สิ่งที่อยากรักษาไว้</p>
+  <p><strong>Output:</strong> Year-1 baseline + decision framework</p>
+  <p class="next"><strong>Next:</strong> SKU &amp; Service Architecture</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D02</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>SKU &amp; Service Architecture</h3>
+  <p><strong>Purpose:</strong> ตรวจ service/SKU architecture โดยไม่เริ่มใหม่จากศูนย์</p>
+  <p><strong>Need from Ju:</strong> service list, price list, exceptions, ชื่อบริการที่สับสน</p>
+  <p><strong>Output:</strong> corrected service architecture + gaps list</p>
+  <p class="next"><strong>Next:</strong> Baseline Audit</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D03</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Baseline Audit &amp; Gaps</h3>
+  <p><strong>Purpose:</strong> ดูว่ามีอะไรแล้ว ขาดอะไร และอะไรซ้ำ</p>
+  <p><strong>Need from Ju:</strong> ไฟล์/ชีท/เอกสารที่ใช้จริง และ duplicate ที่รู้</p>
+  <p><strong>Output:</strong> Phase 1 asset/gap map</p>
+  <p class="next"><strong>Next:</strong> Strategic Decision Model</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D04</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Strategic Decision Model</h3>
+  <p><strong>Purpose:</strong> กำหนดวิธีตัดสินใจ priority และ trade-off</p>
+  <p><strong>Need from Ju:</strong> ตัวอย่างปัญหาที่ตัดสินใจยากหรือวนซ้ำ</p>
+  <p><strong>Output:</strong> Keyshoe decision principles</p>
+  <p class="next"><strong>Next:</strong> Accounting Architecture</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D05</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Accounting Architecture</h3>
+  <p><strong>Purpose:</strong> เชื่อม service, revenue, cost, material และ reporting</p>
+  <p><strong>Need from Ju:</strong> accounting categories, Xero/current setup, reporting gaps</p>
+  <p><strong>Output:</strong> finance architecture map</p>
+  <p class="next"><strong>Next:</strong> Customer to Job Workflow</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D06</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Customer to Job Workflow</h3>
+  <p><strong>Purpose:</strong> วาดเส้นทางงานตั้งแต่ enquiry ถึง collection</p>
+  <p><strong>Need from Ju:</strong> ตัวอย่างงานจริง 1 เคส + exception ที่เจอบ่อย</p>
+  <p><strong>Output:</strong> current-state + future-state workflow</p>
+  <p class="next"><strong>Next:</strong> Data Standards</p>
+</article>
+
+
+<article class="day-card" data-week="1">
+  <div class="day-top">
+    <span class="day-num">D07</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Data Standards</h3>
+  <p><strong>Purpose:</strong> กำหนดข้อมูลขั้นต่ำที่ต้องเก็บทุกครั้ง</p>
+  <p><strong>Need from Ju:</strong> ตัวอย่างข้อมูลที่มักหาย/ไม่ตรงกัน</p>
+  <p><strong>Output:</strong> mandatory data-field list</p>
+  <p class="next"><strong>Next:</strong> Intake &amp; Inspection</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D08</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Intake &amp; Inspection</h3>
+  <p><strong>Purpose:</strong> ทำมาตรฐานรับงานและตรวจสภาพสินค้า</p>
+  <p><strong>Need from Ju:</strong> วิธีรับงานปัจจุบัน, รูป, notes, damage/risk case</p>
+  <p><strong>Output:</strong> intake/inspection checklist</p>
+  <p class="next"><strong>Next:</strong> Diagnosis &amp; Quotation</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D09</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Diagnosis &amp; Quotation</h3>
+  <p><strong>Purpose:</strong> ทำให้การประเมินงานกลายเป็น quotation อย่างเป็นระบบ</p>
+  <p><strong>Need from Ju:</strong> ตัวอย่าง quotation, งานตีราคายาก, approval issue</p>
+  <p><strong>Output:</strong> diagnosis/quotation model</p>
+  <p class="next"><strong>Next:</strong> Work Order &amp; Status</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D10</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Work Order &amp; Status Model</h3>
+  <p><strong>Purpose:</strong> ออกแบบ job-control หลังลูกค้า approve</p>
+  <p><strong>Need from Ju:</strong> วิธี track งานตอนนี้ และ status confusion</p>
+  <p><strong>Output:</strong> work-order fields + status stages</p>
+  <p class="next"><strong>Next:</strong> Workshop Flow</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D11</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Workshop Flow &amp; Capacity</h3>
+  <p><strong>Purpose:</strong> เข้าใจงานบนโต๊ะซ่อมและ bottleneck</p>
+  <p><strong>Need from Ju:</strong> repair stages, technician steps, queue problems</p>
+  <p><strong>Output:</strong> workshop flow + capacity map</p>
+  <p class="next"><strong>Next:</strong> QC &amp; Collection</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D12</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>QC, Completion &amp; Collection</h3>
+  <p><strong>Purpose:</strong> ทำมาตรฐานงานจบ QC rework และส่งคืนลูกค้า</p>
+  <p><strong>Need from Ju:</strong> QC problems, payment/collection issues, complaints</p>
+  <p><strong>Output:</strong> QC/completion checklist</p>
+  <p class="next"><strong>Next:</strong> Inventory Linkage</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D13</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Inventory &amp; Material Linkage</h3>
+  <p><strong>Purpose:</strong> เชื่อมงานบริการกับการใช้วัสดุ</p>
+  <p><strong>Need from Ju:</strong> วัสดุหลัก, sole, heel, glue, chemicals, stock problems</p>
+  <p><strong>Output:</strong> material-linking logic</p>
+  <p class="next"><strong>Next:</strong> Supplier Control</p>
+</article>
+
+
+<article class="day-card" data-week="2">
+  <div class="day-top">
+    <span class="day-num">D14</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Supplier &amp; Purchasing Control</h3>
+  <p><strong>Purpose:</strong> คุม purchasing ให้ support service/R&amp;D โดยไม่รก</p>
+  <p><strong>Need from Ju:</strong> supplier list, Taobao workflow, purchase pain points</p>
+  <p><strong>Output:</strong> supplier/purchasing control rules</p>
+  <p class="next"><strong>Next:</strong> 14-Day Review</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D15</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>14-Day Integration Review</h3>
+  <p><strong>Purpose:</strong> รีวิวสิ่งที่สร้างมาและจับ contradiction</p>
+  <p><strong>Need from Ju:</strong> สิ่งที่ useful/confusing/repeated/unrealistic</p>
+  <p><strong>Output:</strong> revised Phase 1 priorities + open issues</p>
+  <p class="next"><strong>Next:</strong> Service Costing</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D16</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Service Costing Logic</h3>
+  <p><strong>Purpose:</strong> เชื่อม labour, materials และ pricing</p>
+  <p><strong>Need from Ju:</strong> rough job time, material costs, low-margin services</p>
+  <p><strong>Output:</strong> basic costing model</p>
+  <p class="next"><strong>Next:</strong> Pricing Check</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D17</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Pricing &amp; Margin Check</h3>
+  <p><strong>Purpose:</strong> ดูว่า price รองรับ profit และ workload จริงไหม</p>
+  <p><strong>Need from Ju:</strong> price list, competitor concerns, customer resistance</p>
+  <p><strong>Output:</strong> pricing review framework</p>
+  <p class="next"><strong>Next:</strong> KPI Selection</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D18</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Management KPI Selection</h3>
+  <p><strong>Purpose:</strong> เลือกตัวเลขบริหารที่สำคัญจริงช่วงแรก</p>
+  <p><strong>Need from Ju:</strong> สิ่งที่อยากรู้ทุกสัปดาห์/ทุกเดือน</p>
+  <p><strong>Output:</strong> Phase 1 KPI list</p>
+  <p class="next"><strong>Next:</strong> Dashboard Skeleton</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D19</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Dashboard &amp; Reporting Skeleton</h3>
+  <p><strong>Purpose:</strong> ออกแบบมุมมอง HQ สำหรับ track progress</p>
+  <p><strong>Need from Ju:</strong> อยากดูแบบ table/dashboard/weekly report/traffic-light</p>
+  <p><strong>Output:</strong> dashboard/reporting skeleton</p>
+  <p class="next"><strong>Next:</strong> SOP Template</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D20</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>SOP Template &amp; Record Standard</h3>
+  <p><strong>Purpose:</strong> สร้าง template สำหรับ SOP, R&amp;D และ decision records</p>
+  <p><strong>Need from Ju:</strong> ตัวอย่าง SOP/record ที่อยาก reuse</p>
+  <p><strong>Output:</strong> Keyshoe SOP/record template</p>
+  <p class="next"><strong>Next:</strong> Customer Record</p>
+</article>
+
+
+<article class="day-card" data-week="3">
+  <div class="day-top">
+    <span class="day-num">D21</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Customer Record &amp; CRM Fields</h3>
+  <p><strong>Purpose:</strong> กำหนดสิ่งที่ Keyshoe ต้องจำเกี่ยวกับลูกค้า/item</p>
+  <p><strong>Need from Ju:</strong> repeat-customer examples, important customer notes</p>
+  <p><strong>Output:</strong> customer record structure</p>
+  <p class="next"><strong>Next:</strong> Photo Evidence</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D22</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Photo Evidence Standard</h3>
+  <p><strong>Purpose:</strong> ทำรูปให้ useful ต่อ operation, proof และ marketing</p>
+  <p><strong>Need from Ju:</strong> before/after examples, photo-taking issues</p>
+  <p><strong>Output:</strong> photo naming + evidence standard</p>
+  <p class="next"><strong>Next:</strong> Risk Communication</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D23</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Exceptions &amp; Risk Communication</h3>
+  <p><strong>Purpose:</strong> กำหนดวิธีสื่อสาร risk และ limitation กับลูกค้า</p>
+  <p><strong>Need from Ju:</strong> เคส outcome uncertain หรือ expectation risky</p>
+  <p><strong>Output:</strong> risk/limitation communication rules</p>
+  <p class="next"><strong>Next:</strong> Automation Requirements</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D24</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Automation Requirements</h3>
+  <p><strong>Purpose:</strong> แยกอะไรควร automate กับอะไรควร manual ก่อน</p>
+  <p><strong>Need from Ju:</strong> งาน admin ซ้ำ ๆ และระบบที่อยาก connect</p>
+  <p><strong>Output:</strong> automation requirement list</p>
+  <p class="next"><strong>Next:</strong> Roles &amp; Responsibilities</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D25</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Roles &amp; Responsibilities</h3>
+  <p><strong>Purpose:</strong> ชัดเจนว่าใคร own ขั้นตอนไหน ตอนนี้และอนาคต</p>
+  <p><strong>Need from Ju:</strong> คนที่เกี่ยวข้อง และ task ที่พึ่ง Ju มากเกินไป</p>
+  <p><strong>Output:</strong> responsibility map</p>
+  <p class="next"><strong>Next:</strong> Problem Log</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D26</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Bottleneck &amp; Problem Log</h3>
+  <p><strong>Purpose:</strong> สร้างระบบเก็บปัญหาซ้ำเพื่อปรับระบบ</p>
+  <p><strong>Need from Ju:</strong> recurring problems, mistakes, delays</p>
+  <p><strong>Output:</strong> recurring-problem log standard</p>
+  <p class="next"><strong>Next:</strong> Review Prep</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D27</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>30-Day Review Prep</h3>
+  <p><strong>Purpose:</strong> เตรียม evidence สำหรับตัดสิน Month 1</p>
+  <p><strong>Need from Ju:</strong> อะไรเปลี่ยน, อะไรยัง messy, อะไรง่ายขึ้น</p>
+  <p><strong>Output:</strong> review checklist</p>
+  <p class="next"><strong>Next:</strong> Gap Closure</p>
+</article>
+
+
+<article class="day-card" data-week="4">
+  <div class="day-top">
+    <span class="day-num">D28</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Infrastructure Gap Closure</h3>
+  <p><strong>Purpose:</strong> ปิด gap สำคัญของ Phase 1</p>
+  <p><strong>Need from Ju:</strong> unresolved blockers, missing files/info</p>
+  <p><strong>Output:</strong> gap closure plan</p>
+  <p class="next"><strong>Next:</strong> Executive Review</p>
+</article>
+
+
+<article class="day-card" data-week="5">
+  <div class="day-top">
+    <span class="day-num">D29</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Phase 1 Executive Review</h3>
+  <p><strong>Purpose:</strong> ตัดสินว่า foundation ดีพอจะไปต่อไหม</p>
+  <p><strong>Need from Ju:</strong> judgement ตรง ๆ เรื่อง usefulness/friction/missing pieces</p>
+  <p><strong>Output:</strong> Month 1 executive review</p>
+  <p class="next"><strong>Next:</strong> Phase 2 Transition</p>
+</article>
+
+
+<article class="day-card" data-week="5">
+  <div class="day-top">
+    <span class="day-num">D30</span>
+    <span class="status">Planned</span>
+  </div>
+  <h3>Phase 2 Transition Plan</h3>
+  <p><strong>Purpose:</strong> เปลี่ยน output ของ Phase 1 ให้เป็นแผน Phase 2</p>
+  <p><strong>Need from Ju:</strong> top operations problems to solve next</p>
+  <p><strong>Output:</strong> Phase 2 entry plan + next 30-day queue</p>
+  <p class="next"><strong>Next:</strong> Operations &amp; SOP</p>
+</article>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Control Rules</h2>
+        <p>กฎที่ทำให้แผนนี้ไม่กลายเป็นแค่ calendar สวย ๆ แต่เป็น operating system.</p>
+      </div>
+      <div class="priority-grid">
+        <div class="priority">
+          <h3>Calendar = Execution View</h3>
+          <ul>
+            <li>เห็นหัวข้องานรายวัน</li>
+            <li>รู้ว่าต้องเตรียมอะไร</li>
+            <li>ปรับได้เมื่อปัญหาจริงสำคัญกว่า</li>
+          </ul>
+        </div>
+        <div class="priority">
+          <h3>00B = Source of Truth</h3>
+          <ul>
+            <li>เก็บ roadmap หลัก</li>
+            <li>เก็บ strategy และ phase logic</li>
+            <li>ใช้ดูภาพรวม 12 เดือน</li>
+          </ul>
+        </div>
+        <div class="priority">
+          <h3>00F / 00G = Memory</h3>
+          <ul>
+            <li>ทุก prompt มี record</li>
+            <li>ทุก edit มี timestamp</li>
+            <li>ทุก session จบด้วย next action</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Keyshoe Phase 1 Growth Map v1 · Built for Ju × UJ · Project 00 Business HQ</p>
+  </main>
+  <script>
+    (() => {
+      const translations = {
+        "30-Day Business Infrastructure Programme สำหรับ session 9:00–10:00 AM ของ Ju × UJ เพื่อสร้าง backbone ของธุรกิจ ก่อนเข้าสู่ Phase 2 — Operations & SOP.": { th: "โปรแกรมสร้างโครงสร้างพื้นฐานธุรกิจ 30 วัน สำหรับช่วงทำงาน 9:00–10:00 น. ของ Ju × UJ เพื่อสร้างแกนหลักของธุรกิจก่อนเข้าสู่ระยะที่ 2 — การดำเนินงานและ SOP", en: "A 30-day business infrastructure programme for Ju × UJ's 9:00–10:00 AM sessions, building the business backbone before Phase 2 — Operations & SOP." },
+        "Year-1 Direction Flow": { th: "ทิศทางปีที่ 1", en: "Year-1 Direction Flow" },
+        "ภาพรวมจาก foundation ไปสู่การบริหารจริง: งานทุกวันต้องช่วยให้ระบบนี้ค่อย ๆ สมบูรณ์ขึ้น.": { th: "ภาพรวมจากการวางรากฐานไปสู่การบริหารจริง: งานทุกวันต้องช่วยให้ระบบนี้ค่อย ๆ สมบูรณ์ขึ้น", en: "From foundation to active management: each day's work should make the system progressively more complete." },
+        "เป้าหมายและกรอบคิด": { th: "เป้าหมายและกรอบคิด", en: "Goals and decision framework" },
+        "บริการและราคา": { th: "บริการและราคา", en: "Services and pricing" },
+        "รายได้ ต้นทุน margin": { th: "รายได้ ต้นทุน และอัตรากำไร", en: "Revenue, cost and margin" },
+        "ข้อมูลขั้นต่ำ": { th: "ข้อมูลขั้นต่ำ", en: "Minimum required data" },
+        "มาตรฐานการทำงาน": { th: "มาตรฐานการทำงาน", en: "Operating standards" },
+        "ตัวเลขบริหาร": { th: "ตัวเลขบริหาร", en: "Management metrics" },
+        "UJ × JU Session Loop": { th: "วงจรการทำงาน UJ × JU", en: "UJ × JU Session Loop" },
+        "ทุก 1 ชั่วโมงไม่ใช่แค่คุย แต่ต้องจบด้วย output, log และ next action.": { th: "ทุกหนึ่งชั่วโมงไม่ใช่แค่การพูดคุย แต่ต้องจบด้วยผลงาน บันทึก และงานถัดไป", en: "Every one-hour session must end with a tangible output, a log and a next action." },
+        "Ju ดู calendar header และเตรียมข้อมูลที่ UJ ขอ": { th: "Ju ดูหัวข้อในปฏิทินและเตรียมข้อมูลที่ UJ ขอ", en: "Ju reviews the calendar header and prepares the information requested by UJ." },
+        "เราทำงานตาม daily purpose แต่เปลี่ยนได้ถ้ามีปัญหาสำคัญกว่า": { th: "ทำงานตามเป้าหมายรายวัน แต่ปรับได้หากมีปัญหาที่สำคัญกว่า", en: "Work to the daily purpose, but adjust when a more important problem emerges." },
+        "ทุกวันต้องมีสิ่งที่จับต้องได้: framework, checklist, map, model หรือ decision": { th: "ทุกวันต้องมีสิ่งที่จับต้องได้: กรอบงาน รายการตรวจสอบ แผนผัง แบบจำลอง หรือข้อสรุป", en: "Every day produces something tangible: a framework, checklist, map, model or decision." },
+        "ปิด session ด้วย timestamped log ใน 00F / 00G": { th: "ปิดช่วงทำงานด้วยบันทึกที่มีเวลาใน 00F / 00G", en: "Close the session with a timestamped log in 00F / 00G." },
+        "กำหนดงานถัดไปและปรับ roadmap ถ้าความจริงเปลี่ยน": { th: "กำหนดงานถัดไปและปรับแผนงานเมื่อสถานการณ์เปลี่ยน", en: "Set the next task and adjust the roadmap when reality changes." },
+        "4-Week Structure": { th: "โครงสร้าง 4 สัปดาห์", en: "4-Week Structure" },
+        "Phase 1 ถูกแบ่งเป็นก้อนเล็ก เพื่อให้เห็นว่าทั้ง 30 วันกำลังสร้างอะไร.": { th: "ระยะที่ 1 แบ่งเป็นส่วนย่อยเพื่อให้เห็นว่าตลอด 30 วันกำลังสร้างอะไร", en: "Phase 1 is divided into focused blocks so the value built across all 30 days remains visible." },
+        "วางโครงธุรกิจ: เป้าหมาย, SKU, finance, workflow, data": { th: "วางโครงธุรกิจ: เป้าหมาย SKU การเงิน ขั้นตอนงาน และข้อมูล", en: "Build the business backbone: goals, SKUs, finance, workflow and data." },
+        "ทำให้ intake → quotation → work order → QC มีโครงชัด": { th: "ทำให้การรับงาน → ใบเสนอราคา → ใบสั่งงาน → QC มีโครงสร้างชัดเจน", en: "Create a clear intake → quotation → work order → QC structure." },
+        "เชื่อมวัสดุ, purchasing, costing, pricing, KPI": { th: "เชื่อมวัสดุ การจัดซื้อ ต้นทุน ราคา และ KPI", en: "Connect materials, purchasing, costing, pricing and KPIs." },
+        "ทำ dashboard, SOP, CRM, photo evidence, review และเข้า Phase 2": { th: "สร้างแดชบอร์ด SOP CRM หลักฐานภาพ รีวิว และเข้าสู่ระยะที่ 2", en: "Build dashboards, SOPs, CRM, photo evidence and reviews, then enter Phase 2." },
+        "30-Day Session Programme": { th: "โปรแกรมการทำงาน 30 วัน", en: "30-Day Session Programme" },
+        "เปิดดูแต่ละวันเพื่อรู้ว่า session นั้นทำอะไร ต้องเตรียมอะไร และ output คืออะไร.": { th: "เปิดดูแต่ละวันเพื่อรู้ว่าต้องทำอะไร เตรียมอะไร และได้ผลงานอะไร", en: "Open each day to see the session purpose, required preparation and expected output." },
+        "Purpose:": { th: "วัตถุประสงค์:", en: "Purpose:" },
+        "Need from Ju:": { th: "สิ่งที่ต้องการจาก Ju:", en: "Need from Ju:" },
+        "Output:": { th: "ผลงาน:", en: "Output:" },
+        "Next:": { th: "ถัดไป:", en: "Next:" },
+        "Planned": { th: "วางแผนแล้ว", en: "Planned" },
+        "Control Rules": { th: "กฎควบคุม", en: "Control Rules" },
+        "กฎที่ทำให้แผนนี้ไม่กลายเป็นแค่ calendar สวย ๆ แต่เป็น operating system.": { th: "กฎที่ทำให้แผนนี้ไม่ใช่แค่ปฏิทินสวย ๆ แต่เป็นระบบปฏิบัติการของธุรกิจ", en: "Rules that turn this plan from a polished calendar into an operating system." },
+        "เห็นหัวข้องานรายวัน": { th: "เห็นหัวข้องานรายวัน", en: "See each day's work topic" },
+        "รู้ว่าต้องเตรียมอะไร": { th: "รู้ว่าต้องเตรียมอะไร", en: "Know what to prepare" },
+        "ปรับได้เมื่อปัญหาจริงสำคัญกว่า": { th: "ปรับได้เมื่อปัญหาจริงสำคัญกว่า", en: "Adjust when a real problem matters more" },
+        "เก็บ roadmap หลัก": { th: "เก็บแผนงานหลัก", en: "Keep the master roadmap" },
+        "เก็บ strategy และ phase logic": { th: "เก็บกลยุทธ์และตรรกะของแต่ละระยะ", en: "Keep strategy and phase logic" },
+        "ใช้ดูภาพรวม 12 เดือน": { th: "ใช้ดูภาพรวม 12 เดือน", en: "Provide the 12-month overview" },
+        "ทุก prompt มี record": { th: "ทุกคำสั่งมีบันทึก", en: "Every prompt has a record" },
+        "ทุก edit มี timestamp": { th: "ทุกการแก้ไขมีเวลา", en: "Every edit has a timestamp" },
+        "ทุก session จบด้วย next action": { th: "ทุกช่วงทำงานจบด้วยงานถัดไป", en: "Every session ends with a next action" }
+      };
+
+      const purposeTranslations = [
+        ["กำหนดปลายทาง 1 ปีของ Keyshoe","Define Keyshoe's one-year destination"],["ตรวจ service/SKU architecture โดยไม่เริ่มใหม่จากศูนย์","Review the service/SKU architecture without starting over"],["ดูว่ามีอะไรแล้ว ขาดอะไร และอะไรซ้ำ","Identify existing assets, gaps and duplication"],["กำหนดวิธีตัดสินใจ priority และ trade-off","Define how priorities and trade-offs are decided"],["เชื่อม service, revenue, cost, material และ reporting","Connect services, revenue, costs, materials and reporting"],["วาดเส้นทางงานตั้งแต่ enquiry ถึง collection","Map the job journey from enquiry to collection"],["กำหนดข้อมูลขั้นต่ำที่ต้องเก็บทุกครั้ง","Define the minimum data captured every time"],["ทำมาตรฐานรับงานและตรวจสภาพสินค้า","Standardise intake and item inspection"],["ทำให้การประเมินงานกลายเป็น quotation อย่างเป็นระบบ","Turn diagnosis into a systematic quotation"],["ออกแบบ job-control หลังลูกค้า approve","Design job control after customer approval"],["เข้าใจงานบนโต๊ะซ่อมและ bottleneck","Understand bench work and bottlenecks"],["ทำมาตรฐานงานจบ QC rework และส่งคืนลูกค้า","Standardise completion, QC, rework and customer collection"],["เชื่อมงานบริการกับการใช้วัสดุ","Connect service work to material usage"],["คุม purchasing ให้ support service/R&D โดยไม่รก","Control purchasing so it supports service and R&D without clutter"],["รีวิวสิ่งที่สร้างมาและจับ contradiction","Review what has been built and identify contradictions"],["เชื่อม labour, materials และ pricing","Connect labour, materials and pricing"],["ดูว่า price รองรับ profit และ workload จริงไหม","Check whether pricing supports real profit and workload"],["เลือกตัวเลขบริหารที่สำคัญจริงช่วงแรก","Select the management metrics that matter first"],["ออกแบบมุมมอง HQ สำหรับ track progress","Design the HQ view for tracking progress"],["สร้าง template สำหรับ SOP, R&D และ decision records","Create templates for SOP, R&D and decision records"],["กำหนดสิ่งที่ Keyshoe ต้องจำเกี่ยวกับลูกค้า/item","Define what Keyshoe must remember about each customer and item"],["ทำรูปให้ useful ต่อ operation, proof และ marketing","Make photos useful for operations, evidence and marketing"],["กำหนดวิธีสื่อสาร risk และ limitation กับลูกค้า","Define how risks and limitations are communicated to customers"],["แยกอะไรควร automate กับอะไรควร manual ก่อน","Separate what should be automated from what should remain manual"],["ชัดเจนว่าใคร own ขั้นตอนไหน ตอนนี้และอนาคต","Clarify who owns each step now and in the future"],["สร้างระบบเก็บปัญหาซ้ำเพื่อปรับระบบ","Create a recurring-problem log for system improvement"],["เตรียม evidence สำหรับตัดสิน Month 1","Prepare evidence for the Month 1 decision"],["ปิด gap สำคัญของ Phase 1","Close critical Phase 1 gaps"],["ตัดสินว่า foundation ดีพอจะไปต่อไหม","Decide whether the foundation is strong enough to proceed"],["เปลี่ยน output ของ Phase 1 ให้เป็นแผน Phase 2","Turn Phase 1 outputs into the Phase 2 plan"]
+      ];
+      purposeTranslations.forEach(([th,en]) => translations[th] = {th,en});
+
+      const detailTranslations = [
+        ["ภาพรวมธุรกิจ, ปัญหาหลัก, สิ่งที่อยากรักษาไว้","Business overview, main problems and what should be preserved"],["service list, price list, exceptions, ชื่อบริการที่สับสน","Service list, price list, exceptions and confusing service names"],["ไฟล์/ชีท/เอกสารที่ใช้จริง และ duplicate ที่รู้","Working files, sheets and documents, plus known duplicates"],["ตัวอย่างปัญหาที่ตัดสินใจยากหรือวนซ้ำ","Examples of difficult or recurring decisions"],["ตัวอย่างงานจริง 1 เคส + exception ที่เจอบ่อย","One real job example and frequently encountered exceptions"],["ตัวอย่างข้อมูลที่มักหาย/ไม่ตรงกัน","Examples of data that is often missing or inconsistent"],["วิธีรับงานปัจจุบัน, รูป, notes, damage/risk case","Current intake method, photos, notes and damage/risk cases"],["ตัวอย่าง quotation, งานตีราคายาก, approval issue","Quotation examples, difficult estimates and approval issues"],["วิธี track งานตอนนี้ และ status confusion","Current tracking method and status confusion"],["วัสดุหลัก, sole, heel, glue, chemicals, stock problems","Main materials, soles, heels, glue, chemicals and stock problems"],["สิ่งที่ useful/confusing/repeated/unrealistic","What is useful, confusing, repeated or unrealistic"],["สิ่งที่อยากรู้ทุกสัปดาห์/ทุกเดือน","What should be known every week and month"],["อยากดูแบบ table/dashboard/weekly report/traffic-light","Preferred view: table, dashboard, weekly report or traffic light"],["ตัวอย่าง SOP/record ที่อยาก reuse","Examples of SOPs or records to reuse"],["เคส outcome uncertain หรือ expectation risky","Cases with uncertain outcomes or risky expectations"],["งาน admin ซ้ำ ๆ และระบบที่อยาก connect","Repeated admin tasks and systems to connect"],["คนที่เกี่ยวข้อง และ task ที่พึ่ง Ju มากเกินไป","People involved and tasks that depend too heavily on Ju"],["อะไรเปลี่ยน, อะไรยัง messy, อะไรง่ายขึ้น","What changed, what remains messy and what became easier"],["judgement ตรง ๆ เรื่อง usefulness/friction/missing pieces","A candid judgement of usefulness, friction and missing pieces"]
+      ];
+      detailTranslations.forEach(([th,en]) => translations[th] = {th,en});
+
+      const interfaceTranslations = [
+        ["Time Slot","ช่วงเวลา"],["Duration","ระยะเวลา"],["Main Phase","ระยะหลัก"],["Close Loop","ปิดวงจร"],["Prepare","เตรียม"],["Build Output","สร้างผลงาน"],["Next Task","งานถัดไป"],["Adjust Plan","ปรับแผน"],["Plan → Execute","วางแผน → ลงมือ"],["Record → Improve","บันทึก → พัฒนา"],["1. Prepare","1. เตรียม"],["2. 9–10 Session","2. ช่วง 9–10 น."],["3. Build Output","3. สร้างผลงาน"],["4. Record","4. บันทึก"],["5. Next","5. ถัดไป"],["Business Backbone","แกนหลักธุรกิจ"],["Operational Spine","โครงดำเนินงาน"],["Money + Measurement","การเงิน + การวัดผล"],["Control + Transition","การควบคุม + เปลี่ยนผ่าน"],["Calendar = Execution View","ปฏิทิน = มุมมองการลงมือ"],["00B = Source of Truth","00B = แหล่งข้อมูลหลัก"],["00F / 00G = Memory","00F / 00G = หน่วยความจำ"]
+      ];
+      interfaceTranslations.forEach(([en,th]) => translations[en] = {th,en});
+
+      const originalText = new WeakMap();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const value = node.nodeValue.trim();
+        if (value && translations[value]) { originalText.set(node, value); textNodes.push(node); }
+      }
+
+      let currentLang = localStorage.getItem("keyshoe-language") || "th";
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        localStorage.setItem("keyshoe-language", lang);
+        textNodes.forEach(node => {
+          const key = originalText.get(node);
+          const leading = node.nodeValue.match(/^\s*/)[0];
+          const trailing = node.nodeValue.match(/\s*$/)[0];
+          node.nodeValue = leading + translations[key][lang] + trailing;
+        });
+        document.querySelectorAll(".language-button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.lang === lang)));
+        document.querySelectorAll(".week-button").forEach(button => {
+          const value = button.dataset.weekFilter;
+          button.textContent = value === "all" ? (lang === "th" ? "ทั้งหมด" : "All") : (lang === "th" ? `สัปดาห์ ${value}` : `Week ${value}`);
+        });
+        document.querySelectorAll(".card-toggle").forEach(updateToggleLabel);
+        document.querySelector(".toolbar").setAttribute("aria-label", lang === "th" ? "ตัวควบคุมหน้า" : "Page controls");
+      }
+
+      function updateToggleLabel(button) {
+        const collapsed = button.closest(".day-card").classList.contains("is-collapsed");
+        button.textContent = collapsed ? (currentLang === "th" ? "เปิดดู" : "Open") : (currentLang === "th" ? "ย่อ" : "Collapse");
+        button.setAttribute("aria-expanded", String(!collapsed));
+      }
+
+      document.querySelectorAll(".day-card").forEach(card => {
+        card.classList.add("is-collapsed");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "ui-button card-toggle";
+        button.addEventListener("click", () => { card.classList.toggle("is-collapsed"); updateToggleLabel(button); });
+        card.querySelector(".day-top").appendChild(button);
+      });
+      document.querySelectorAll(".language-button").forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
+      document.querySelectorAll(".week-button").forEach(button => button.addEventListener("click", () => {
+        const filter = button.dataset.weekFilter;
+        document.querySelectorAll(".week-button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        document.querySelectorAll(".day-card").forEach(card => card.hidden = filter !== "all" && card.dataset.week !== filter);
+      }));
+      setLanguage(currentLang);
+    })();
+  </script>
+</body>
+</html>
