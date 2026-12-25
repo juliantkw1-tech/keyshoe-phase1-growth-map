@@ -32,7 +32,19 @@ let data=[
 ['Select a distinct audience and service offering','Plan shared fulfilment and transparent ownership','Pilot one specialist website','Review additional bookings before expanding']
 ].map((p,i)=>p.map((t,j)=>({t,n:i===0&&j===2?'Shortlist 3–5 sites. Note the colours, typography, photography and layouts you like.':i===1&&j===0?'Start with leather shoes, running shoes, keys, high heels and handbag straps.':'',v:+(!i&&j<2),m:j===2&&i===1?20:j===2&&i===2?100:1})))
 const valid=d=>Array.isArray(d)&&d.length===5&&d.every(p=>Array.isArray(p)&&p.length&&p.every(x=>typeof x.t==='string'&&typeof x.n==='string'&&[1,20,100].includes(x.m)&&Number.isInteger(x.v)&&x.v>=0&&x.v<=x.m))
+function sessionOne(d){
+const p=d[0]
+if(p.some(x=>x.session==='moodboard-01'))return d
+const task=p.find(x=>x.t==='Choose design references and visual direction')||p[2]
+if(task&&task.m===1&&p.indexOf(task)===2){
+task.v=1
+if(task.n==='Shortlist 3–5 sites. Note the colours, typography, photography and layouts you like.')task.n='Premium, timeless and cinematic. Lead with family craftsmanship at Parkway Parade since 1983.'
+}
+p.splice(3,0,{t:'Create the visual moodboard',n:'Choose colours, typography, photography and homepage layout before moving into Figma.',m:1,v:0,session:'moodboard-01'})
+return d
+}
 try{let d=JSON.parse(localStorage.getItem(key));if(valid(d))data=d}catch{}
+sessionOne(data)
 let current=()=>data.findIndex(p=>p.some(x=>x.v<x.m)),s=Math.max(0,current()),f=0,editing
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),done=p=>p.filter(x=>x.v===x.m).length,num=i=>'0'+(i+1)
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{el('status').textContent='Browser storage unavailable. Download progress to save.'}render()}
@@ -42,13 +54,13 @@ function render(){
 let a=data.flat(),c=current(),pct=Math.floor(100*done(a)/a.length),p=data[s],next=p.findIndex(x=>x.v<x.m)
 summary.innerHTML='<div class=cap>'+(c<0?'All phases complete':'Current phase '+num(c)+' / 05　·　'+names[c])+'</div><h1>Website roadmap</h1><div class=between><span>'+done(a)+' of '+a.length+' tasks complete</span><b>'+pct+'%</b></div><div class=track><div style="width:'+pct+'%"></div></div>'+(c<0?'Project complete ✓':'<button onclick="jump()">Go to next task　→</button>')
 phases.innerHTML='<div class=cap>Project phases</div>'+names.map((n,i)=>'<button class="phase '+(i===s?'sel':'')+'" onclick="go('+i+')"><span class="num '+(done(data[i])===data[i].length?'done':'')+'">'+(done(data[i])===data[i].length?'✓':num(i))+'</span><span><b>'+n+'</b><small>'+(i===c?'Current · ':'')+done(data[i])+' of '+data[i].length+' tasks</small></span><i>›</i></button>').join('')
-panel.innerHTML='<div class=between><div><div class=cap>Phase '+num(s)+'</div><h2>'+names[s]+'</h2></div><button onclick="edit(-1)">＋ Add task</button></div><span class=tag>'+(next<0?'Complete':s===c?'Current phase':done(p)?'Started':'Upcoming')+'</span>　<small>'+done(p)+' complete · '+(p.length-done(p))+' remaining</small><div class=tabs>'+['All tasks','Remaining','Completed'].map((t,i)=>'<button class="'+(f===i?'active':'')+'" onclick="f='+i+';render()">'+t+' ('+[p.length,p.length-done(p),done(p)][i]+')</button>').join('')+'</div>'+(p.map((x,j)=>{
+panel.innerHTML=(s===0?'<details style="background:#f2f6ec;padding:14px;border-radius:10px;margin-bottom:20px;line-height:1.6;font-size:14px"><summary style="cursor:pointer;font-weight:bold">Session 01 · 26 Dec 2026 · 8 design references</summary><p>Start with the family behind Keyshoe. Pair a father-and-son portrait with the Parkway story, then show the work up close.</p><b>Main references</b><br>Heel &amp; Sole Man — homepage structure<br>Cobblers of Kew — heritage timeline<br><br><b>Details to explore</b><br>James Shoe Care — materials and brands<br>Evans — care for treasured designer pieces<br>Manfred’s — slow zoom slideshow<br>The Cobbler’s Last — customer reviews<br>Clegg’s — family portrait<br>Plus One — photos of parts and tools</details>':'')+'<div class=between><div><div class=cap>Phase '+num(s)+'</div><h2>'+names[s]+'</h2></div><button onclick="edit(-1)">＋ Add task</button></div><span class=tag>'+(next<0?'Complete':s===c?'Current phase':done(p)?'Started':'Upcoming')+'</span>　<small>'+done(p)+' complete · '+(p.length-done(p))+' remaining</small><div class=tabs>'+['All tasks','Remaining','Completed'].map((t,i)=>'<button class="'+(f===i?'active':'')+'" onclick="f='+i+';render()">'+t+' ('+[p.length,p.length-done(p),done(p)][i]+')</button>').join('')+'</div>'+(p.map((x,j)=>{
 let ok=x.v===x.m;if(f===1&&ok||f===2&&!ok)return ''
 return '<div class="task '+(ok?'checked':'')+'" '+(next===j?'id=focusTask':'')+'><div class=row>'+(x.m===1?'<input type=checkbox id=t'+j+' '+(ok?'checked':'')+' onchange="data[s]['+j+'].v=+this.checked;save()">':'<input class=count type=number min=0 max='+x.m+' id=t'+j+' value='+x.v+' onchange="data[s]['+j+'].v=Math.min('+x.m+',Math.max(0,Math.floor(+this.value)));save()"> / '+x.m)+'<label for=t'+j+'>'+esc(x.t)+'</label>'+(next===j&&s===c?'<span class=next>Up next</span>':'')+'<button aria-label="Edit task and notes" onclick="edit('+j+')"><svg width=17 height=17 viewBox="0 0 24 24" fill=none stroke="#60766d" stroke-width=1.6><path d="M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10"/></svg></button></div>'+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div>'}).join('')||'<p>No tasks in this view.</p>')
 }
 function edit(j){editing=j;let x=data[s][j];el('title').textContent=x?'Edit task':'Add task';nameField.value=x?.t||'';notes.value=x?.n||'';editor.showModal()}
 form.onsubmit=e=>{e.preventDefault();let t=nameField.value.trim(),n=notes.value.trim();if(!t)return;if(editing<0){data[s].push({t,n,v:0,m:1});f=0}else Object.assign(data[s][editing],{t,n});editor.close();save()}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Keyshoe-roadmap.json';a.click();menu.hidden=true}
-file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!valid(d))throw Error();if(confirm('Replace current progress with this backup?')){data=d;s=Math.max(0,current());f=0;save()}}catch{alert('Choose a valid Keyshoe roadmap backup.')}file.value='';menu.hidden=true}
+file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!valid(d))throw Error();if(confirm('Replace current progress with this backup?')){data=sessionOne(d);s=Math.max(0,current());f=0;save()}}catch{alert('Choose a valid Keyshoe roadmap backup.')}file.value='';menu.hidden=true}
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu.hidden=true});render()
 </script></html>
