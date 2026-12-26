@@ -33,6 +33,13 @@ body:has(dialog[open]){overflow:hidden}
 #favourites summary::-webkit-details-marker{display:none}
 #favourites summary:after{content:'Close ×';font:600 14px Arial;white-space:nowrap}
 #favourites .refs a{font-size:24px}
+#favourites .refs .ju-pick{grid-column:1/-1;background:#163f36;color:#fffef5}
+#favourites .ju-pick .cap{color:#cde9ab}
+#favourites .ju-pick a{color:white}
+#favourites .ju-pick a:hover{color:#d3efaf}
+#favourites .ju-pick p{max-width:82ch}
+#favourites .ju-pick>div:last-child{color:#e0eddc}
+#favourites .refs section:nth-child(3){background:#eaf2e4}
 .phase-intro{font-size:15px;line-height:1.5;margin:13px 0;color:#475e55}
 .guide{margin:6px 0 0 32px}
 .guide p{margin:0;max-width:76ch}
@@ -157,8 +164,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 <section class="resource" id="inspiration" aria-labelledby="design-heading">
  <img src="../website-preview/assets/service-1.jpg" alt="">
  <div><h2 id="design-heading">Design inspiration</h2>
- <p>30 references in four collections, plus notes on eight favourites.</p>
- <div class="actions"><a href="#inspiration" class="primary" aria-haspopup="dialog">Browse 30 references</a><a href="#favourites">8 favourites &amp; notes</a></div></div>
+ <p>31 references in four collections. Ju’s favourite is Mason &amp; Smith.</p>
+ <div class="actions"><a href="#inspiration" class="primary" aria-haspopup="dialog">Browse 31 references</a><a href="#favourites">9 favourites &amp; notes</a></div></div>
 </section>
 <section class="resource" id="photo-checklist" aria-labelledby="photo-heading">
  <img src="../website-preview/assets/service-0.jpg" alt="">
@@ -190,9 +197,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 <nav class="demo" aria-label="Live website preview"><b>Website preview</b><a href="../website-preview/?view=mobile" target="_blank" rel="noopener">Mobile ↗</a><a href="../website-preview/?view=desktop" target="_blank" rel="noopener">Desktop ↗</a></nav>
 <dialog id="collection" aria-labelledby="collection-title">
  <div class="cb"><h2 id="collection-title">Design inspiration</h2><a href="../design-references/" target="_blank" rel="noopener">Full page ↗</a><button type="button" class="dismiss" aria-label="Close design inspiration">Close ×</button></div>
- <iframe title="Keyshoe’s 30 website design references" loading="lazy" data-page="../design-references/"></iframe>
+ <iframe title="Keyshoe’s 31 website design references" loading="lazy" data-page="../design-references/"></iframe>
 </dialog>
-<details id="favourites"><summary>Eight favourites from brainstorming</summary><div class=refs><section><div class=cap>03 · Primary · Homepage structure</div><a href="https://heelandsoleman.com.au/" target="_blank" rel="noopener noreferrer">Heel &amp; Sole Man ↗</a><p>The whole site feels like a model for Keyshoe. The opening image leads naturally into services, the people behind the work and directions.</p><div><b>For Keyshoe</b> · Sketch the homepage in that order, ending with one clear route to Parkway Parade.</div></section>
+<details id="favourites"><summary>Nine design favourites</summary><div class=refs>
+<section class="ju-pick"><div class=cap>09 · Ju’s favourite · Singapore</div><a href="https://www.masonandsmith.com/" target="_blank" rel="noopener noreferrer">Mason &amp; Smith ↗</a><p>Visitors can send a photo or check prices right from the homepage. A four-step guide walks them through a repair, from drop-off to collection.</p><div><b>For Keyshoe</b> · Try a “Send a photo” button beside the repair menu so customers can ask about their own shoes or bags.</div></section>
+<section><div class=cap>03 · Primary · Homepage structure</div><a href="https://heelandsoleman.com.au/" target="_blank" rel="noopener noreferrer">Heel &amp; Sole Man ↗</a><p>The whole site feels like a model for Keyshoe. The opening image leads naturally into services, the people behind the work and directions.</p><div><b>For Keyshoe</b> · Sketch the homepage in that order, ending with one clear route to Parkway Parade.</div></section>
 <section><div class=cap>04 · Primary · Heritage timeline</div><a href="https://cobblersofkew.com.au/" target="_blank" rel="noopener noreferrer">Cobblers of Kew ↗</a><p>A favourite for the entire site, especially the timeline. Seeing the shop evolve year by year makes its history feel personal.</p><div><b>For Keyshoe</b> · Pair early Parkway photographs with today’s workshop. Start in 1983 and add verified milestones.</div></section>
 <section><div class=cap>01 · Materials &amp; trust</div><a href="https://jamesshoecare.co.uk/" target="_blank" rel="noopener noreferrer">James Shoe Care ↗</a><p>The compact row of familiar logos tells customers which materials the workshop uses at a glance.</p><div><b>For Keyshoe</b> · Use a “Brands we use” strip with a short label for each material. Check logo permissions first.</div></section>
 <section><div class=cap>02 · Luxury restoration</div><a href="https://www.evans.com.au/" target="_blank" rel="noopener noreferrer">Evans ↗</a><p>The Louis Vuitton monogram feels familiar to designer bag owners. Close-ups show that the specialist understands why the piece matters to them.</p><div><b>For Keyshoe</b> · Show a treasured bag, then zoom in on the stitching and hardware preserved during repair.</div></section>
@@ -205,8 +214,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 <script>
 // Shared briefing for the original roadmap. Progress and editable notes stay in the local data.
 const resources = {
- library: ['Browse 30 references','#inspiration'],
- favourites: ['8 favourites & notes','#favourites'],
+ library: ['Browse 31 references','#inspiration'],
+ favourites: ['9 favourites & notes','#favourites'],
  photos: ['Store photos','#store-photos'],
  pdf: ['Photo checklist (PDF)','Keyshoe-Photo-Checklist.pdf'],
  mobile: ['Mobile preview','../website-preview/?view=mobile'],
@@ -233,7 +242,7 @@ const resources = {
 const briefs=[
 [
  ['Agreed','Launch one main website for Keyshoe at Parkway Parade first.','Lead with shoe repair, bag restoration and key cutting. Show real results, then introduce the family. Keep the specialist website idea for a later test.',['mobile','desktop']],
- ['Collected','The original 30 references cover 11 repair projects, 7 heritage brands, 9 examples of minimalism and 3 sneaker care ideas.','Open a site or design project and tap its heart to save it. Use My picks to send a shortlist and one idea back on WhatsApp. The eight brainstorming favourites have separate notes.',['library','favourites']],
+ ['Collected','31 references cover repair and care (12), heritage (7), minimalism (9) and sneaker care (3). Ju’s favourite is Mason & Smith.','Open a site or design project and tap its heart to save it. Use My picks to send a shortlist and one idea back on WhatsApp. The nine shared favourites have separate notes.',['library','favourites']],
  ['Direction','Make it easy to spot a repair, then show the quality of the work and the family behind it.','Use the homepage structure from Heel & Sole Man, clear photos of parts and equipment from Plus One, and close-ups of valued belongings from Evans. Use original textures and a concise service menu.',['favourites','heel','plus','evans']],
  ['Draft','The preview pairs cream, warm black and muted gold with Georgia headings and Arial body text.','Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline. Consider the original three running figures for the logo. Confirm the artwork, type and colours together.',['mobile','manfred','clegg','library']],
  ['Proposal','A new visitor needs to know if we can fix the problem, what to expect and how to reach us.','Try a simple action such as “Send a photo for an estimate”. Keep directions to Parkway Parade easy to find. Confirm whether estimates are free before using the word “free”.',['visit','maps']],
