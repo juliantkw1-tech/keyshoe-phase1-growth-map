@@ -89,59 +89,83 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 }
 @media(max-width:394px){.actions{gap:0 10px}.actions a,.cb a{font-size:13px}.actions .primary{padding:8px 10px}.cb h2{font-size:17px}.cb button{padding:10px 7px}.cb{gap:8px}.demo{gap:10px}.demo b,.demo a{font-size:13px}}
 @media(max-width:359px){header .row svg{display:none}.hero{padding:18px}.demo{padding:5px 10px}#panel .tabs button{font-size:12px}.cb h2{font-size:16px}.cb{padding:6px 10px}.hero h1{font-size:30px}.task:has(.count) label{min-width:93px}.guide,.task .personal{margin-left:0}.hero .between{width:100%}.hero .track{width:100%}}
-#store-photos{margin-top:12px;scroll-margin-top:16px;border:1px solid #dce1db;border-radius:15px;background:#fff}
-#store-photos summary{display:flex;align-items:center;gap:13px;cursor:pointer;list-style:none;padding:14px 20px;border-radius:14px}
+#store-photos{margin-top:12px;scroll-margin-top:14px;border:1px solid #dce1db;border-radius:15px;background:#fff}
+#store-photos summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:13px 18px;border-radius:14px}
 #store-photos summary::-webkit-details-marker{display:none}
 #store-photos summary svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
 #store-photos summary small{display:block;margin-top:4px;line-height:1.35;color:#52685e}
-#store-photos summary:after{content:'View photos  ›';margin-left:auto;font-size:14px;font-weight:600;white-space:nowrap}
+#store-photos summary:after{content:'View album  ›';margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
 #store-photos[open] summary:after{content:'Close ×'}
-#store-photos[open] summary{border-bottom:1px solid #e4e9e1;border-radius:15px 15px 0 0}
-#store-photos[open] summary b{font:normal 24px Georgia;letter-spacing:-.5px}
+#store-photos[open] summary b{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.6px}
 #store-photos summary:hover{background:#f6f9f4}
-.album{padding:18px 20px 21px}
-.album p{font-size:14px;line-height:1.5;margin:5px 0 0;color:#486155}
-.album h3{margin:0;font-size:16px}
-.album-controls,.album-bar,.album-filters{display:flex;align-items:center;flex-wrap:wrap;gap:11px}
-.album-controls{justify-content:space-between;padding:16px 18px;border-radius:12px;background:#eff4e8}
-.album-controls button{min-height:42px}
-.album-controls .primary{background:#17493e;color:white}
-.album-controls .primary:hover{background:#286556}
-#album-message{max-width:72ch}
-.album-filters{gap:6px;margin:16px 0 4px}
-.album-filters button{border-radius:25px;padding:10px 14px}
-.album-filters [aria-pressed=true]{color:#fff;background:#194c40;border-color:#194c40}
-.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(245px,100%),1fr));gap:14px}
-.album-grid:not(:empty){margin-top:14px}
-.album a{color:#205748;text-underline-offset:4px}
-.album-grid a{border:1px solid #dce1db;background:#fff;border-radius:12px;overflow:hidden;text-decoration:none}
-.album-grid a:hover,#online-views a:hover{border-color:#427560}
-.album-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#ecece5}
-.album-grid b,.album-grid small{display:block;margin:13px 14px 5px}
-.album-grid small{margin:4px 14px 14px}
-.album-bar{justify-content:space-between;margin:20px 0 10px}
-.album-bar a{font-size:14px}
-#online-views{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#online-views a{display:flex;align-items:center;gap:16px;border:1px solid #dce1db;border-radius:12px;padding:10px;text-decoration:none}
-#online-views small{display:block;margin-top:6px;line-height:1.4}
-#online-views img{width:clamp(100px,13vw,168px);aspect-ratio:4/3;object-fit:cover;display:block;border-radius:7px}
-#online-views .sign-detail{display:block;overflow:hidden;border-radius:7px;flex-shrink:0}
-#online-views .sign-detail img{transform:scale(1.95);transform-origin:0% 46%}
-#online-views .sign-detail[hidden],#online-views img[hidden],.album [hidden]{display:none}
-.album .guide-links{margin-top:6px}
-@media(max-width:720px){
- #online-views{grid-template-columns:1fr;gap:9px}
- #online-views a{gap:11px;font-size:14px}
- #store-photos summary{padding:14px;gap:10px}
- #store-photos summary:after{content:'＋';font-size:18px}
- #store-photos[open] summary:after{content:'×'}
- .album{padding:13px}
- .album-controls{padding:13px}
- .album-filters button{font-size:13px;padding:9px 10px}
- .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .album-grid b,.album-grid small{margin:10px;font-size:14px;overflow-wrap:anywhere}
- .album-grid small{margin-top:-4px;font-size:12px}
+.album{padding:0 18px 17px}
+.album [hidden],.lightbar [hidden]{display:none}
+.album-top,.album-filters,.album-source,.lightbar,.lightbar>div{display:flex;align-items:center;flex-wrap:wrap}
+.album-top,.album-source,.lightbar{justify-content:space-between;gap:12px}
+.album-top{margin:4px 0 15px;border-top:1px solid #e7ebe4;padding-top:14px}
+.album-filters{gap:6px}
+.album-filters button{border-radius:30px;padding:0 14px;min-height:38px;font-size:14px}
+.album-filters button[aria-pressed=true]{color:#fff;background:#194c40;border-color:#194c40}
+.album-filters span{font-size:12px;opacity:.82;margin-left:3px}
+#copy-album{display:flex;align-items:center;justify-content:center;gap:6px;border:none;color:#164c40;min-height:38px;font-weight:600;padding:6px 9px}
+#album-link{width:100%;padding:10px;border-radius:9px;border:1px solid #cad6c9}
+.album-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 13px}
+.album-card{display:block;color:#163e35;text-decoration:none;min-width:0}
+.album-card .frame{position:relative;display:block;overflow:hidden;border-radius:11px;background:#eaece7;aspect-ratio:4/3}
+.album-card img{display:block;width:100%;height:100%;object-fit:cover}
+.album-card .caption{display:flex;align-items:baseline;gap:8px;margin:9px 1px 0;font-size:14px;line-height:1.3;font-weight:600}
+.album-card .num-photo{color:#62786a;font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+.album-card:hover .caption{text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .album-card img{transition:transform .3s}
+ .album-card:hover img{transform:scale(1.05)}
 }
+.album-source{border-top:1px solid #e5eae2;padding-top:10px;margin-top:16px;gap:4px 14px}
+.album-source .guide-links{gap:2px 15px}
+.album-source a{font-size:13px}
+.album-source p{flex-basis:100%;font:13px/1.5 Arial;margin:0;color:#536c60}
+#photo-viewer{width:min(1040px,96vw);max-width:100vw;padding:0;background:#102c26;color:#fffef7;overflow:auto;border:none;max-height:96vh;max-height:96dvh}
+#photo-viewer::backdrop{background:#041711dc}
+.lightbar{padding:9px 15px;flex-wrap:nowrap}
+.lightbar>div{gap:8px}
+.lightbar button,.lightbar a{display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid #ffffff45;color:inherit;min-height:44px;min-width:44px;border-radius:50%;padding:0}
+.lightbar button:hover,.lightbar a:hover{background:#ffffff20}
+.lightbar button:focus-visible,.lightbar a:focus-visible{outline-color:#d3efaf}
+.lightbar button{font-size:23px}
+#photo-close{font-size:26px}
+#photo-counter{font-size:14px;font-variant-numeric:tabular-nums;color:#e2edd9}
+#photo-stage{display:grid;place-items:center;background:#081a17;touch-action:pan-y pinch-zoom}
+#photo-stage img{display:block;width:100%;height:min(70vh,76vw);height:min(70dvh,76vw);object-fit:contain;user-select:none;-webkit-user-drag:none}
+#photo-caption{font:normal 22px/1.2 Georgia,serif;margin:0}
+#photo-controls{flex:none}
+@media(max-width:1030px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:800px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.album-card .caption{gap:5px}}
+@media(max-width:640px){
+ #store-photos summary{padding:14px 12px;gap:10px}
+ #store-photos summary:after{content:'＋';font-size:19px}
+ #store-photos[open] summary:after{content:'×';font-size:23px}
+ .album{padding:0 12px 13px}
+ .album-top{gap:6px;margin-top:0;padding-top:12px;margin-bottom:13px}
+ .album-filters{gap:4px;justify-content:space-between;width:100%}
+ .album-filters button{padding:0 10px;min-height:40px;font-size:13px}
+ .album-filters span{display:none}
+ .album-filters button:first-child span{display:inline}
+ .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
+ .album-card .caption{font-size:13px;margin:7px 0 0;gap:4px}
+ .num-photo{display:none}
+ .album-card .frame{aspect-ratio:1.15;border-radius:8px}
+ #copy-album{order:1;padding:4px 0 0;font-size:13px}
+ .album-source{margin-top:14px;padding-top:5px}
+ .lightbar{padding:9px 12px;gap:6px}
+ .lightbar>div{gap:6px}
+ #photo-viewer{width:100vw;border-radius:0;max-height:100vh;max-height:100dvh}
+ #photo-stage img{height:min(127vw,65vh);height:min(127vw,65dvh)}
+ #photo-caption{font-size:19px}
+}
+@media(max-width:380px){.album-filters button{padding:0 7px;font-size:12px}.album-card .caption{font-size:12px}}
+@media(max-width:340px){.album-filters button:first-child span{display:none}}
+@media(max-height:500px){#photo-stage img{height:calc(100vh - 150px);height:calc(100dvh - 150px)}.lightbar{padding-block:5px}}
+
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -175,25 +199,85 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 </section>
 </section>
 <details id="store-photos">
- <summary><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 10 photos in the private album</small></span></summary>
+ <summary><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 10 photos</small></span></summary>
  <div class="album">
-  <div class="album-controls">
-   <div><h3>Private album</h3><p id="album-message" role="status">Select Keyshoe-Store-Photos.zip to see the entrance, team and workshop. Photos stay on this device.</p></div>
-   <input hidden type="file" id="album-file" accept=".zip,application/zip"><button type="button" class="primary" id="album-open">Open saved ZIP</button><button type="button" hidden id="album-close">Close private photos</button>
+  <div class="album-top">
+   <div class="album-filters" id="album-filters" role="group" aria-label="Filter store photos">
+    <button type="button" data-group="All" aria-pressed="true">All <span>10</span></button>
+    <button type="button" data-group="Entrance" aria-pressed="false">Entrance <span>3</span></button>
+    <button type="button" data-group="Team" aria-pressed="false">Team <span>1</span></button>
+    <button type="button" data-group="Workshop" aria-pressed="false">Workshop <span>6</span></button>
+   </div>
+   <button type="button" id="copy-album"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-2 2a4.25 4.25 0 0 0 6 6l2-2m2-2 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg><span aria-live="polite">Copy album link</span></button>
+   <input readonly hidden id="album-link" aria-label="Copy this album link">
   </div>
-  <div class="album-filters" role="group" aria-label="Filter private photos" id="album-filters" hidden>
-   <button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Entrance</button><button type="button" aria-pressed="false">Team</button><button type="button" aria-pressed="false">Workshop</button>
+  <div id="album-photos" class="album-grid">
+   <a class="album-card" href="store-photos/01-storefront.webp" data-group="Entrance" data-title="Parkway Parade storefront" aria-label="View photo 1 · Parkway Parade storefront" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/01-storefront.webp" alt="Wide view of the Keyshoe shop at Parkway Parade with its blue key sign and two stools." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">01</span>Shop entrance</span>
+   </a>
+   <a class="album-card" href="store-photos/02-key-sign.webp" data-group="Entrance" data-title="Blue key sign" aria-label="View photo 2 · Blue key sign" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/02-key-sign.webp" alt="The illuminated blue Keyshoe sign beside the glass display case." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">02</span>Blue key sign</span>
+   </a>
+   <a class="album-card" href="store-photos/03-service-counter.webp" data-group="Entrance" data-title="At the service counter" aria-label="View photo 3 · At the service counter" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/03-service-counter.webp" alt="Customers at the counter seen from the mall corridor." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">03</span>At the service counter</span>
+   </a>
+   <a class="album-card" href="store-photos/04-behind-the-counter.webp" data-group="Team" data-title="Behind the counter" aria-label="View photo 4 · Behind the counter" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/04-behind-the-counter.webp" alt="A team member in an apron behind the boots on the counter." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">04</span>Behind the counter</span>
+   </a>
+   <a class="album-card" href="store-photos/05-repair-bench.webp" data-group="Workshop" data-title="The repair bench" aria-label="View photo 5 · The repair bench" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/05-repair-bench.webp" alt="Pairs of shoes lined up on the workbench beneath the tools." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">05</span>The repair bench</span>
+   </a>
+   <a class="album-card" href="store-photos/06-repair-machines.webp" data-group="Workshop" data-title="Repair machines" aria-label="View photo 6 · Repair machines" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/06-repair-machines.webp" alt="The shoe finishing machines and shelves inside the workshop." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">06</span>Repair machines</span>
+   </a>
+   <a class="album-card" href="store-photos/07-machine-detail.webp" data-group="Workshop" data-title="Machine detail" aria-label="View photo 7 · Machine detail" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/07-machine-detail.webp" alt="Close view of the controls and rollers on the finishing machine." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">07</span>Machine detail</span>
+   </a>
+   <a class="album-card" href="store-photos/08-leather-shoe.webp" data-group="Workshop" data-title="Side of a leather shoe" aria-label="View photo 8 · Side of a leather shoe" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/08-leather-shoe.webp" alt="A brown leather boat shoe held next to the bench." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">08</span>Side of a leather shoe</span>
+   </a>
+   <a class="album-card" href="store-photos/09-shoes-and-soles.webp" data-group="Workshop" data-title="Shoes and soles" aria-label="View photo 9 · Shoes and soles" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/09-shoes-and-soles.webp" alt="Shoes, sandals and detached soles arranged on the bench." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">09</span>Shoes and soles</span>
+   </a>
+   <a class="album-card" href="store-photos/10-overhead-storage.webp" data-group="Workshop" data-title="Overhead storage" aria-label="View photo 10 · Overhead storage" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/10-overhead-storage.webp" alt="Bags hanging from the storage rails above the work area." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">10</span>Overhead storage</span>
+   </a>
   </div>
-  <div class="album-grid" id="album-photos"></div>
-  <div class="album-bar"><h3>Storefront references</h3><a href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Photo checklist ↗</a></div>
-  <div id="online-views">
-   <a href="https://www.parkwayparade.com.sg/store-directory/keyshoe-enterprises/" target="_blank" rel="noopener noreferrer"><img alt="Wide view of the Keyshoe shop with the counter and blue key sign" loading="lazy" referrerpolicy="no-referrer" src="https://www.parkwayparade.com.sg/contentassets/a30f95b9a4f4424db14e64621660de47/images/keyshoe.jpg?format=webp&amp;height=400&amp;mode=max&amp;quality=80&amp;upscale=false&amp;width=300" onerror="this.hidden=true"><span><b>Shop entrance ↗</b><small>Parkway Parade<br>Show the sign and #03-16 together.</small></span></a>
-   <a href="https://www.parkwayparade.com.sg/contentassets/a30f95b9a4f4424db14e64621660de47/images/keyshoe.jpg?format=webp&amp;height=400&amp;mode=max&amp;quality=80&amp;upscale=false&amp;width=300" target="_blank" rel="noopener noreferrer"><span class="sign-detail"><img alt="Detail of the blue Keyshoe sign in the Parkway Parade photo" loading="lazy" referrerpolicy="no-referrer" src="https://www.parkwayparade.com.sg/contentassets/a30f95b9a4f4424db14e64621660de47/images/keyshoe.jpg?format=webp&amp;height=400&amp;mode=max&amp;quality=80&amp;upscale=false&amp;width=300" onerror="this.parentElement.hidden=true"></span><span><b>Blue key sign ↗</b><small>Parkway Parade · Detail<br>Help visitors spot the shop from the corridor.</small></span></a>
+  <div class="album-source">
+   <div class="guide-links"><a href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Photo checklist<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://www.parkwayparade.com.sg/store-directory/keyshoe-enterprises/" target="_blank" rel="noopener noreferrer">Parkway Parade<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://wherecrowded.sg/at/places/shoe-repair/marine-parade/best" target="_blank" rel="noopener noreferrer">WhereCrowded<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+   <div class="guide-links" aria-label="Additional photo references on Google Maps"><b>Google Maps</b> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDOod6U0zmYWJ8CXPGEErbQ!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb680X13rDreg72GvhXSRPJ565WeHOcRQgMbeZIU90v8CNsECKtr9ZXZUcBisCtvRnPQV-KXAr9HLZB_bm7zEnkyr4rhshfdg45U-XekfAVqxiCvlru90oJ-1HGyQan3YzdeGt7TCrembtE%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Entrance and blue sign<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhANwRNuU1hD1ThlKlD1HYJX!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb5-xDbWpaQNZ_RB98axCN89pIq8U9wyPA4Hxn8CYBcvsQzLF0i8cHlVaLlHH26kXsszVVyISYbNMfnpUh0awuniLLE7eU9gXAMAOF_PHaaK0e6wGDXOihLHystbfJD9tsvIY598q412HOCp%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Counter and workbench<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhAUu4DecmE1jI7qkkZxKTIC!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb7Hj95PRgLzHIy3gVa9_R-etZ_HNdVL0bgtvm6Od6m4Sgyjy7hbdzV5TCDujwLuSSD9WcVcppjllxcXttFpxWdE-ckIu2-cjpk92Vc14QJu4xho49HmScFsoxYaB24P8woxFsrmEhFIpFXi%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Key-cutting machines<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Keyshoe%20Enterprises%20Parkway%20Parade&amp;query_place_id=ChIJTW5GmnEY2jER2mp87RWhHVU" target="_blank" rel="noopener noreferrer">All shop photos<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+   <p>Project references for the website. Check permission before reusing these photos in marketing.</p>
   </div>
-  <div class="guide-links" aria-label="Additional photo references on Google Maps"><b>Google Maps</b> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDOod6U0zmYWJ8CXPGEErbQ!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb680X13rDreg72GvhXSRPJ565WeHOcRQgMbeZIU90v8CNsECKtr9ZXZUcBisCtvRnPQV-KXAr9HLZB_bm7zEnkyr4rhshfdg45U-XekfAVqxiCvlru90oJ-1HGyQan3YzdeGt7TCrembtE%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Entrance and blue sign ↗</a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhANwRNuU1hD1ThlKlD1HYJX!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb5-xDbWpaQNZ_RB98axCN89pIq8U9wyPA4Hxn8CYBcvsQzLF0i8cHlVaLlHH26kXsszVVyISYbNMfnpUh0awuniLLE7eU9gXAMAOF_PHaaK0e6wGDXOihLHystbfJD9tsvIY598q412HOCp%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Counter and workbench ↗</a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhAUu4DecmE1jI7qkkZxKTIC!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb7Hj95PRgLzHIy3gVa9_R-etZ_HNdVL0bgtvm6Od6m4Sgyjy7hbdzV5TCDujwLuSSD9WcVcppjllxcXttFpxWdE-ckIu2-cjpk92Vc14QJu4xho49HmScFsoxYaB24P8woxFsrmEhFIpFXi%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Key-cutting machines ↗</a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Keyshoe%20Enterprises%20Parkway%20Parade&amp;query_place_id=ChIJTW5GmnEY2jER2mp87RWhHVU" target="_blank" rel="noopener noreferrer">All shop photos ↗</a></div>
-  <p>Use these views to plan new photos. Check permission before using any image on the customer website.</p>
  </div>
 </details>
+<dialog id="photo-viewer" aria-labelledby="photo-caption">
+ <div class="lightbar">
+  <span id="photo-counter" aria-live="polite"></span>
+  <div>
+   <a id="photo-original" target="_blank" rel="noopener" title="Open larger image" aria-label="Open larger image in a new tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></a>
+   <button type="button" id="photo-close" aria-label="Close photo" autofocus>×</button>
+  </div>
+ </div>
+ <div id="photo-stage"><img id="photo-image" alt=""></div>
+ <div class="lightbar">
+  <h3 id="photo-caption"></h3>
+  <div id="photo-controls">
+   <button type="button" id="photo-prev" aria-label="Previous photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button type="button" id="photo-next" aria-label="Next photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</dialog>
+
 <nav class="demo" aria-label="Live website preview"><b>Website preview</b><a href="../website-preview/?view=mobile" target="_blank" rel="noopener">Mobile ↗</a><a href="../website-preview/?view=desktop" target="_blank" rel="noopener">Desktop ↗</a></nav>
 <dialog id="collection" aria-labelledby="collection-title">
  <div class="cb"><h2 id="collection-title">Design inspiration</h2><a href="../design-references/" target="_blank" rel="noopener">Full page ↗</a><button type="button" class="dismiss" aria-label="Close design inspiration">Close ×</button></div>
@@ -336,90 +420,82 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!valid(d))throw Error();if(confirm('Replace current progress with this backup?')){data=sessionOne(d);s=Math.max(0,current());f=0;save()}}catch{alert('Choose a valid Keyshoe roadmap backup.')}file.value='';menu.hidden=true}
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu.hidden=true});render()
 const gallery=el('collection'),favourites=el('favourites')
-// Read only the uncompressed entries in the project's own album format.
-// Never execute the archive's offline HTML or send photos to a server.
-const storePhotos=el('store-photos'), albumInput=el('album-file'), albumGrid=el('album-photos')
-const albumFilters=el('album-filters'), albumMessage=el('album-message'), albumOpen=el('album-open'), albumClose=el('album-close')
-const albumHint=albumMessage.textContent
-let albumUrls=[], albumRequest=0
-function readAlbum(buffer){
- const view=new DataView(buffer), files=new Map(), decode=part=>new TextDecoder().decode(part)
- let at=0
- while(at+30<=view.byteLength&&view.getUint32(at,true)===0x04034b50){
-  const flags=view.getUint16(at+6,true), method=view.getUint16(at+8,true)
-  const length=view.getUint32(at+18,true), nameLength=view.getUint16(at+26,true)
-  const start=at+30+nameLength+view.getUint16(at+28,true), end=start+length
-  if(flags&9||method!==0||end>view.byteLength||files.size>500||nameLength>500)throw Error()
-  const name=decode(new Uint8Array(buffer,at+30,nameLength))
-  files.set(name,new Uint8Array(buffer,start,length))
-  at=end
- }
- const meta=files.get('album.json')
- if(!meta||meta.length>100000)throw Error()
- const album=JSON.parse(decode(meta))
- if(album.format!=='keyshoe-photos-v1'||!Array.isArray(album.photos)||!album.photos.length||album.photos.length>100)throw Error()
- return album.photos.map(photo=>{
-  const file=files.get(photo.path)
-  if(!file||!/^Photos\/(Entrance|Workshop|Team)\/[^/]+\.(jpeg|webp)$/.test(photo.path)||!['Entrance','Workshop','Team'].includes(photo.group)||typeof photo.title!=='string'||typeof photo.size!=='string')throw Error()
-  return {...photo,blob:new Blob([file],{type:photo.path.endsWith('.webp')?'image/webp':'image/jpeg'})}
- })
-}
-function closeAlbum(){
- ++albumRequest
- albumUrls.forEach(url=>URL.revokeObjectURL(url))
- albumUrls=[]
- albumGrid.replaceChildren()
- albumInput.value=''
- albumMessage.textContent=albumHint
- albumOpen.hidden=false
- albumFilters.hidden=albumClose.hidden=true
-}
+const storePhotos=el('store-photos')
+const albumCards=Array.from(el('album-photos').children), albumFilters=el('album-filters')
+const viewer=el('photo-viewer'), stage=el('photo-stage'), fullPhoto=el('photo-image')
+let visiblePhotos=albumCards, photoIndex=0, touchStart=null
 function filterAlbum(group){
- for(const button of albumFilters.children)button.setAttribute('aria-pressed',String(button.textContent===group))
- for(const card of albumGrid.children)card.hidden=group!=='All'&&card.dataset.group!==group
+ for(const button of albumFilters.children)button.setAttribute('aria-pressed',String(button.dataset.group===group))
+ for(const card of albumCards)card.hidden=group!=='All'&&card.dataset.group!==group
+ visiblePhotos=albumCards.filter(card=>!card.hidden)
 }
-albumOpen.onclick=()=>albumInput.click()
-albumClose.onclick=()=>{closeAlbum();albumOpen.focus()}
-albumFilters.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')filterAlbum(e.target.textContent)})
-albumInput.onchange=async()=>{
- const file=albumInput.files[0]
- if(!file)return
- const request=++albumRequest
- albumMessage.textContent='Opening photos on this device…'
+albumFilters.addEventListener('click',event=>{
+ const button=event.target.closest('button')
+ if(button)filterAlbum(button.dataset.group)
+})
+function displayPhoto(index){
+ photoIndex=(index+visiblePhotos.length)%visiblePhotos.length
+ const card=visiblePhotos[photoIndex]
+ fullPhoto.alt=card.querySelector('img').alt
+ fullPhoto.src=card.href
+ el('photo-original').href=card.href
+ el('photo-caption').textContent=card.dataset.title
+ el('photo-counter').textContent=card.dataset.group+' · '+(photoIndex+1)+' of '+visiblePhotos.length
+ el('photo-controls').hidden=visiblePhotos.length<2
+}
+for(const card of albumCards)card.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!viewer.showModal)return
+ event.preventDefault()
+ displayPhoto(visiblePhotos.indexOf(card))
+ viewer.showModal()
+})
+el('photo-prev').onclick=()=>displayPhoto(photoIndex-1)
+el('photo-next').onclick=()=>displayPhoto(photoIndex+1)
+el('photo-close').onclick=()=>viewer.close()
+viewer.addEventListener('keydown',event=>{
+ if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+  event.preventDefault()
+  displayPhoto(photoIndex+(event.key==='ArrowLeft'?-1:1))
+ }
+})
+viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()})
+stage.addEventListener('touchstart',event=>{
+ touchStart=event.touches.length===1?event.touches[0]:null
+},{passive:true})
+stage.addEventListener('touchcancel',()=>{touchStart=null})
+stage.addEventListener('touchend',event=>{
+ if(!touchStart)return
+ const dx=event.changedTouches[0].clientX-touchStart.clientX
+ const dy=event.changedTouches[0].clientY-touchStart.clientY
+ touchStart=null
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.5&&(window.visualViewport?.scale??1)<=1.01)
+  displayPhoto(photoIndex+(dx<0?1:-1))
+},{passive:true})
+viewer.addEventListener('close',()=>{touchStart=null;fullPhoto.removeAttribute('src')})
+let copyTimer
+el('copy-album').onclick=async()=>{
+ const url=new URL('#store-photos',location.href).href
+ const label=el('copy-album').querySelector('span'), fallback=el('album-link')
+ clearTimeout(copyTimer)
  try{
-  if(file.size>80000000)throw Error()
-  const buffer=await file.arrayBuffer()
-  if(request!==albumRequest)return
-  const photos=readAlbum(buffer)
-  for(const photo of photos){
-   const url=URL.createObjectURL(photo.blob), card=document.createElement('a'), image=document.createElement('img')
-   const name=document.createElement('b'), note=document.createElement('small')
-   albumUrls.push(url)
-   card.href=url;card.target='_blank';card.rel='noopener noreferrer';card.dataset.group=photo.group
-   image.src=url;image.alt='';image.loading='lazy'
-   name.textContent=photo.title+' ↗'
-   note.textContent=photo.group+' · '+photo.size.replace('x',' × ')
-   card.append(image,name,note)
-   albumGrid.append(card)
-  }
-  albumMessage.textContent=photos.length+' photos on this device. Select one to open it full size.'
-  filterAlbum('All')
-  albumOpen.hidden=true
-  albumFilters.hidden=albumClose.hidden=false
-  albumClose.focus({preventScroll:true})
+  await navigator.clipboard.writeText(url)
+  label.textContent='Link copied'
+  fallback.hidden=true
+  copyTimer=setTimeout(()=>{label.textContent='Copy album link'},2200)
  }catch{
-  if(request!==albumRequest)return
-  closeAlbum()
-  albumMessage.textContent='Choose the original Keyshoe-Store-Photos.zip. If it was unzipped, open index.html in the extracted folder.'
+  fallback.hidden=false
+  fallback.value=url
+  fallback.focus()
+  fallback.select()
  }
 }
 storePhotos.addEventListener('toggle',()=>{
  if(!storePhotos.open){
-  closeAlbum()
+  filterAlbum('All')
+  el('album-link').hidden=true
   if(location.hash==='#store-photos')removeFragment()
  }else if(location.hash!=='#store-photos')history.replaceState(null,'','#store-photos')
 })
-window.addEventListener('pagehide',closeAlbum)
 
 let returnFocus=null
 function libraryHash(){
