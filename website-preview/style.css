@@ -85,6 +85,8 @@ html:lang(th) h2 { font-size: clamp(33px,3.5cqw,58px); }
 html:lang(th) .story-copy h2 { font-size: clamp(37px,3.7cqw,60px); }
 html:lang(th) .timeline button small { font: 13px/1.55 var(--thai); }
 html:lang(th) .hero-since, html:lang(th) .btn { line-height: 1.5; }
+html:lang(th) .hero-since span { white-space: nowrap; }
+html:lang(th) :is(.hero p, .section-heading p, .story-copy p, .visit p, .service-body p) { text-wrap: pretty; }
 html:lang(th) .kicker, html:lang(th) .eyebrow { font-size: 14px; }
 html:lang(th) dialog h2 { font-size: 29px; }
 html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
@@ -96,7 +98,7 @@ html:lang(th) .filters { flex-wrap: wrap; }
   html:lang(th) h2 { font-size: clamp(30px,8.7cqw,38px); }
   html:lang(th) .story-copy h2 { font-size: clamp(34px,9.8cqw,43px); }
   html:lang(th) .proof strong { font-size: clamp(15px,4.1cqw,19px); }
-  html:lang(th) .proof span { font-size: 12px; line-height: 1.6; }
+  html:lang(th) .proof span { font-size: clamp(11px, 3cqw, 12px); line-height: 1.6; text-wrap: balance; }
   html:lang(th) .timeline button small { font-size: 12px; }
   html:lang(th) .kicker { font-size: clamp(11px,3.05cqw,14px); }
   html:lang(th) .eyebrow { font-size: 12px; }
@@ -106,6 +108,6 @@ html:lang(th) .filters { flex-wrap: wrap; }
   html:lang(th) .filters button { padding: 8px 11px; }
 }
 @container (max-width:370px) {
-  html:lang(th) .filters button { padding-inline: 7px; font-size: 12px; }
+  html:lang(th) .filters button { padding-inline: 6px; font-size: 12px; }
   html:lang(th) .header .quote { padding-inline: 8px; }
 }
