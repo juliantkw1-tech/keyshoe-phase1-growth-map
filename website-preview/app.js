@@ -31,12 +31,21 @@ const copy = {
     menu: ['Open menu', 'Close menu'],
     playback: ['Pause slideshow', 'Play slideshow'],
     slides: ['THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING'],
-    options: 'View repair options',
-    condition: 'Final repair options depend on inspection and material condition.',
+    groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & remotes'},
+    count: n => n === 1 ? '1 service' : n === 0 ? 'No matching services' : n + ' services',
+    options: 'View details',
+    stages: ['Before', 'After'],
+    example: 'AI illustration of a possible repair. Results vary by item.',
+    keyExample: 'Illustrative image. Please check compatibility with us.',
+    repair: 'Repair options',
+    check: 'What to bring or check',
+    materials: 'Materials',
+    parts: 'Parts & compatibility',
+    timing: 'Estimated turnaround',
     choose: 'Choose a service',
-    other: 'Other repair',
-    missing: ['Please choose a service.', 'Please describe the problem.'],
-    draft: (service, description) => `Hello Keyshoe, I would like to enquire about ${service.toLowerCase()}.\n\n${description}\n\nCould you let me know the repair options and estimated price?`,
+    other: 'Other service',
+    missing: ['Please choose a service.', 'Please tell us what you need.'],
+    draft: (service, description) => `Hello Keyshoe, I would like to enquire about ${service.toLowerCase()}.\n\n${description}\n\nCould you let me know the options, estimated price and turnaround time?`,
     copied: 'Enquiry copied.',
     manual: 'Select and copy the draft manually.',
     eras: {
@@ -51,12 +60,21 @@ const copy = {
     menu: ['เปิดเมนู', 'ปิดเมนู'],
     playback: ['หยุดสไลด์ชั่วคราว', 'เล่นสไลด์'],
     slides: ['ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'งานตัดกุญแจที่แม่นยำ'],
-    options: 'ดูวิธีซ่อม',
-    condition: 'ช่างจะแนะนำวิธีซ่อมที่เหมาะสมหลังตรวจดูชิ้นงานและสภาพวัสดุ',
+    groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
+    count: n => n ? n + ' บริการ' : 'ไม่พบบริการที่ตรงกับคำค้น',
+    options: 'ดูรายละเอียด',
+    stages: ['ก่อนซ่อม', 'หลังซ่อม'],
+    example: 'ภาพจำลองสร้างด้วย AI ผลลัพธ์จริงขึ้นอยู่กับสภาพของแต่ละชิ้น',
+    keyExample: 'ภาพประกอบ โปรดสอบถามรุ่นที่รองรับกับทางร้าน',
+    repair: 'วิธีซ่อมที่เป็นไปได้',
+    check: 'สิ่งที่ควรเตรียมหรือตรวจสอบ',
+    materials: 'วัสดุที่ใช้',
+    parts: 'อะไหล่และรุ่นที่รองรับ',
+    timing: 'ระยะเวลาโดยประมาณ',
     choose: 'เลือกบริการ',
-    other: 'งานซ่อมอื่น ๆ',
-    missing: ['กรุณาเลือกบริการ', 'กรุณาอธิบายปัญหาที่พบ'],
-    draft: (service, description) => `สวัสดี Keyshoe ขอสอบถามเกี่ยวกับบริการ${service}\n\n${description}\n\nรบกวนแนะนำวิธีซ่อมและแจ้งราคาโดยประมาณได้ไหม ขอบคุณมาก`,
+    other: 'บริการอื่น ๆ',
+    missing: ['กรุณาเลือกบริการ', 'กรุณาระบุสิ่งที่ต้องการ'],
+    draft: (service, description) => `สวัสดี Keyshoe ขอสอบถามเกี่ยวกับบริการ${service}\n\n${description}\n\nรบกวนแจ้งตัวเลือก ราคา และระยะเวลาโดยประมาณได้ไหม ขอบคุณมาก`,
     copied: 'คัดลอกข้อความแล้ว',
     manual: 'กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง',
     eras: {
@@ -66,55 +84,6 @@ const copy = {
     }
   }
 };
-
-// Stable keys keep the same service selected in either language.
-const services = [
-  {
-    id: 'bag', category: 'bag', image: 0,
-    en: ['Bag restoration', 'Restore and care for well-loved leather goods.', ['Handbag restoration', 'Leather assessment', 'Strap and hardware repair']],
-    th: ['ฟื้นฟูกระเป๋า', 'ดูแลกระเป๋าและเครื่องหนังชิ้นโปรดให้กลับมาน่าใช้', ['ฟื้นฟูสภาพกระเป๋า', 'ตรวจสภาพหนัง', 'ซ่อมสายและอะไหล่กระเป๋า']]
-  },
-  {
-    id: 'shoe', category: 'shoe', image: 1,
-    en: ['Shoe repairs', 'Care for worn soles, stitching and leather.', ['Sole replacement', 'Leather repair', 'Stitching and reinforcement']],
-    th: ['ซ่อมรองเท้า', 'ซ่อมพื้นสึก ตะเข็บหลุด และหนังที่ชำรุด', ['เปลี่ยนพื้นรองเท้า', 'ซ่อมหนังรองเท้า', 'เย็บซ่อมและเสริมความแข็งแรง']]
-  },
-  {
-    id: 'key', category: 'key', image: 2,
-    en: ['Key cutting', 'Ask about duplicate keys and key services.', ['Key duplication', 'Key type assessment', 'Remote duplication enquiries']],
-    th: ['ตัดกุญแจ', 'สอบถามเรื่องทำกุญแจสำรองและบริการอื่น ๆ', ['ทำกุญแจสำรอง', 'ตรวจสอบชนิดกุญแจ', 'สอบถามเรื่องทำรีโมตสำรอง']]
-  },
-  {
-    id: 'heels', category: 'shoe', image: 3,
-    en: ['High heel repairs', 'Worn heel tips, damaged heels and support.', ['Heel tip replacement', 'Heel assessment', 'Heel repair']],
-    th: ['ซ่อมรองเท้าส้นสูง', 'ดูแลส้นที่ชำรุดและเปลี่ยนยางรองส้นที่สึก', ['เปลี่ยนยางรองส้น', 'ตรวจสภาพส้นรองเท้า', 'ซ่อมส้นรองเท้า']]
-  },
-  {
-    id: 'sneakers', category: 'shoe', image: 4,
-    en: ['Sneaker repairs', 'Repair worn or separated sneaker soles.', ['Sole assessment', 'Rebonding', 'Sneaker restoration']],
-    th: ['ซ่อมรองเท้าผ้าใบ', 'ซ่อมพื้นรองเท้าที่สึกหรือหลุดล่อน', ['ตรวจสภาพพื้นรองเท้า', 'ติดกาวพื้นรองเท้าใหม่', 'ฟื้นฟูสภาพรองเท้าผ้าใบ']]
-  },
-  {
-    id: 'colour', category: 'bag', image: 5,
-    en: ['Colour restoration', 'Refresh scuffed and faded leather surfaces.', ['Colour assessment', 'Leather treatment', 'Surface restoration']],
-    th: ['ฟื้นฟูสีหนัง', 'ปรับสีหนังที่ซีดจางหรือมีรอยถลอก', ['ตรวจดูสีหนัง', 'บำรุงหนัง', 'ฟื้นฟูผิวเครื่องหนัง']]
-  },
-  {
-    id: 'stitching', category: 'bag', image: 6,
-    en: ['Stitching', 'Repair worn seams and loose stitching.', ['Seam repair', 'Strap reinforcement', 'Leather stitching']],
-    th: ['เย็บซ่อม', 'เย็บซ่อมตะเข็บปริและด้ายที่หลุดลุ่ย', ['ซ่อมตะเข็บ', 'เย็บเสริมสายกระเป๋า', 'เย็บเครื่องหนัง']]
-  },
-  {
-    id: 'care', category: 'bag', image: 7,
-    en: ['Cleaning & care', 'Care tailored to the material and condition.', ['Leather cleaning', 'Handbag care', 'Material assessment']],
-    th: ['ทำความสะอาดและดูแล', 'เลือกวิธีดูแลให้เหมาะกับวัสดุและสภาพชิ้นงาน', ['ทำความสะอาดหนัง', 'ดูแลกระเป๋า', 'ตรวจสภาพวัสดุ']]
-  },
-  {
-    id: 'hardware', category: 'bag', image: 8,
-    en: ['Hardware replacement', 'Straps, buckles, zips and other components.', ['Zip replacement', 'Buckle replacement', 'Handbag strap repair']],
-    th: ['เปลี่ยนอะไหล่', 'เปลี่ยนสาย หัวเข็มขัด ซิป และอะไหล่อื่น ๆ', ['เปลี่ยนซิป', 'เปลี่ยนหัวเข็มขัด', 'ซ่อมสายกระเป๋า']]
-  }
-];
 
 let lang = initialLanguage();
 let strings = copy[lang];
@@ -129,21 +98,78 @@ let filter = 'all';
 let activeService;
 let copyStatus = '';
 
+// Search both languages, even when the visitor changes the display language.
+const categories = ['shoe', 'bag', 'key'];
+const search = qs('#service-search');
+const clearSearch = qs('#clear-search');
+const normalise = value => value.normalize('NFC').toLowerCase().replace(/[-/&.,?!]+/g, ' ').trim();
+const categoryTerms = {
+  shoe: 'shoe repairs shoes ซ่อมรองเท้า',
+  bag: 'bag repairs bags handbag leather ซ่อมกระเป๋า เครื่องหนัง',
+  key: 'keys กุญแจ'
+};
+const searchText = new Map(services.map(service => {
+  const fields = [service.keywords, categoryTerms[service.category]];
+  for (const locale of ['en', 'th']) {
+    const {name, summary, options, materials} = service[locale];
+    fields.push(name, summary, ...options, materials);
+  }
+  return [service.id, normalise(fields.join(' '))];
+}));
+
+// Each sheet has four columns and three rows, apart from the buckle pair.
+// The bag comparison and key cutter reuse the original preview photography.
+function photo(service, after = false) {
+  const {sheet, tile} = service;
+  if (sheet === 'bag' || sheet === 'key') {
+    const file = sheet === 'key' ? 'service-2' : after ? 'after' : 'before';
+    return `<span class="tile original" style="background-image:url(assets/${file}.jpg)"></span>`;
+  }
+  const index = tile + Number(after);
+  const x = sheet === 'parts' ? index * 100 : (index % 4) * 100 / 3;
+  const y = Math.floor(index / 4) * 50;
+  return `<span class="tile ${sheet}" style="background-image:url(assets/catalog-${sheet}.webp);background-position:${x}% ${y}%"></span>`;
+}
+
 function renderServices() {
+  const query = normalise(search.value);
+  const terms = query.split(/\s+/);
+  const matches = services.filter(service =>
+    (filter === 'all' || filter === service.category) &&
+    terms.every(word => searchText.get(service.id).includes(word))
+  );
+  qs('#service-count').textContent = strings.count(matches.length);
+  clearSearch.hidden = !query && filter === 'all';
+  qs('#no-services').hidden = matches.length !== 0;
   grid.replaceChildren();
-  for (const service of services) {
-    if (filter !== 'all' && filter !== service.category) continue;
-    const [name, summary] = service[lang];
-    const button = document.createElement('button');
-    button.className = 'service-card';
-    button.innerHTML = `<div class="service-photo" style="background-image:url(assets/service-${service.image}.jpg)"></div>
-      <div class="service-body"><h3>${name}</h3><p>${summary}</p><span>${strings.options}</span></div>`;
-    button.onclick = () => {
-      activeService = service;
-      renderDetail();
-      detail.showModal();
-    };
-    grid.appendChild(button);
+  for (const category of categories) {
+    const group = matches.filter(service => service.category === category);
+    if (!group.length) continue;
+    if (filter === 'all') {
+      const heading = document.createElement('h3');
+      heading.className = 'group-heading';
+      heading.innerHTML = `${strings.groups[category]} <span>${group.length}</span>`;
+      grid.appendChild(heading);
+    }
+    for (const service of group) {
+      const {name, summary} = service[lang];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'service-card';
+      button.dataset.service = service.id;
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.innerHTML = `<span class="service-photo" aria-hidden="true">${photo(service)}</span>
+        <span class="service-body"><strong class="service-name">${name}</strong>
+        <span class="service-summary">${summary}</span>
+        <span class="service-open">${strings.options} <span aria-hidden="true">→</span></span></span>`;
+      button.onclick = () => {
+        activeService = service;
+        renderDetail();
+        detail.showModal();
+        detail.scrollTop = 0;
+      };
+      grid.appendChild(button);
+    }
   }
 }
 
@@ -157,23 +183,52 @@ function setFilter(value) {
   renderServices();
 }
 
+search.oninput = renderServices;
+clearSearch.onclick = () => {
+  search.value = '';
+  setFilter('all');
+  search.focus({preventScroll: true});
+};
 all('[data-filter]').forEach(button => button.onclick = () => setFilter(button.dataset.filter));
-all('[data-filter-link]').forEach(link => link.onclick = () => setFilter(link.dataset.filterLink));
+all('[data-filter-link]').forEach(link => link.onclick = () => {
+  search.value = '';
+  setFilter(link.dataset.filterLink);
+});
 
 function renderDetail() {
-  const [name, summary, options] = activeService[lang];
-  qs('#detail-content').innerHTML = `<div class="dialog-photo" style="background-image:url(assets/service-${activeService.image}.jpg)"></div>
-    <h2 id="service-title">${name}</h2><p>${summary} ${strings.condition}</p>
-    <ul class="dialog-list">${options.map(option => '<li>' + option + '</li>').join('')}</ul>`;
+  const {name, summary, options, materials, timing} = activeService[lang];
+  const isKey = activeService.category === 'key';
+  const images = isKey
+    ? `<div class="detail-image single">${photo(activeService)}</div>`
+    : strings.stages.map((stage, i) =>
+      `<div class="detail-image">${photo(activeService, i === 1)}<span>${stage}</span></div>`
+    ).join('');
+  qs('#detail-content').innerHTML = `
+    <figure class="detail-examples">
+      ${images}
+      <figcaption>${isKey ? strings.keyExample : strings.example}</figcaption>
+    </figure>
+    <h2 id="service-title">${name}</h2><p>${summary}</p>
+    <h3>${isKey ? strings.check : strings.repair}</h3>
+    <ul class="dialog-list">${options.map(option => '<li>' + option + '</li>').join('')}</ul>
+    <dl class="service-facts">
+      <dt>${isKey ? strings.parts : strings.materials}</dt><dd>${materials}</dd>
+      <dt>${strings.timing}</dt><dd>${timing}</dd>
+    </dl>`;
 }
 
 function renderEnquiry() {
   const selected = select.value;
-  select.replaceChildren(
-    new Option(strings.choose, ''),
-    ...services.map(service => new Option(service[lang][0], service.id)),
-    new Option(strings.other, 'other')
-  );
+  select.replaceChildren(new Option(strings.choose, ''));
+  for (const category of categories) {
+    const group = document.createElement('optgroup');
+    group.label = strings.groups[category];
+    for (const service of services) {
+      if (service.category === category) group.appendChild(new Option(service[lang].name, service.id));
+    }
+    select.appendChild(group);
+  }
+  select.appendChild(new Option(strings.other, 'other'));
   select.value = selected;
   if (!result.hidden) renderDraft();
   qs('#copy-status').textContent = strings[copyStatus] || '';
@@ -187,6 +242,7 @@ function openQuote(service = '') {
   copyStatus = '';
   qs('#copy-status').textContent = '';
   quote.showModal();
+  quote.scrollTop = 0;
 }
 
 all('[data-quote]').forEach(button => button.onclick = () => openQuote());

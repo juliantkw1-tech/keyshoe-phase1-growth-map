@@ -6,7 +6,7 @@
     <meta name="description" content="Keyshoe design concept: specialist shoe repairs, bag restoration and key cutting, with two generations of craftsmanship.">
     <meta name="robots" content="noindex,nofollow">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=lang2">
+    <link rel="stylesheet" href="style.css?v=catalog1">
   </head>
   <body>
     <div class="previewbar">
@@ -92,15 +92,30 @@
                 <div class="eyebrow" data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">REPAIR. RESTORE. RENEW.</div>
                 <h2 data-th="อยากซ่อมอะไร?">What needs fixing?</h2>
               </div>
-              <p data-th="เลือกดูบริการที่ตรงกับปัญหา หรือปรึกษาเราเพื่อหาวิธีซ่อมที่เหมาะกับของชิ้นนั้น">Find the repair that matches your problem. Explore the options and ask us about the best way to restore your item.</p>
+              <p data-th="เลือกประเภทหรือค้นหาจากปัญหาที่พบ แล้วแตะบริการเพื่อดูตัวอย่างและสอบถามราคา">Choose a category or search for a problem. Select a service to see examples and ask about pricing.</p>
             </div>
-            <div class="filters" aria-label="Filter services" role="group" data-th-aria="เลือกประเภทบริการ">
-              <button class="selected" data-filter="all" data-th="ทั้งหมด">All services</button>
-              <button data-filter="shoe" data-th="รองเท้า">Shoes</button>
-              <button data-filter="bag" data-th="กระเป๋าและเครื่องหนัง">Bags &amp; leather</button>
-              <button data-filter="key" data-th="กุญแจ">Keys</button>
+            <div class="catalog-tools">
+              <div class="filters" aria-label="Filter services" role="group" data-th-aria="เลือกประเภทบริการ">
+                <button class="selected" data-filter="all" data-th="บริการทั้งหมด">All services</button>
+                <button data-filter="shoe" data-th="รองเท้า">Shoes</button>
+                <button data-filter="bag" data-th="กระเป๋าและเครื่องหนัง">Bags &amp; leather</button>
+                <button data-filter="key" data-th="กุญแจและรีโมต">Keys &amp; remotes</button>
+              </div>
+              <div class="service-search">
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+                <input type="search" id="service-search" aria-label="Search services" data-th-aria="ค้นหาบริการ" placeholder="Try heel, zip or remote" data-th-placeholder="ลองค้นหา ส้นรองเท้า ซิป หรือรีโมต" aria-controls="service-grid" autocomplete="off">
+              </div>
+            </div>
+            <div class="catalog-status">
+              <span id="service-count" role="status" aria-live="polite"></span>
+              <button type="button" id="clear-search" hidden data-th="ดูบริการทั้งหมด">Show all services</button>
+            </div>
+            <div id="no-services" hidden>
+              <p data-th="ลองค้นหาด้วยคำที่สั้นลง เลือกหมวดอื่น หรือสอบถามเราได้เลย">Try a shorter search, choose another category or ask us about your item.</p>
+              <button class="btn" data-quote data-th="สอบถามเรา">Ask us</button>
             </div>
             <div class="service-grid" id="service-grid"></div>
+            <a class="text-link catalog-top" href="#services" data-th="กลับไปที่ตัวกรองบริการ ↑">Back to service filters ↑</a>
           </section>
           <section class="section results" id="results">
             <div class="section-heading">
@@ -221,18 +236,18 @@
         <button class="close" aria-label="Close service details" data-th-aria="ปิดรายละเอียดบริการ">×</button>
       </form>
       <div id="detail-content"></div>
-      <button class="btn" id="detail-quote" data-th="สอบถามเกี่ยวกับงานซ่อมนี้">Enquire about this repair</button>
+      <button class="btn" id="detail-quote" data-th="ขอประเมินราคา">Get a quote</button>
     </dialog>
     <dialog id="quote-dialog" aria-labelledby="enquiry-title">
       <form method="dialog">
         <button class="close" aria-label="Close enquiry" data-th-aria="ปิดแบบฟอร์มสอบถาม">×</button>
       </form>
-      <h2 id="enquiry-title" data-th="อยากให้เราช่วยซ่อมอะไร?">Tell us what needs fixing.</h2>
-      <p data-th="ร่างข้อความสอบถามเรื่องงานซ่อมได้ที่นี่ เว็บไซต์ตัวอย่างนี้จะไม่ส่งข้อความของคุณ">Draft an enquiry for your repair. This preview does not send messages.</p>
+      <h2 id="enquiry-title" data-th="อยากให้เราช่วยอะไร?">How can we help?</h2>
+      <p data-th="ร่างข้อความสอบถามราคาได้ที่นี่ เว็บไซต์ตัวอย่างนี้จะไม่ส่งข้อความของคุณ">Prepare a message to ask about pricing and timing. This preview does not send messages.</p>
       <form id="quote-form">
         <label for="quote-service" data-th="บริการ">Service</label>
         <select id="quote-service" required></select>
-        <label for="description" data-th="อธิบายปัญหา">Describe the problem</label>
+        <label for="description" data-th="บอกสิ่งที่ต้องการหรือปัญหาที่พบ">What do you need?</label>
         <textarea id="description" rows="4" required placeholder="For example: the strap on my leather handbag has come away." data-th-placeholder="เช่น สายกระเป๋าหนังหลุดจากตัวกระเป๋า"></textarea>
         <button class="btn" type="submit" data-th="ร่างข้อความสอบถาม">Prepare enquiry</button>
       </form>
@@ -243,6 +258,7 @@
         <p id="copy-status" role="status"></p>
       </div>
     </dialog>
-    <script src="app.js?v=lang1"></script>
+    <script src="services.js?v=catalog1"></script>
+    <script src="app.js?v=catalog1"></script>
   </body>
 </html>
