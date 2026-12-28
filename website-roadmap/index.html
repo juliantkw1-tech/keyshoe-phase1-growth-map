@@ -166,6 +166,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 @media(max-width:340px){.album-filters button:first-child span{display:none}}
 @media(max-height:500px){#photo-stage img{height:calc(100vh - 150px);height:calc(100dvh - 150px)}.lightbar{padding-block:5px}}
 
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-actions button,.site-link{min-height:44px;white-space:nowrap}
+.site-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid #c2dacb;border-radius:9px;color:#fffef5;background:#143f36;text-decoration:none;font-weight:600;font-size:14px}
+.site-link:hover{background:#255849}
+.site-link:focus-visible{outline-color:#fffef5}
+@media(max-width:440px),(min-width:801px) and (max-width:915px){
+ .hero-actions{gap:8px}
+ .hero-actions button,.site-link{padding:10px 11px;font-size:13px}
+}
+@media(max-width:374px){.hero-actions button,.site-link{width:100%}}
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -183,7 +193,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 <path d="M94 251C164 173 332 242 326 187S218 199 306 135L367 65" stroke="#fff1bd" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
 <g fill="#d6f2ad" stroke="#164638" stroke-width="3"><circle cx="184" cy="218" r="7"/><circle cx="326" cy="187" r="7"/><circle cx="306" cy="135" r="7"/></g>
 <path stroke="#c7dfbe" fill="none" d="M177 72q10 -3 16 5q5 -10 16 -10M213 49q8 -2 13 5q4 -8 12 -8M508 62h70M523 55h38M90 115h84M120 108h36"/>
-</svg><div class=copy id=summary></div></section>
+</svg><div class=copy><div id=summary></div>
+<div class="hero-actions">
+ <a class="site-link" href="../website-preview/" target="_blank" rel="noopener" aria-label="View website preview in a new tab">View website<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"/></svg></a>
+ <button type="button" id="next-task" onclick="jump()">Go to next task　→</button>
+ <span id="project-done" hidden>Project complete ✓</span>
+</div></div></section>
 <section aria-label="Project resources" class="library">
 <section class="resource" id="inspiration" aria-labelledby="design-heading">
  <img src="../website-preview/assets/service-1.jpg" alt="">
@@ -408,7 +423,9 @@ function go(i){s=i;f=0;render();document.querySelector('.sel').scrollIntoView({b
 function jump(){go(current());el('focusTask')?.scrollIntoView({block:'center',behavior:'smooth'})}
 function render(){
 let a=data.flat(),c=current(),pct=Math.floor(100*done(a)/a.length),p=data[s],next=p.findIndex(x=>x.v<x.m)
-summary.innerHTML='<div class=cap>'+(c<0?'All phases complete':'Current phase '+num(c)+' / 05　·　'+names[c])+'</div><h1>Website roadmap</h1><div class=between><span>'+done(a)+' of '+a.length+' tasks complete</span><b>'+pct+'%</b></div><div class=track><div style="width:'+pct+'%"></div></div>'+(c<0?'Project complete ✓':'<button onclick="jump()">Go to next task　→</button>')
+summary.innerHTML='<div class=cap>'+(c<0?'All phases complete':'Current phase '+num(c)+' / 05　·　'+names[c])+'</div><h1>Website roadmap</h1><div class=between><span>'+done(a)+' of '+a.length+' tasks complete</span><b>'+pct+'%</b></div><div class=track><div style="width:'+pct+'%"></div></div>'
+el('next-task').hidden=c<0
+el('project-done').hidden=c>=0
 phases.innerHTML='<div class=cap>Project phases</div>'+names.map((n,i)=>'<button class="phase '+(i===s?'sel':'')+'" onclick="go('+i+')"><span class="num '+(done(data[i])===data[i].length?'done':'')+'">'+(done(data[i])===data[i].length?'✓':num(i))+'</span><span><b>'+n+'</b><small>'+(i===c?'Current · ':'')+done(data[i])+' of '+data[i].length+' tasks</small></span><i>›</i></button>').join('')
 panel.innerHTML='<div class=between><div><div class=cap>Phase '+num(s)+'</div><h2>'+names[s]+'</h2></div><button onclick="edit(-1)">＋ Add task</button></div><span class=tag>'+(next<0?'Complete':s===c?'Current phase':done(p)?'Started':'Upcoming')+'</span>　<small>'+done(p)+' complete · '+(p.length-done(p))+' remaining</small><p class=phase-intro>'+groupNotes[s]+'</p><div class=tabs>'+['All tasks','Remaining','Completed'].map((t,i)=>'<button class="'+(f===i?'active':'')+'" onclick="f='+i+';render()">'+t+' ('+[p.length,p.length-done(p),done(p)][i]+')</button>').join('')+'</div>'+(p.map((x,j)=>{
 let ok=x.v===x.m;if(f===1&&ok||f===2&&!ok)return ''
