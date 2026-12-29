@@ -138,6 +138,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 #photo-stage img{display:block;width:100%;height:min(70vh,76vw);height:min(70dvh,76vw);object-fit:contain;user-select:none;-webkit-user-drag:none}
 #photo-caption{font:normal 22px/1.2 Georgia,serif;margin:0}
 #photo-controls{flex:none}
+#photo-info{display:block;min-width:0}
+#photo-source:not([hidden]){display:inline-block;border:none;min-height:0;border-radius:4px;font:14px/1.35 Arial,sans-serif;padding:5px 0;color:#d3efcf;text-underline-offset:3px}
+#photo-stage img.small-preview{max-height:405px}
+.album-card[data-group="Reviews"] .frame:after{content:"Review";position:absolute;bottom:7px;left:7px;padding:4px 8px;border-radius:15px;background:#102c26e8;color:white;font:12px/1.1 Arial,sans-serif}
+#review-note{color:#52685e;font-size:14px;line-height:1.45;margin:0 0 14px}
 @media(max-width:1030px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.album-card .caption{gap:5px}}
 @media(max-width:640px){
@@ -146,10 +151,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #store-photos[open] summary:after{content:'×';font-size:23px}
  .album{padding:0 12px 13px}
  .album-top{gap:6px;margin-top:0;padding-top:12px;margin-bottom:13px}
- .album-filters{gap:4px;justify-content:space-between;width:100%}
- .album-filters button{padding:0 10px;min-height:40px;font-size:13px}
+ .album-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ .album-filters button{padding:0 3px;min-height:41px;font-size:13px}
  .album-filters span{display:none}
- .album-filters button:first-child span{display:inline}
+ .album-filters button:nth-child(-n+2) span{display:inline}
  .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
  .album-card .caption{font-size:13px;margin:7px 0 0;gap:4px}
  .num-photo{display:none}
@@ -162,7 +167,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #photo-stage img{height:min(127vw,65vh);height:min(127vw,65dvh)}
  #photo-caption{font-size:19px}
 }
-@media(max-width:380px){.album-filters button{padding:0 7px;font-size:12px}.album-card .caption{font-size:12px}}
+@media(max-width:380px){.album-filters button{padding:0 2px;font-size:12px}.album-card .caption{font-size:12px}}
 @media(max-width:340px){.album-filters button:first-child span{display:none}}
 @media(max-height:500px){#photo-stage img{height:calc(100vh - 150px);height:calc(100dvh - 150px)}.lightbar{padding-block:5px}}
 
@@ -214,18 +219,21 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 </section>
 </section>
 <details id="store-photos">
- <summary><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 10 photos</small></span></summary>
+ <summary><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 20 photos</small></span></summary>
  <div class="album">
   <div class="album-top">
    <div class="album-filters" id="album-filters" role="group" aria-label="Filter store photos">
-    <button type="button" data-group="All" aria-pressed="true">All <span>10</span></button>
-    <button type="button" data-group="Entrance" aria-pressed="false">Entrance <span>3</span></button>
+    <button type="button" data-group="All" aria-pressed="true">All <span>20</span></button>
+    <button type="button" data-group="New" aria-pressed="false">New <span>10</span></button>
+    <button type="button" data-group="Entrance" aria-pressed="false">Entrance <span>5</span></button>
     <button type="button" data-group="Team" aria-pressed="false">Team <span>1</span></button>
-    <button type="button" data-group="Workshop" aria-pressed="false">Workshop <span>6</span></button>
+    <button type="button" data-group="Workshop" aria-pressed="false">Workshop <span>9</span></button>
+    <button type="button" data-group="Reviews" aria-pressed="false">Reviews <span>5</span></button>
    </div>
    <button type="button" id="copy-album"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-2 2a4.25 4.25 0 0 0 6 6l2-2m2-2 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg><span aria-live="polite">Copy album link</span></button>
    <input readonly hidden id="album-link" aria-label="Copy this album link">
   </div>
+  <p hidden id="review-note">Visitors shared these photos in Google Maps reviews. They show individual items and don’t confirm which repairs Keyshoe carried out.</p>
   <div id="album-photos" class="album-grid">
    <a class="album-card" href="store-photos/01-storefront.webp" data-group="Entrance" data-title="Parkway Parade storefront" aria-label="View photo 1 · Parkway Parade storefront" aria-haspopup="dialog">
     <span class="frame"><img src="store-photos/01-storefront.webp" alt="Wide view of the Keyshoe shop at Parkway Parade with its blue key sign and two stools." loading="lazy" decoding="async"></span>
@@ -267,11 +275,51 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
     <span class="frame"><img src="store-photos/10-overhead-storage.webp" alt="Bags hanging from the storage rails above the work area." loading="lazy" decoding="async"></span>
     <span class="caption"><span class="num-photo" aria-hidden="true">10</span>Overhead storage</span>
    </a>
+   <a class="album-card" href="store-photos/11-red-stools.png" data-group="Entrance" data-title="Red stools at the counter" data-collection="New" data-credit="OpenRiceSG 9 · OpenRice" data-source="https://sg.openrice.com/en/singapore/r-keyshore-enterprises-marine-parade-r254069/photos" aria-label="View photo 11 · Red stools at the counter" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/11-red-stools.png" alt="The blue Keyshoe sign, a wooden counter and two red stools at Parkway Parade." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">11</span>Red stools at the counter</span>
+   </a>
+   <a class="album-card" href="store-photos/12-entrance-ride.jpg" data-group="Entrance" data-title="From the mall walkway" data-collection="New" data-credit="Ashley Liew · Google Maps" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBSLtnKTNeUtEay7pia5y4v!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8Wh2GQVWAhOlU6b9gTIweouD6l5tz1RzSllOUeQcBInaiG88hK8i9pRpESrB2GXSa8HFT5UpO8WXIUKqCh8g7amOjh0KPvaUztpOAhPSdZ10q3s1w2YXGL-iDStYjvG2sogEDrxAisqS5RbB%3Dk-no!7i4284!8i5712!4m6!3m5!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!16s%2Fg%2F1tw1bbpy" aria-label="View photo 12 · From the mall walkway" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/12-entrance-ride.jpg" alt="The shop entrance beside a turquoise children’s ride, with unit 03-16 above the counter." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">12</span>From the mall walkway</span>
+   </a>
+   <a class="album-card" href="store-photos/13-key-display.jpg" data-group="Workshop" data-title="Key display" data-collection="New" data-credit="Ashley Liew · Google Maps" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhAUu4DecmE1jI7qkkZxKTIC!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiDHemDEkEEgpPpTeqK80JZNDo07r2jrvaD57hgRqo4Sgxo2jFhrw3vN2S7N6JLbTLJz0F5MlpZeX4GwN57hvzJOO_p8FnUaNkYXeAPAHjRmb6WaxyrLsZTTbmws8Aa4EK1oh-ZP-x99eFS%3Dk-no!7i4284!8i5712!4m6!3m5!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!16s%2Fg%2F1tw1bbpy" aria-label="View photo 13 · Key display" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/13-key-display.jpg" alt="Rows of key blanks beside the blue service board and a glass display case." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">13</span>Key display</span>
+   </a>
+   <a class="album-card" href="store-photos/14-glass-counter.jpg" data-group="Workshop" data-title="Inside the glass counter" data-collection="New" data-credit="Ashley Liew · Google Maps" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBu8HPBhqlq7hw7snkQOTJf!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8Wis7BHVN9RhNGeKVOHJjn2poDaGA-E6DnO7QhHjg5jG6Rnl3sAxCqUPoTNAyMsGojYM8EDTa2xhyudIIl4cKbmin2jhPCZa2ErxFwoZvEshFeU0z6GhrAYZR-ZLBRLrstkBdy58aNr_sLQF%3Dk-no!7i4284!8i5712!4m6!3m5!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!16s%2Fg%2F1tw1bbpy" aria-label="View photo 14 · Inside the glass counter" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/14-glass-counter.jpg" alt="Shoe care products in the glass counter below the key display." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">14</span>Inside the glass counter</span>
+   </a>
+   <a class="album-card" href="store-photos/15-workshop-view.jpg" data-group="Workshop" data-title="View into the workshop" data-collection="New" data-credit="Ashley Liew · Google Maps" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhANwRNuU1hD1ThlKlD1HYJX!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WiH-Qv0eAEmdcoRDyTqVT-P7uT5KEKlMkb-nn-ai7rM11TA7vqKZuNvU4w74QdI61Y1JLV-5jy7egHyiAzEwz_wWobVHqFlKUtAvzMPpd1SjRbipxLv8_YEayNpee10MbKBL1_rC2hGOWgF%3Dk-no!7i4284!8i5712!4m6!3m5!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!16s%2Fg%2F1tw1bbpy" aria-label="View photo 15 · View into the workshop" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/15-workshop-view.jpg" alt="View past the wooden counter towards a red key sign, machinery and the workbench." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">15</span>View into the workshop</span>
+   </a>
+   <a class="album-card" href="store-photos/16-clutch-front.jpg" data-group="Reviews" data-title="Blue clutch · front" data-collection="New" data-credit="Google Maps review" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDMW5eprBj8b3mEM_2pggcW!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8Wg3RBEGz7yZL5vPiyBtlYl6poJ1kn2DVUvsHxXCPNAQ7Hq_4UDvJwhKXKl-uGn8hjM3X1GO_GGqkBvRVuFOr1MkdFL5XpgI7sSPE_oHblwSZV89_m74MTtwMKzY9q4tKgQRdxssUBWEato%3Dk-no!7i960!8i1280!4m8!3m7!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!9m1!1b1!16s%2Fg%2F1tw1bbpy" aria-label="View photo 16 · Blue clutch · front" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/16-clutch-front.jpg" alt="The envelope flap of a blue leather clutch in a customer review." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">16</span>Blue clutch · front</span>
+   </a>
+   <a class="album-card" href="store-photos/17-clutch-back.jpg" data-group="Reviews" data-title="Blue clutch · back" data-collection="New" data-credit="Google Maps review" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhBDKNdiKqHAnohCva8wpyiX!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WgCRvUKAI6teE-pH6kjp2i-Dys8y0kj77d_qxRNXvwDYc5t2WDfr5ob-y5hA94SOeeViiiLuiMK6gD-yEj-NhZNuoWZVMmjS9i3POZmBTOD38iWcCiQ0PxxTytcoAh_1oKnwfylol1NYz0%3Dk-no!7i960!8i1280!4m8!3m7!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!9m1!1b1!16s%2Fg%2F1tw1bbpy" aria-label="View photo 17 · Blue clutch · back" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/17-clutch-back.jpg" alt="The reverse of the same blue clutch in a customer review." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">17</span>Blue clutch · back</span>
+   </a>
+   <a class="album-card" href="store-photos/18-golf-spikes.jpg" data-group="Reviews" data-title="Golf shoe spikes" data-collection="New" data-credit="Google Maps review" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgMDotdWq0wE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WjY8AUeJtyOlQ0jQUnwuQAaAOK48QgyI0XbB1q7zQgOfgTfau01Qx_WAOP5ixp97f1LeEGHW-JlAaotbkZTkd4tl1bDiYKkKRd01_VtctrMj8ObaOqWVgR-V0CTP8KolKl8c3Fmxw%3Dk-no!7i5712!8i4284!4m8!3m7!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!9m1!1b1!16s%2Fg%2F1tw1bbpy" aria-label="View photo 18 · Golf shoe spikes" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/18-golf-spikes.jpg" alt="A golf shoe sole beside loose spikes and a green tool." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">18</span>Golf shoe spikes</span>
+   </a>
+   <a class="album-card" href="store-photos/19-golf-soles.jpg" data-group="Reviews" data-title="Golf shoe soles" data-collection="New" data-credit="Google Maps review" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3018893,103.9050724,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgMDotdWqMw!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAL4_8WisB9bHFr-zcuNLRepoTUFoKvMHWVlkLzVR8THu00551BQcrLAflPYid0pd5XTLYwlWZb72a12jUxdvWxZakn6EyJohP2vxsUqT5-MXNk6D54iSvmei9_yTJL3oAmC1qaytgTGf%3Dk-no!7i4284!8i5712!4m8!3m7!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!9m1!1b1!16s%2Fg%2F1tw1bbpy" aria-label="View photo 19 · Golf shoe soles" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/19-golf-soles.jpg" alt="A pair of golf shoe soles with yellow spikes." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">19</span>Golf shoe soles</span>
+   </a>
+   <a class="album-card" href="store-photos/20-running-shoe.jpg" data-group="Reviews" data-title="Running shoe and boot" data-collection="New" data-credit="Google Maps · Small preview" data-source="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,86.2y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgICkrIiC_QE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb524MD2JGjSuU9gzKGwoM6PPlGRE8TMzqdbHKaAg0W0V7Equ90W9HOVzm8aGAPqpAsEtM426XL6AjsFIZiB8xGh2EjeYuceye3nlRu5Q_1tP35x0j_2vXMVyQW9gPKTHX-YoA_s_A%3Dw203-h270-k-no!7i480!8i640!4m6!3m5!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!16s%2Fg%2F1tw1bbpy" data-small="true" aria-label="View photo 20 · Running shoe and boot" aria-haspopup="dialog">
+    <span class="frame"><img src="store-photos/20-running-shoe.jpg" alt="A red running shoe beside a grey walking boot." loading="lazy" decoding="async"></span>
+    <span class="caption"><span class="num-photo" aria-hidden="true">20</span>Running shoe and boot</span>
+   </a>
   </div>
   <div class="album-source">
-   <div class="guide-links"><a href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Photo checklist<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://www.parkwayparade.com.sg/store-directory/keyshoe-enterprises/" target="_blank" rel="noopener noreferrer">Parkway Parade<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://wherecrowded.sg/at/places/shoe-repair/marine-parade/best" target="_blank" rel="noopener noreferrer">WhereCrowded<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
+   <div class="guide-links"><a href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Photo checklist<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://www.parkwayparade.com.sg/store-directory/keyshoe-enterprises/" target="_blank" rel="noopener noreferrer">Parkway Parade<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://wherecrowded.sg/at/places/shoe-repair/marine-parade/best" target="_blank" rel="noopener noreferrer">WhereCrowded<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a><a href="https://sg.openrice.com/en/singapore/r-keyshore-enterprises-marine-parade-r254069/photos" target="_blank" rel="noopener noreferrer">OpenRice<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
    <div class="guide-links" aria-label="Additional photo references on Google Maps"><b>Google Maps</b> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhDOod6U0zmYWJ8CXPGEErbQ!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb680X13rDreg72GvhXSRPJ565WeHOcRQgMbeZIU90v8CNsECKtr9ZXZUcBisCtvRnPQV-KXAr9HLZB_bm7zEnkyr4rhshfdg45U-XekfAVqxiCvlru90oJ-1HGyQan3YzdeGt7TCrembtE%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Entrance and blue sign<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhANwRNuU1hD1ThlKlD1HYJX!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb5-xDbWpaQNZ_RB98axCN89pIq8U9wyPA4Hxn8CYBcvsQzLF0i8cHlVaLlHH26kXsszVVyISYbNMfnpUh0awuniLLE7eU9gXAMAOF_PHaaK0e6wGDXOihLHystbfJD9tsvIY598q412HOCp%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Counter and workbench<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/place/Keyshoe+Enterprises/@1.3021946,103.9048709,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhAUu4DecmE1jI7qkkZxKTIC!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FALf8eb7Hj95PRgLzHIy3gVa9_R-etZ_HNdVL0bgtvm6Od6m4Sgyjy7hbdzV5TCDujwLuSSD9WcVcppjllxcXttFpxWdE-ckIu2-cjpk92Vc14QJu4xho49HmScFsoxYaB24P8woxFsrmEhFIpFXi%3Dw203-h270-k-no!7i4284!8i5712!4m7!3m6!1s0x31da18719a466e4d:0x551da115ed7c6ada!8m2!3d1.3018893!4d103.9050724!10e5!16s%2Fg%2F1tw1bbpy" target="_blank" rel="noopener noreferrer">Key-cutting machines<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a> <a href="https://www.google.com/maps/search/?api=1&amp;query=Keyshoe%20Enterprises%20Parkway%20Parade&amp;query_place_id=ChIJTW5GmnEY2jER2mp87RWhHVU" target="_blank" rel="noopener noreferrer">All shop photos<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left:3px"><path d="M4 12 12 4M5 4h7v7"/></svg></a></div>
-   <p>Project references for the website. Check permission before reusing these photos in marketing.</p>
+   <p>Open a photo to save it. Photos 11–20 link to their sources. Review photos show customer items. Check permission before using any photo in marketing.</p>
   </div>
  </div>
 </details>
@@ -279,13 +327,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  <div class="lightbar">
   <span id="photo-counter" aria-live="polite"></span>
   <div>
+   <a id="photo-download" download title="Download photo" aria-label="Download photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
    <a id="photo-original" target="_blank" rel="noopener" title="Open larger image" aria-label="Open larger image in a new tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></a>
    <button type="button" id="photo-close" aria-label="Close photo" autofocus>×</button>
   </div>
  </div>
  <div id="photo-stage"><img id="photo-image" alt=""></div>
  <div class="lightbar">
-  <h3 id="photo-caption"></h3>
+  <div id="photo-info">
+   <h3 id="photo-caption"></h3>
+   <a id="photo-source" target="_blank" rel="noopener noreferrer" hidden></a>
+  </div>
   <div id="photo-controls">
    <button type="button" id="photo-prev" aria-label="Previous photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
    <button type="button" id="photo-next" aria-label="Next photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
@@ -443,7 +495,8 @@ const viewer=el('photo-viewer'), stage=el('photo-stage'), fullPhoto=el('photo-im
 let visiblePhotos=albumCards, photoIndex=0, touchStart=null
 function filterAlbum(group){
  for(const button of albumFilters.children)button.setAttribute('aria-pressed',String(button.dataset.group===group))
- for(const card of albumCards)card.hidden=group!=='All'&&card.dataset.group!==group
+ for(const card of albumCards)card.hidden=group!=='All'&&card.dataset.group!==group&&card.dataset.collection!==group
+ el('review-note').hidden=group!=='Reviews'
  visiblePhotos=albumCards.filter(card=>!card.hidden)
 }
 albumFilters.addEventListener('click',event=>{
@@ -455,7 +508,18 @@ function displayPhoto(index){
  const card=visiblePhotos[photoIndex]
  fullPhoto.alt=card.querySelector('img').alt
  fullPhoto.src=card.href
+ fullPhoto.classList.toggle('small-preview',card.dataset.small==='true')
  el('photo-original').href=card.href
+ el('photo-download').href=card.href
+ const sourceLink=el('photo-source')
+ sourceLink.hidden=!card.dataset.source
+ if(card.dataset.source){
+  sourceLink.href=card.dataset.source
+  sourceLink.textContent=card.dataset.credit+' ↗'
+ }else{
+  sourceLink.removeAttribute('href')
+  sourceLink.textContent=''
+ }
  el('photo-caption').textContent=card.dataset.title
  el('photo-counter').textContent=card.dataset.group+' · '+(photoIndex+1)+' of '+visiblePhotos.length
  el('photo-controls').hidden=visiblePhotos.length<2
