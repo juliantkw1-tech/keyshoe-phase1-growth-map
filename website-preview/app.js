@@ -391,7 +391,8 @@ function markFinish() {
   all('[data-choice]').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.choice === finish);
   });
-  qs('#compare-finishes').href = 'backgrounds.html?lang=' + lang + '&finish=' + finish;
+  const comparison = new URLSearchParams({lang,finish,mood:document.documentElement.dataset.mood});
+  qs('#compare-finishes').href = 'backgrounds.html?' + comparison;
 }
 all('[data-choice]').forEach(button => button.onclick = () => {
   const url = new URL(location.href);

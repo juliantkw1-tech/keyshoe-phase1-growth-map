@@ -15,11 +15,13 @@
         const finish = query.get('finish');
         if (!['mist', 'leather', 'walnut'].includes(finish)) return;
         document.documentElement.dataset.finish = finish;
+        document.documentElement.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
         if (query.get('board') === '1' && window.parent !== window)
           document.documentElement.dataset.sample = 'true';
       })();
     </script>
     <link rel="stylesheet" href="backgrounds.css?v=1">
+    <link rel="stylesheet" href="soft-luxury.css?v=1">
   </head>
   <body>
     <div class="previewbar">
@@ -281,6 +283,6 @@
       </div>
     </dialog>
     <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=finishes1"></script>
+    <script src="app.js?v=finishes2"></script>
   </body>
 </html>
