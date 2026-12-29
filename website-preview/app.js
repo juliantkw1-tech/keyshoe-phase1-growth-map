@@ -384,10 +384,33 @@ qs('.header').addEventListener('keydown', event => {
 });
 nav.querySelectorAll('a').forEach(link => link.onclick = () => setMenu(false));
 
-// Only links to a design sample have a material switch. Never persist a choice.
+// Grain is a percentage of a texture tile, independent of the photo or viewport.
+const grain = qs('#grain');
+if (document.documentElement.dataset.grain) {
+  grain.value = document.documentElement.dataset.grain;
+  qs('.grain-tools').hidden = false;
+  grain.addEventListener('input', () => {
+    document.documentElement.dataset.grain = grain.value;
+    markFinish();
+  });
+  grain.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('grain', grain.value);
+    history.replaceState(history.state, '', url);
+  });
+}
+
+// Finish choices stay local to this preview link.
 function markFinish() {
   const finish = document.documentElement.dataset.finish;
   if (!finish) return;
+  if (document.documentElement.dataset.grain) {
+    document.documentElement.style.setProperty('--grain-scale', String(grain.valueAsNumber / 100));
+    qs('#grain-size').value = grain.value + '%';
+    grain.setAttribute('aria-valuetext', grain.value + '%');
+    qs('#compare-grain').href = 'backgrounds.html?lang=' + lang + '&grain=' + grain.value;
+    return;
+  }
   all('[data-choice]').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.choice === finish);
   });

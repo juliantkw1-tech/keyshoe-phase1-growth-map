@@ -12,16 +12,23 @@
       // A shared sample link only changes the appearance of this preview.
       (() => {
         const query = new URLSearchParams(location.search);
-        const finish = query.get('finish');
+        const finish = query.has('grain') ? 'leather' : query.get('finish');
         if (!['mist', 'leather', 'walnut'].includes(finish)) return;
         document.documentElement.dataset.finish = finish;
         document.documentElement.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
+        if (query.has('grain')) {
+          const root = document.documentElement;
+          const value = Number(query.get('grain'));
+          root.dataset.mood = 'soft';
+          root.dataset.grain = String(Number.isInteger(value) && value >= 10 && value <= 100 ? value : 25);
+        }
         if (query.get('board') === '1' && window.parent !== window)
           document.documentElement.dataset.sample = 'true';
       })();
     </script>
     <link rel="stylesheet" href="backgrounds.css?v=1">
     <link rel="stylesheet" href="soft-luxury.css?v=2">
+    <link rel="stylesheet" href="navy.css?v=1">
   </head>
   <body>
     <div class="previewbar">
@@ -42,6 +49,12 @@
         <button type="button" data-choice="leather" data-th="หนัง">Leather</button>
         <button type="button" data-choice="walnut" data-th="ไม้">Walnut</button>
         <a id="compare-finishes" href="backgrounds.html" data-th="เทียบ 3 แบบ">Compare all</a>
+      </div>
+      <div class="grain-tools" hidden>
+        <label for="grain" data-th="ขนาดลายหนัง">Leather grain</label>
+        <input id="grain" type="range" min="10" max="100" step="1" value="25">
+        <output for="grain" id="grain-size">25%</output>
+        <a id="compare-grain" href="backgrounds.html?grain=25" data-th="เทียบ 3 ระยะ">Compare</a>
       </div>
     </div>
     <div class="stage">
@@ -283,6 +296,6 @@
       </div>
     </dialog>
     <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=finishes2"></script>
+    <script src="app.js?v=navy1"></script>
   </body>
 </html>

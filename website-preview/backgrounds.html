@@ -85,6 +85,20 @@
       .treatments{grid-column:1;justify-self:start}
       .langs{grid-column:2}
     }
+    #all-materials{display:none}
+    html[data-study=navy] .treatments{display:none}
+    html[data-study=navy] #all-materials{display:inline-flex;color:#9ddaf3;align-items:center;justify-content:center;font-size:13px;min-height:36px}
+    html[data-study=navy] #all-materials:hover{text-decoration:underline}
+    html[data-study=navy] .sample .design i{
+      width:42px;height:32px;border-radius:7px;
+      background:#172235 url('assets/navy-calfskin.webp') center / calc(var(--scale) * 1254px) auto;
+    }
+    @media(max-width:949px){
+      html[data-study=navy] #all-materials{grid-row:1;grid-column:2}
+    }
+    @media(max-width:337px){
+      html[data-study=navy] #all-materials{grid-column:1;justify-self:start}
+    }
   </style>
 </head>
 <body>
@@ -100,6 +114,7 @@
       <div class="treatments" role="group" aria-label="Background style">
         <button data-style="original">Original</button><button data-style="soft">Soft Luxury</button>
       </div>
+      <a href="backgrounds.html" id="all-materials">All backgrounds</a>
       <div class="langs" role="group" aria-label="Language">
         <button data-lang="en" lang="en">EN</button><button data-lang="th" lang="th">ไทย</button>
       </div>
@@ -127,10 +142,25 @@
     const all = q => Array.from(document.querySelectorAll(q));
     const cards = all('.sample');
     const url = new URL(location.href);
+    const navy = url.searchParams.has('grain');
+    const sizes = [100, 50, 25];
     let lang = url.searchParams.get('lang') === 'th' ? 'th' : 'en';
     let mood = url.searchParams.get('mood') === 'original' ? 'original' : 'soft';
     let section = ['services','heritage'].includes(url.hash.slice(1)) ? url.hash.slice(1) : 'top';
     let finish = ['leather','walnut'].includes(url.searchParams.get('finish')) ? url.searchParams.get('finish') : 'mist';
+    if (navy) {
+      document.documentElement.dataset.study = 'navy';
+      mood = 'soft';
+      const requested = Number(url.searchParams.get('grain'));
+      const size = requested >= 10 && requested <= 100 ? requested : 25;
+      const nearest = sizes.reduce((a,b) => Math.abs(a-size) < Math.abs(b-size) ? a : b);
+      finish = String(nearest);
+      cards.forEach((card,i) => {
+        card.dataset.finish = String(sizes[i]);
+        card.style.setProperty('--scale', String(sizes[i]/100));
+        all('[data-choice]')[i].dataset.choice = String(sizes[i]);
+      });
+    }
 
     // Show a matched crop of each real page. Clicking a panel opens the working site.
     function align() {
@@ -154,8 +184,14 @@
       document.documentElement.lang = lang;
       document.documentElement.dataset.mood = mood;
       const th = lang === 'th';
-      const names = th ? ['ฟ้าอมเทา','หนังกรมท่า','ไม้วอลนัต'] : ['Blue mist','Navy leather','Walnut'];
-      find('h1').textContent = th ? 'เทียบพื้นหลัง' : 'Backgrounds';
+      const names = navy
+        ? (th ? ['ใกล้ · 100%','กลาง · 50%','ไกล · 25%'] : ['Close · 100%','Medium · 50%','Distant · 25%'])
+        : (th ? ['ฟ้าอมเทา','หนังกรมท่า','ไม้วอลนัต'] : ['Blue mist','Navy leather','Walnut']);
+      find('h1').textContent = navy ? (th ? 'หนังสีน้ำเงิน' : 'Navy leather') : (th ? 'เทียบพื้นหลัง' : 'Backgrounds');
+      if (navy) {
+        find('#all-materials').textContent = th ? '← พื้นหลังทั้งหมด' : '← All backgrounds';
+        find('#all-materials').href = 'backgrounds.html?lang=' + lang + '&finish=leather&mood=soft#' + section;
+      }
       document.title = 'Keyshoe · ' + find('h1').textContent;
       find('#original').title = th ? 'ดูแบบเดิม' : 'Original preview';
       find('#original').href = './?view=mobile&lang=' + lang;
@@ -164,7 +200,7 @@
       find('[data-style="original"]').textContent = th ? 'แบบเดิม' : 'Original';
       all('[data-style]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.style === mood));
       find('.langs').ariaLabel = th ? 'ภาษา' : 'Language';
-      find('#options').ariaLabel = th ? 'พื้นหลัง' : 'Material';
+      find('#options').ariaLabel = navy ? (th ? 'ขนาดลายหนัง' : 'Leather grain') : (th ? 'พื้นหลัง' : 'Material');
       all('[data-section]').forEach((btn,i) => {
         btn.textContent = (th ? ['หน้าแรก','บริการ','เรื่องของเรา'] : ['Home','Services','Our story'])[i];
         btn.setAttribute('aria-pressed', btn.dataset.section === section);
@@ -179,7 +215,7 @@
         card.classList.toggle('current', type === finish);
         card.querySelector('b').textContent = names[i];
         card.querySelector('span').textContent = th ? 'ดูเต็มหน้า' : 'Open';
-        const path = './?view=mobile&lang=' + lang + '&finish=' + type + '&mood=' + mood;
+        const path = './?view=mobile&lang=' + lang + (navy ? '&grain=' + type : '&finish=' + type + '&mood=' + mood);
         card.href = path + '#' + section;
         const slot = card.querySelector('.window');
         // Reuse the same slide and crop so a style switch compares only the background.
@@ -204,8 +240,11 @@
         slot.replaceChildren(frame);
       });
       url.searchParams.set('lang',lang);
-      url.searchParams.set('mood',mood);
-      url.searchParams.set('finish',finish);
+      if (navy) url.searchParams.set('grain',finish);
+      else {
+        url.searchParams.set('mood',mood);
+        url.searchParams.set('finish',finish);
+      }
       url.hash = section;
       history.replaceState(null,'',url);
       requestAnimationFrame(align);
