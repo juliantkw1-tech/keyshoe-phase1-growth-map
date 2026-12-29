@@ -8,6 +8,18 @@
     <meta name="theme-color" content="#07243B">
     <title>Keyshoe — Repair. Restore. Renew.</title>
     <link rel="stylesheet" href="style.css?v=keyblue1">
+    <script>
+      // A shared sample link only changes the appearance of this preview.
+      (() => {
+        const query = new URLSearchParams(location.search);
+        const finish = query.get('finish');
+        if (!['mist', 'leather', 'walnut'].includes(finish)) return;
+        document.documentElement.dataset.finish = finish;
+        if (query.get('board') === '1' && window.parent !== window)
+          document.documentElement.dataset.sample = 'true';
+      })();
+    </script>
+    <link rel="stylesheet" href="backgrounds.css?v=1">
   </head>
   <body>
     <div class="previewbar">
@@ -22,6 +34,12 @@
           <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
           <button type="button" data-lang="th" lang="th" aria-label="ไทย" aria-pressed="false">ไทย</button>
         </div>
+      </div>
+      <div class="finish-switch" role="group" aria-label="Background" data-th-aria="พื้นหลัง">
+        <button type="button" data-choice="mist" data-th="ฟ้าหม่น">Mist</button>
+        <button type="button" data-choice="leather" data-th="หนัง">Leather</button>
+        <button type="button" data-choice="walnut" data-th="ไม้">Walnut</button>
+        <a id="compare-finishes" href="backgrounds.html" data-th="เทียบ 3 แบบ">Compare all</a>
       </div>
     </div>
     <div class="stage">
@@ -263,6 +281,6 @@
       </div>
     </dialog>
     <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=keyblue1"></script>
+    <script src="app.js?v=finishes1"></script>
   </body>
 </html>

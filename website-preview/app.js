@@ -287,7 +287,7 @@ qs('#copy').onclick = async () => {
 }));
 
 let slide = 0;
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = !!document.documentElement.dataset.sample || matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer;
 function setSlide(index) {
   slide = index;
@@ -384,9 +384,27 @@ qs('.header').addEventListener('keydown', event => {
 });
 nav.querySelectorAll('a').forEach(link => link.onclick = () => setMenu(false));
 
+// Only links to a design sample have a material switch. Never persist a choice.
+function markFinish() {
+  const finish = document.documentElement.dataset.finish;
+  if (!finish) return;
+  all('[data-choice]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.choice === finish);
+  });
+  qs('#compare-finishes').href = 'backgrounds.html?lang=' + lang + '&finish=' + finish;
+}
+all('[data-choice]').forEach(button => button.onclick = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('finish', button.dataset.choice);
+  history.replaceState(history.state, '', url);
+  document.documentElement.dataset.finish = button.dataset.choice;
+  markFinish();
+});
+
 function renderLanguage() {
   strings = copy[lang];
   document.documentElement.lang = lang;
+  markFinish();
   document.title = strings.title;
   qs('meta[name="description"]').content = strings.description;
   for (const item of translations) {

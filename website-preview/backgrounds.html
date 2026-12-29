@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c1926">
+  <title>Keyshoe · Backgrounds</title>
+  <style>
+    @font-face{font-family:KS;src:url('assets/fonts/NotoSansThai-Regular.ttf') format('truetype');unicode-range:U+0E00-0E7F;font-display:swap}
+    *{box-sizing:border-box}
+    html{background:#0c1926;color:#edf5f8;font:14px Arial,KS,sans-serif}
+    body{margin:0}
+    button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+    button{border:0;background:none}
+    button:focus-visible,a:focus-visible{outline:2px solid #82d4ff;outline-offset:3px}
+    .wrap{width:min(94%,1218px);margin:auto}
+    .bar{position:sticky;top:0;background:#0c1926;z-index:1;border-bottom:1px solid #273746}
+    .tools,.design,.title,.modes,.langs,#options{display:flex;align-items:center}
+    .tools{min-height:74px;gap:20px;justify-content:space-between}
+    .title{gap:16px}
+    .title img{display:block;width:116px}
+    h1{font:400 21px Georgia,KS,serif;padding-left:16px;border-left:1px solid #455565;margin:0;white-space:nowrap}
+    .modes,.langs,#options{gap:3px;background:#172837;border-radius:9px;padding:3px}
+    .modes button,.langs button,#options button{padding:5px 14px;min-height:35px;border-radius:6px;line-height:1.5;color:#bed0dd}
+    .langs button{padding-inline:10px}
+    .tools button:hover{background:#273c4e}
+    .tools [aria-pressed=true],.tools [aria-pressed=true]:hover{background:#d3e8f5;color:#102b41}
+    #options{display:none}
+    main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-bottom:18px}
+    .sample{display:block;align-self:start;min-width:0;border-radius:8px}
+    .design{min-height:60px;gap:12px}
+    .design i{height:29px;width:29px;flex:none;border-radius:50%;background:#c4dce9;border:1px solid #ffffff4d}
+    [data-finish=leather] i{background:#0f1f34 url('assets/keyshoe-leather.webp') center/610px}
+    [data-finish=walnut] i{background:#633521 url('assets/keyshoe-walnut.webp') center/480px}
+    .design b{font:normal 22px/1.45 Georgia,KS,serif}
+    .design span{font-size:13px;color:#8edaff;margin-left:auto;display:flex;align-items:center;gap:6px}
+    .design span::after{content:"↗";font:18px Arial,sans-serif}
+    .sample:hover span{text-decoration:underline;text-underline-offset:4px}
+    .window{display:block;position:relative;border-radius:17px;overflow:hidden;box-shadow:0 7px 18px #0002,0 0 0 1px #ffffff26;background:#182938}
+    .sample:hover .window{box-shadow:0 0 0 2px #57c5f7}
+    iframe{display:block;border:0;width:100%;height:795px;pointer-events:none;user-select:none}
+    @media(max-width:1090px){
+      main{gap:14px}
+      .design b{font-size:19px}
+      .design{gap:8px}
+      .tools{gap:10px}
+      .modes button{padding-inline:10px}
+    }
+    @media(max-width:949px){
+      .wrap{max-width:430px;width:calc(100% - 24px)}
+      .tools{display:grid;grid-template-columns:1fr auto;gap:7px;padding:7px 0 10px}
+      .title{gap:9px}
+      .title img{width:85px}
+      h1{padding-left:9px;font-size:16px}
+      .modes,#options{display:flex;grid-column:1/-1;font-size:13px}
+      .langs{grid-row:1;grid-column:2;font-size:13px}
+      .langs button{padding-inline:7px;min-height:30px}
+      .modes button,#options button{flex:1;padding-inline:3px}
+      main{display:block}
+      .sample:not(.current){display:none}
+      .design{min-height:51px}
+    }
+    @media(max-width:355px){.title img{width:70px}h1{font-size:14px}.title{gap:6px}}
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="tools wrap">
+      <div class="title">
+        <a id="original" href="./?view=mobile" title="Original preview"><img src="assets/keyshoe.svg" alt="Keyshoe"></a>
+        <h1>Backgrounds</h1>
+      </div>
+      <div class="modes" role="group" aria-label="Section">
+        <button data-section="top">Home</button><button data-section="services">Services</button><button data-section="heritage">Our story</button>
+      </div>
+      <div class="langs" role="group" aria-label="Language">
+        <button data-lang="en" lang="en">EN</button><button data-lang="th" lang="th">ไทย</button>
+      </div>
+      <div id="options" role="group" aria-label="Material">
+        <button data-choice="mist">Mist</button><button data-choice="leather">Leather</button><button data-choice="walnut">Walnut</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <a class="sample current" data-finish="mist" href="./?view=mobile&amp;finish=mist">
+      <div class="design"><i aria-hidden="true"></i><b>Blue mist</b><span>Open</span></div>
+      <div class="window"></div>
+    </a>
+    <a class="sample" data-finish="leather" href="./?view=mobile&amp;finish=leather">
+      <div class="design"><i aria-hidden="true"></i><b>Navy leather</b><span>Open</span></div>
+      <div class="window"></div>
+    </a>
+    <a class="sample" data-finish="walnut" href="./?view=mobile&amp;finish=walnut">
+      <div class="design"><i aria-hidden="true"></i><b>Walnut</b><span>Open</span></div>
+      <div class="window"></div>
+    </a>
+  </main>
+  <script>
+    const find = q => document.querySelector(q);
+    const all = q => Array.from(document.querySelectorAll(q));
+    const cards = all('.sample');
+    const url = new URL(location.href);
+    let lang = url.searchParams.get('lang') === 'th' ? 'th' : 'en';
+    let section = ['services','heritage'].includes(url.hash.slice(1)) ? url.hash.slice(1) : 'top';
+    let finish = ['leather','walnut'].includes(url.searchParams.get('finish')) ? url.searchParams.get('finish') : 'mist';
+
+    // Show a matched crop of each real page. Clicking a panel opens the working site.
+    function align() {
+      const active = cards.filter(card => card.offsetWidth);
+      const frames = active.map(card => card.querySelector('iframe'));
+      const pages = frames.map(frame => frame?.contentDocument);
+      if (!pages.length || pages.some(page => !page?.querySelector('.proof'))) return;
+      let h = 810;
+      if (section === 'top') h = Math.ceil(Math.max(...pages.map(page => {
+        const proof = page.querySelector('.proof');
+        return proof.getBoundingClientRect().bottom + page.defaultView.scrollY;
+      })));
+      frames.forEach((frame,i) => {
+        frame.style.height = h + 'px';
+        const page = pages[i];
+        const y = section === 'top' ? 0 : page.getElementById(section).getBoundingClientRect().top + page.defaultView.scrollY;
+        page.defaultView.scrollTo({top:y, behavior:'instant'});
+      });
+    }
+    function update() {
+      document.documentElement.lang = lang;
+      const th = lang === 'th';
+      const names = th ? ['ฟ้าอมเทา','หนังกรมท่า','ไม้วอลนัต'] : ['Blue mist','Navy leather','Walnut'];
+      find('h1').textContent = th ? 'เทียบพื้นหลัง' : 'Backgrounds';
+      document.title = 'Keyshoe · ' + find('h1').textContent;
+      find('#original').title = th ? 'ดูแบบเดิม' : 'Original preview';
+      find('#original').href = './?view=mobile&lang=' + lang;
+      find('.modes').ariaLabel = th ? 'ส่วนของเว็บไซต์' : 'Section';
+      find('.langs').ariaLabel = th ? 'ภาษา' : 'Language';
+      find('#options').ariaLabel = th ? 'พื้นหลัง' : 'Material';
+      all('[data-section]').forEach((btn,i) => {
+        btn.textContent = (th ? ['หน้าแรก','บริการ','เรื่องของเรา'] : ['Home','Services','Our story'])[i];
+        btn.setAttribute('aria-pressed', btn.dataset.section === section);
+      });
+      all('[data-lang]').forEach(btn => btn.setAttribute('aria-pressed',btn.dataset.lang === lang));
+      all('[data-choice]').forEach((btn,i) => {
+        btn.textContent = names[i];
+        btn.setAttribute('aria-pressed',btn.dataset.choice === finish);
+      });
+      cards.forEach((card,i) => {
+        const type = card.dataset.finish;
+        card.classList.toggle('current', type === finish);
+        card.querySelector('b').textContent = names[i];
+        card.querySelector('span').textContent = th ? 'ดูเต็มหน้า' : 'Open';
+        const path = './?view=mobile&lang=' + lang + '&finish=' + type;
+        card.href = path + '#' + section;
+        const slot = card.querySelector('.window');
+        if (slot.dataset.language === lang) return;
+        const frame = document.createElement('iframe');
+        frame.tabIndex = -1;
+        frame.title = names[i];
+        frame.inert = true;
+        frame.setAttribute('aria-hidden','true');
+        frame.addEventListener('load', () => {
+          align();
+          frame.contentDocument?.fonts.ready.then(align);
+        });
+        frame.src = path + '&board=1';
+        slot.dataset.language = lang;
+        slot.replaceChildren(frame);
+      });
+      url.searchParams.set('lang',lang);
+      url.searchParams.set('finish',finish);
+      url.hash = section;
+      history.replaceState(null,'',url);
+      requestAnimationFrame(align);
+    }
+    all('[data-lang]').forEach(btn => btn.onclick = () => { lang = btn.dataset.lang; update(); });
+    all('[data-choice]').forEach(btn => btn.onclick = () => { finish = btn.dataset.choice; update(); });
+    all('[data-section]').forEach(btn => btn.onclick = () => { section = btn.dataset.section; update(); });
+    window.addEventListener('resize', () => requestAnimationFrame(align));
+    window.addEventListener('pageshow', align);
+    update();
+  </script>
+</body>
+</html>

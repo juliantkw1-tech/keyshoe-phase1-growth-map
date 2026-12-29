@@ -1,0 +1,160 @@
+/* The plain preview URL keeps the original palette. */
+.finish-switch { display: none; }
+html[data-finish] {
+  background: #233242;
+  scroll-padding-top: 105px;
+  --grain: none;
+  --surface: #c8dce6;
+  --veil: transparent;
+  --panel: #d9e8ef;
+  --panel-tint: transparent;
+  --grain-size: 680px;
+}
+html[data-finish="mist"] {
+  --ink: #102f43;
+  --link: #005e88;
+  --copy: #28485d;
+  --muted: #335469;
+  --rule: #9dbbc9;
+  --paper: #d4e5ed;
+  --ice: #bbd4e0;
+  --panel: #c9dfe9;
+  --surface: #c4dce9;
+}
+html[data-finish="leather"] {
+  --ink: #edf6ff;
+  --link: #77d6ff;
+  --copy: #ccdaeb;
+  --muted: #b4c9dc;
+  --rule: #40566f;
+  --paper: #192f47;
+  --ice: #102239;
+  --grain: url('assets/keyshoe-leather.webp');
+  --surface: #111f34;
+  --veil: #00152b46;
+  --panel: #0d1c30;
+  --panel-tint: #091c32d6;
+  --grain-size: 750px;
+  color-scheme: dark;
+}
+html[data-finish="walnut"] {
+  --ink: #30221a;
+  --link: #125572;
+  --copy: #473528;
+  --muted: #594334;
+  --rule: #bea78d;
+  --paper: #efdfc9;
+  --ice: #dec8ac;
+  --grain: url('assets/keyshoe-walnut.webp');
+  --surface: #3d2317;
+  --veil: #200f0854;
+  --panel: #e3ceb3;
+  --panel-tint: #efddc4ed;
+  --grain-size: 820px;
+  --light: #f6e6d5;
+}
+[data-finish] .shell.mobile { border-color: #ffffff26; }
+[data-finish] :is(.header, .hero-shade, footer) {
+  background-color: var(--surface);
+  background-image: linear-gradient(var(--veil),var(--veil)), var(--grain);
+  background-size: auto, var(--grain-size) auto;
+}
+[data-finish] :is(.section:not(.results), .proof) {
+  background-color: var(--panel);
+  background-image: linear-gradient(var(--panel-tint),var(--panel-tint)), var(--grain);
+  background-size: auto, var(--grain-size) auto;
+}
+[data-finish] .proof { background-color: var(--ice); }
+[data-finish] .proof strong, [data-finish] .menu { color: var(--ink); }
+[data-finish] :is(.filters button, .service-search input, dialog select, dialog textarea) { border-color: var(--rule); }
+[data-finish] :is(.service-search input, dialog select, dialog textarea) { background: var(--paper); }
+[data-finish] .filters button:is(.selected,:hover) { border-color: var(--link); }
+[data-finish] .header nav, [data-finish] .header nav a { border-color: var(--rule); }
+[data-finish] .hero { background: var(--surface); }
+[data-finish] .hero-shade {
+  mask-image: linear-gradient(90deg, #000 28%, #000e 39%, #0009 54%, transparent 85%);
+}
+[data-finish="mist"] .hero-shade {
+  mask-image: linear-gradient(90deg, #000 30%, #000f 37%, #000c 48%, transparent 78%);
+}
+[data-finish="mist"] :is(.hero, .hero .btn.outline) { color: var(--ink); }
+[data-finish="mist"] :is(.hero h1 em, .hero-since span, .kicker) { color: var(--link); }
+[data-finish="mist"] .hero-since i { background: var(--link); }
+[data-finish="mist"] :is(.hero p, .hero-since) { color: var(--copy); }
+[data-finish="mist"] .hero .btn.outline { border-color: #466a80; }
+[data-finish="mist"] .hero .btn.outline:hover { background: #ffffff52; }
+[data-finish="mist"] .hero :focus-visible { outline-color: var(--link); }
+[data-finish="mist"] .service-card { background-color: #ddecf2; }
+[data-finish="leather"] .filters button.selected { color: var(--night); }
+[data-finish="leather"] :is(.proof, .heritage, .visit),
+[data-finish="walnut"] :is(.heritage, .visit) {
+  background-color: var(--surface);
+  background-image: linear-gradient(#04112638,#030e205c), var(--grain);
+  background-size: auto, var(--grain-size) auto;
+}
+[data-finish="leather"] .header { border-bottom: 1px dashed #bda57c99; }
+[data-finish="leather"] .proof { border-block: 1px dashed #bda57c99; }
+[data-finish="leather"] .header nav.open { background-color: var(--ice); }
+[data-finish="walnut"] :is(.heritage,.visit) {
+  background-image: linear-gradient(#21110859,#21110896), var(--grain);
+}
+[data-finish="walnut"] :is(.header,.menu,footer) { color: #faecdd; }
+[data-finish="walnut"] .header nav.open { color: var(--ink); }
+[data-finish="walnut"] .header nav:not(.open) a:hover { color: var(--sky); }
+[data-finish="walnut"] .hero p { color: #ffefe0; }
+[data-finish="walnut"] .hero .btn.outline { border-color: #edccaa; }
+[data-finish="walnut"] :is(.timeline, .visit-details) { border-color: #b89a7c; }
+[data-finish="walnut"] .timeline button:not(.active) { color: var(--light); }
+[data-finish="walnut"] :is(.header,footer) :focus-visible { outline-color: var(--sky); }
+[data-finish]:not([data-finish="mist"]) .brand img { filter: brightness(1.3) drop-shadow(0 1px 2px #0006); }
+@container (max-width: 720px) {
+  [data-finish] .hero-images { bottom: 40%; }
+  [data-finish] .hero-photo { background-position: center 40%; }
+  [data-finish] .hero-shade {
+    mask-image: linear-gradient(to bottom, transparent 8%, #0005 18%, #000e 30%, #000 41%);
+  }
+  [data-finish="mist"] .hero-shade {
+    mask-image: linear-gradient(to bottom, transparent 10%, #0004 17%, #000f 29%, #000 39%);
+  }
+  [data-finish="mist"] .hero-pagination [data-slide]:not(.active)::after { background: #678b9e; }
+  [data-finish="mist"] .hero-pagination .pause { background: #123b53; border: none; }
+  [data-finish] .hero-content { padding-top: 185px; }
+}
+/* A slim second toolbar is outside the site and the desktop scaling context. */
+[data-finish] .previewbar { --ink:#092840; --ice:#ddedf5; --light:#d3e6f1; flex-wrap: wrap; row-gap: 5px; }
+[data-finish] .finish-switch {
+  grid-column: 1/-1;
+  flex: 0 0 100%;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: normal;
+}
+.finish-switch :is(button,a) {
+  background: transparent; color: #dbe8ed; display: inline-flex;
+  align-items: center; gap: 6px; padding: 5px 11px; border-radius: 5px;
+  min-height: 36px; white-space: nowrap; line-height: 1.3;
+}
+.finish-switch button::before {
+  content: ''; width: 14px; height: 14px; border-radius: 50%; background: #c4dce9;
+  box-shadow: 0 0 0 1px #ffffff63;
+}
+.finish-switch [data-choice="leather"]::before { background: #121d2f url('assets/keyshoe-leather.webp') center/470px; }
+.finish-switch [data-choice="walnut"]::before { background: #623726 url('assets/keyshoe-walnut.webp') center/470px; }
+.finish-switch button:hover { background: #173a54; }
+.finish-switch button[aria-pressed="true"] { background: #254861; box-shadow: inset 0 0 0 1px #69c9ef; }
+.finish-switch a { color: var(--sky); text-decoration: underline; text-underline-offset: 3px; }
+.finish-switch a:focus-visible { outline-color: var(--sky); }
+@media (max-width: 400px) {
+  .finish-switch :is(button,a) { padding-inline: 6px; gap: 5px; }
+  [data-finish] .finish-switch { font-size: 12px; gap: 2px; }
+}
+@media (max-width: 336px) {
+  .finish-switch :is(button,a) { padding-inline: 4px; }
+}
+/* Each comparison panel contains this exact page, paused at the same slide. */
+html[data-sample] { scroll-padding-top: 0; scrollbar-width: none; scroll-behavior: auto; overflow: hidden; }
+[data-sample] .previewbar { display: none; }
+[data-sample] .shell.mobile { margin: 0; border: 0; border-radius: 0; max-width: none; }
+[data-sample] .hero-photo { animation: none; transition: none; }
