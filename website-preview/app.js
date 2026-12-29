@@ -373,9 +373,15 @@ function setMenu(open) {
   nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', open);
   menu.setAttribute('aria-label', strings.menu[Number(open)]);
-  menu.textContent = open ? '×' : '☰';
 }
 menu.onclick = () => setMenu(!nav.classList.contains('open'));
+qs('.header .brand').addEventListener('click', () => setMenu(false));
+qs('.header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
 nav.querySelectorAll('a').forEach(link => link.onclick = () => setMenu(false));
 
 function renderLanguage() {

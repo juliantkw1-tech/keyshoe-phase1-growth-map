@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Keyshoe design concept: specialist shoe repairs, bag restoration and key cutting, with two generations of craftsmanship.">
     <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#07243B">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=catalog1">
+    <link rel="stylesheet" href="style.css?v=keyblue1">
   </head>
   <body>
     <div class="previewbar">
@@ -25,11 +26,10 @@
     </div>
     <div class="stage">
       <div id="shell" class="shell">
-        <main class="site">
+        <main class="site" id="top">
           <header class="header">
             <a class="brand" href="#top" aria-label="Keyshoe home" data-th-aria="หน้าแรกของ Keyshoe">
-              <span class="brand-mark">K<span>✦</span></span>
-              <span>KEYSHOE<small data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">REPAIR · RESTORE · RENEW</small></span>
+              <img src="assets/keyshoe.svg" width="294" height="92" alt="Keyshoe">
             </a>
             <nav id="nav">
               <a href="#services" data-th="บริการ">Services</a>
@@ -38,9 +38,14 @@
               <a href="#visit" data-th="ที่ตั้งร้าน">Visit Us</a>
             </nav>
             <button class="btn small quote" data-quote data-th="ขอประเมินราคา">Get a Quote</button>
-            <button class="menu" aria-controls="nav" aria-label="Open menu" aria-expanded="false">☰</button>
+            <button class="menu" aria-controls="nav" aria-label="Open menu" aria-expanded="false">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 5.5h18M3 12h18M3 18.5h18"/>
+                <path d="m5 5 14 14M5 19 19 5"/>
+              </svg>
+            </button>
           </header>
-          <section class="hero" id="top">
+          <section class="hero">
             <div class="hero-images" aria-hidden="true">
               <div class="hero-photo hero-bag active"></div>
               <div class="hero-photo hero-shoe"></div>
@@ -221,9 +226,8 @@
             </div>
           </section>
           <footer>
-            <a class="brand" href="#top">
-              <span class="brand-mark">K<span>✦</span></span>
-              <span>KEYSHOE<small data-th="ก่อตั้งปี 1983">ESTABLISHED 1983</small></span>
+            <a class="brand" href="#top" aria-label="Keyshoe home" data-th-aria="หน้าแรกของ Keyshoe">
+              <img src="assets/keyshoe.svg" width="294" height="92" alt="Keyshoe">
             </a>
             <span data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">Repair. Restore. Renew.</span>
             <span data-th="ตัวอย่างเว็บไซต์ · ภาพประกอบ">Design concept · illustrative photography</span>
@@ -259,6 +263,6 @@
       </div>
     </dialog>
     <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=catalog1"></script>
+    <script src="app.js?v=keyblue1"></script>
   </body>
 </html>
