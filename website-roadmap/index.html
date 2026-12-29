@@ -105,6 +105,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 .album-top{margin:4px 0 15px;border-top:1px solid #e7ebe4;padding-top:14px}
 .album-filters{gap:6px}
 .album-filters button{border-radius:30px;padding:0 14px;min-height:38px;font-size:14px}
+.album-filters button[data-group="Google Maps"]{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:4px;border-color:#87a89c}
+.album-filters button[data-group="Google Maps"] svg{flex:none}
 .album-filters button[aria-pressed=true]{color:#fff;background:#194c40;border-color:#194c40}
 .album-filters span{font-size:12px;opacity:.82;margin-left:3px}
 #copy-album{display:flex;align-items:center;justify-content:center;gap:6px;border:none;color:#164c40;min-height:38px;font-weight:600;padding:6px 9px}
@@ -141,8 +143,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 #photo-info{display:block;min-width:0}
 #photo-source:not([hidden]){display:inline-block;border:none;min-height:0;border-radius:4px;font:14px/1.35 Arial,sans-serif;padding:5px 0;color:#d3efcf;text-underline-offset:3px}
 #photo-stage img.small-preview{max-height:405px}
-.album-card[data-group="Reviews"] .frame:after{content:"Review";position:absolute;bottom:7px;left:7px;padding:4px 8px;border-radius:15px;background:#102c26e8;color:white;font:12px/1.1 Arial,sans-serif}
-#review-note{color:#52685e;font-size:14px;line-height:1.45;margin:0 0 14px}
+.map-badge{position:absolute;bottom:7px;left:7px;padding:5px 9px;border-radius:15px;background:#102c26ed;color:white;font:600 12px/1.1 Arial,sans-serif;pointer-events:none}
+#maps-note,#review-note{color:#52685e;font-size:14px;line-height:1.45;margin:0 0 14px}
 @media(max-width:1030px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.album-card .caption{gap:5px}}
 @media(max-width:640px){
@@ -151,10 +153,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #store-photos[open] summary:after{content:'×';font-size:23px}
  .album{padding:0 12px 13px}
  .album-top{gap:6px;margin-top:0;padding-top:12px;margin-bottom:13px}
- .album-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ .album-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
+ .album-filters button[data-group="Google Maps"]{grid-column:span 2}
+ .map-badge{font-size:11px;padding:4px 7px}
  .album-filters button{padding:0 3px;min-height:41px;font-size:13px}
  .album-filters span{display:none}
- .album-filters button:nth-child(-n+2) span{display:inline}
+ .album-filters button:nth-child(-n+3) span{display:inline;margin-left:0}
  .album-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 9px}
  .album-card .caption{font-size:13px;margin:7px 0 0;gap:4px}
  .num-photo{display:none}
@@ -168,7 +172,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #photo-caption{font-size:19px}
 }
 @media(max-width:380px){.album-filters button{padding:0 2px;font-size:12px}.album-card .caption{font-size:12px}}
-@media(max-width:340px){.album-filters button:first-child span{display:none}}
+@media(max-width:360px){.album-filters button[data-group="Google Maps"] svg{display:none}}
+@media(max-width:319px){.album-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.album-filters button[data-group="Google Maps"]{grid-row:1}}
 @media(max-height:500px){#photo-stage img{height:calc(100vh - 150px);height:calc(100dvh - 150px)}.lightbar{padding-block:5px}}
 
 .hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -224,6 +229,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
   <div class="album-top">
    <div class="album-filters" id="album-filters" role="group" aria-label="Filter store photos">
     <button type="button" data-group="All" aria-pressed="true">All <span>20</span></button>
+    <button type="button" data-group="Google Maps" aria-pressed="false" aria-controls="album-photos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Google Maps <span>9</span></button>
     <button type="button" data-group="New" aria-pressed="false">New <span>10</span></button>
     <button type="button" data-group="Entrance" aria-pressed="false">Entrance <span>5</span></button>
     <button type="button" data-group="Team" aria-pressed="false">Team <span>1</span></button>
@@ -233,6 +239,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
    <button type="button" id="copy-album"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14l4-4M8 10l-2 2a4.25 4.25 0 0 0 6 6l2-2m2-2 2-2a4.25 4.25 0 0 0-6-6l-2 2"/></svg><span aria-live="polite">Copy album link</span></button>
    <input readonly hidden id="album-link" aria-label="Copy this album link">
   </div>
+  <p hidden id="maps-note">Visitors shared 4 views of the shop and 5 photos of their items on Google Maps. Open any photo to see its source.</p>
   <p hidden id="review-note">Visitors shared these photos in Google Maps reviews. They show individual items and don’t confirm which repairs Keyshoe carried out.</p>
   <div id="album-photos" class="album-grid">
    <a class="album-card" href="store-photos/01-storefront.webp" data-group="Entrance" data-title="Parkway Parade storefront" aria-label="View photo 1 · Parkway Parade storefront" aria-haspopup="dialog">
@@ -491,17 +498,42 @@ document.addEventListener('click',e=>{if(!e.target.closest('header'))menu.hidden
 const gallery=el('collection'),favourites=el('favourites')
 const storePhotos=el('store-photos')
 const albumCards=Array.from(el('album-photos').children), albumFilters=el('album-filters')
+const albumViews=new Map(Array.from(albumFilters.children,button=>{
+ const group=button.dataset.group
+ const hash=group==='All'?'#store-photos':'#store-photos-'+group.toLowerCase().replaceAll(' ','-')
+ return [hash,group]
+}))
+const mapsCards=albumCards.filter(card=>card.dataset.source?.startsWith('https://www.google.com/maps/'))
+for(const card of mapsCards){
+ const badge=document.createElement('span')
+ badge.className='map-badge'
+ badge.textContent='Google Maps'
+ card.querySelector('.frame').append(badge)
+ card.setAttribute('aria-label',card.getAttribute('aria-label')+' · Google Maps')
+}
+albumFilters.querySelector('[data-group="Google Maps"] span').textContent=mapsCards.length
+let albumHash='#store-photos'
 const viewer=el('photo-viewer'), stage=el('photo-stage'), fullPhoto=el('photo-image')
 let visiblePhotos=albumCards, photoIndex=0, touchStart=null
 function filterAlbum(group){
  for(const button of albumFilters.children)button.setAttribute('aria-pressed',String(button.dataset.group===group))
- for(const card of albumCards)card.hidden=group!=='All'&&card.dataset.group!==group&&card.dataset.collection!==group
+ albumHash=Array.from(albumViews).find(([,name])=>name===group)[0]
+ for(const card of albumCards){
+  const matches=group==='Google Maps'?mapsCards.includes(card):group==='All'||card.dataset.group===group||card.dataset.collection===group
+  card.hidden=!matches
+ }
+ el('maps-note').hidden=group!=='Google Maps'
  el('review-note').hidden=group!=='Reviews'
+ el('album-link').hidden=true
+ clearTimeout(copyTimer)
+ el('copy-album').querySelector('span').textContent=albumCopyLabel()
  visiblePhotos=albumCards.filter(card=>!card.hidden)
 }
 albumFilters.addEventListener('click',event=>{
  const button=event.target.closest('button')
- if(button)filterAlbum(button.dataset.group)
+ if(!button)return
+ filterAlbum(button.dataset.group)
+ if(location.hash!==albumHash)history.replaceState(null,'',albumHash)
 })
 function displayPhoto(index){
  photoIndex=(index+visiblePhotos.length)%visiblePhotos.length
@@ -553,16 +585,17 @@ stage.addEventListener('touchend',event=>{
   displayPhoto(photoIndex+(dx<0?1:-1))
 },{passive:true})
 viewer.addEventListener('close',()=>{touchStart=null;fullPhoto.removeAttribute('src')})
+function albumCopyLabel(){return albumHash==='#store-photos'?'Copy album link':'Copy view link'}
 let copyTimer
 el('copy-album').onclick=async()=>{
- const url=new URL('#store-photos',location.href).href
+ const url=new URL(albumHash,location.href).href
  const label=el('copy-album').querySelector('span'), fallback=el('album-link')
  clearTimeout(copyTimer)
  try{
   await navigator.clipboard.writeText(url)
   label.textContent='Link copied'
   fallback.hidden=true
-  copyTimer=setTimeout(()=>{label.textContent='Copy album link'},2200)
+  copyTimer=setTimeout(()=>{label.textContent=albumCopyLabel()},2200)
  }catch{
   fallback.hidden=false
   fallback.value=url
@@ -574,8 +607,8 @@ storePhotos.addEventListener('toggle',()=>{
  if(!storePhotos.open){
   filterAlbum('All')
   el('album-link').hidden=true
-  if(location.hash==='#store-photos')removeFragment()
- }else if(location.hash!=='#store-photos')history.replaceState(null,'','#store-photos')
+  if(albumViews.has(location.hash))removeFragment()
+ }else if(!albumViews.has(location.hash))history.replaceState(null,'',albumHash)
 })
 
 let returnFocus=null
@@ -589,7 +622,8 @@ function libraryHash(){
      gallery.querySelector('.dismiss').focus()
    }
  }else if(gallery.open)gallery.close()
- if(id==='#store-photos'){
+ if(albumViews.has(id)){
+   filterAlbum(albumViews.get(id))
    storePhotos.open=true
    storePhotos.scrollIntoView({block:'start'})
    storePhotos.querySelector('summary').focus({preventScroll:true})
