@@ -90,7 +90,7 @@ html[data-mood="soft"] .hero-shade {
   mask-image: linear-gradient(90deg, #000 27%, #000f 31%, #000e 41%, #0009 53%, #0002 71%, transparent 86%);
 }
 html[data-mood="soft"] .hero-shade::after { background-position: left 50%; }
-html[data-mood="soft"] .proof {
+html[data-mood="soft"][data-finish] .proof {
   background: linear-gradient(115deg,var(--panel),var(--ice));
   border: 0;
   box-shadow: inset 0 1px 0 #ffffff17, inset 0 -1px 0 #1020330e;
@@ -107,6 +107,10 @@ html[data-mood="soft"][data-finish="mist"] :is(.story-copy,.visit) {
 }
 html[data-mood="soft"] .finish-switch [data-choice="leather"]::before { background: linear-gradient(140deg,#3a536d,#112338); }
 html[data-mood="soft"] .finish-switch [data-choice="walnut"]::before { background: linear-gradient(140deg,#91674f,#432e26); }
+@container (min-width:721px) {
+  html[data-mood="soft"] .header nav.open { color: inherit; background: transparent; }
+  html[data-mood="soft"][data-finish="walnut"] .header nav.open a:hover { color: var(--sky); }
+}
 @container (max-width:720px) {
   html[data-mood="soft"] .hero-images { bottom: 53%; }
   html[data-mood="soft"] .hero-photo { background-position: center 46%; }
