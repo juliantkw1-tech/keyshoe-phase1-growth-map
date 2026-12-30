@@ -89,15 +89,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 }
 @media(max-width:394px){.actions{gap:0 10px}.actions a,.cb a{font-size:13px}.actions .primary{padding:8px 10px}.cb h2{font-size:17px}.cb button{padding:10px 7px}.cb{gap:8px}.demo{gap:10px}.demo b,.demo a{font-size:13px}}
 @media(max-width:359px){header .row svg{display:none}.hero{padding:18px}.demo{padding:5px 10px}#panel .tabs button{font-size:12px}.cb h2{font-size:16px}.cb{padding:6px 10px}.hero h1{font-size:30px}.task:has(.count) label{min-width:93px}.guide,.task .personal{margin-left:0}.hero .between{width:100%}.hero .track{width:100%}}
-#store-photos{margin-top:12px;scroll-margin-top:14px;border:1px solid #dce1db;border-radius:15px;background:#fff}
-#store-photos summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:13px 18px;border-radius:14px}
-#store-photos summary::-webkit-details-marker{display:none}
-#store-photos summary svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
-#store-photos summary small{display:block;margin-top:4px;line-height:1.35;color:#52685e}
-#store-photos summary:after{content:'View album  ›';margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
-#store-photos[open] summary:after{content:'Close ×'}
-#store-photos[open] summary b{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.6px}
-#store-photos summary:hover{background:#f6f9f4}
+.album-library{margin-top:12px;scroll-margin-top:14px;border:1px solid #dce1db;border-radius:15px;background:#fff}
+.album-library summary{display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none;padding:13px 18px;border-radius:14px}
+.album-library summary::-webkit-details-marker{display:none}
+.album-library summary svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
+.album-library summary small{display:block;margin-top:4px;line-height:1.35;color:#52685e}
+.album-library summary:after{content:'View album  ›';margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
+.album-library[open] summary:after{content:'Close ×'}
+.album-library[open] summary b{font:normal 26px/1.1 Georgia,serif;letter-spacing:-.6px}
+.album-library summary:hover{background:#f6f9f4}
 .album{padding:0 18px 17px}
 .album [hidden],.lightbar [hidden]{display:none}
 .album-top,.album-filters,.album-source,.lightbar,.lightbar>div{display:flex;align-items:center;flex-wrap:wrap}
@@ -161,9 +161,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 @media(max-width:1030px){.album-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.album-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.album-card .caption{gap:5px}}
 @media(max-width:640px){
- #store-photos summary{padding:14px 12px;gap:10px}
- #store-photos summary:after{content:'＋';font-size:19px}
- #store-photos[open] summary:after{content:'×';font-size:23px}
+ .album-library summary{padding:14px 12px;gap:10px}
+ .album-library summary:after{content:'＋';font-size:19px}
+ .album-library[open] summary:after{content:'×';font-size:23px}
  .album{padding:0 12px 13px}
  .album-top{gap:6px;margin-top:0;padding-top:12px;margin-bottom:13px}
  .album-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%}
@@ -199,6 +199,47 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  .hero-actions button,.site-link{padding:10px 11px;font-size:13px}
 }
 @media(max-width:374px){.hero-actions button,.site-link{width:100%}}
+.album-library:not([open])>summary:after{content:attr(data-action)}
+.mentions-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0 15px;border-top:1px solid #e7ebe4}
+.mentions-tools p{margin:0;color:#52685e;font-size:14px;line-height:1.45}
+.mentions-tools .album-filters{display:flex;width:auto}
+.mentions-tools button{padding:0 14px;min-width:58px}
+#website-mentions:not(.thai) [lang="th"],#website-mentions.thai [lang="en"]{display:none}
+.mention-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mention-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.mention-shot{display:block;width:100%;color:#163e35;text-decoration:none}
+.mention-shot .capture{display:block;position:relative;aspect-ratio:1.45;overflow:hidden;border:1px solid #dce1db;border-radius:10px;background:white}
+.mention-shot img{display:block;width:100%;height:100%;object-fit:contain}
+.mention-shot svg{position:absolute;bottom:9px;right:9px;padding:7px;background:#163f36;color:white;border-radius:50%;box-shadow:0 1px 6px #15352f30}
+.mention-shot:hover .capture{border-color:#457b67}
+.mention-shot:hover svg{background:#275b4e}
+.mention-shot .cap{display:block;color:#596e63;font:600 11px/1.4 Arial,sans-serif;letter-spacing:1.15px;text-transform:uppercase;margin:14px 0 5px}
+.mention-shot b{display:block;font:normal 23px/1.14 Georgia,serif;letter-spacing:-.5px}
+.mention-card p{font-size:14px;line-height:1.5;color:#425a50;margin:7px 0 9px}
+.mention-card p[lang="th"]{font-size:15px;line-height:1.55}
+.mention-card .guide-links{margin-top:auto}
+.mention-card .guide-links a{min-height:38px;font-weight:600;gap:5px}
+.mentions-date{display:block;color:#546e60;font-size:13px;line-height:1.5;border-top:1px solid #e7ebe4;margin-top:11px;padding-top:12px}
+#photo-viewer.reading{width:min(1250px,96vw)}
+.reading #photo-stage{cursor:zoom-in;overflow:auto}
+.reading #photo-stage img{height:min(73dvh,66vw)}
+.reading #photo-stage.zoomed{display:block;cursor:zoom-out;touch-action:auto;max-height:70vh;max-height:70dvh}
+.reading #photo-stage.zoomed img{width:max(145%,1140px);height:auto;max-width:none}
+#photo-zoom{font-size:14px;font-weight:bold;min-width:76px;padding:0 11px;border-radius:22px}
+@media(max-width:760px){
+ .mention-grid{grid-template-columns:1fr;gap:18px}
+ .mention-card + .mention-card{padding-top:18px;border-top:1px solid #e7ebe4}
+ .mention-shot .cap{margin-top:11px}
+ .mentions-tools{gap:9px;padding-bottom:12px}
+ .mentions-tools .album-filters button{padding:0 13px}
+ #photo-viewer.reading{width:100vw}
+ .reading #photo-stage img{height:min(60dvh,71vw)}
+ #photo-viewer.reading .lightbar>div{flex-wrap:nowrap}
+ #photo-viewer.reading #photo-info{display:block}
+}
+@media(max-width:640px){.album-library:not([open])>summary:after{content:'＋'}}
+@media(max-width:400px){.reading #photo-counter{font-size:13px}#photo-zoom{padding:0 7px;min-width:68px;font-size:13px}}
+@media(max-height:500px){.reading #photo-stage img,.reading #photo-stage.zoomed{max-height:calc(100dvh - 144px)}.reading #photo-stage.zoomed img{max-height:none}}
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -236,8 +277,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  <div class="actions"><a class="primary" href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Open PDF ↗</a><a href="Keyshoe-Photo-Checklist.pdf" download="Keyshoe-Photo-Checklist.pdf">Download PDF</a></div></div>
 </section>
 </section>
-<details id="store-photos">
- <summary><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 28 images · 3 source links</small></span></summary>
+<details id="store-photos" class="album-library">
+ <summary data-action="View album  ›"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 28 images · 3 source links</small></span></summary>
  <div class="album">
   <div class="album-top">
    <div class="album-filters" id="album-filters" role="group" aria-label="Filter store photos and source links">
@@ -409,10 +450,67 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
   </div>
  </div>
 </details>
+<details id="website-mentions" class="album-library">
+ <summary data-action="View screenshots  ›">
+  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2"/><path d="M2 8h20M6 12h5v5H6zm9 0h3m-3 4h3M6 5.8h.01m3 0h.01"/></svg>
+  <span><b>Website mentions</b><small>3 screenshots · ThreeBestRated, Cheap &amp; Good and Parkway Parade</small></span>
+ </summary>
+ <div class="album">
+  <div class="mentions-tools">
+   <p lang="en">Tap a screenshot to view it here. Zoom in to read the text.</p>
+   <p lang="th">แตะภาพเพื่อเปิดดูในหน้านี้ แล้วซูมอ่านข้อความได้เลย</p>
+   <div id="mention-language" class="album-filters" role="group" aria-label="Language for the website notes">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+   </div>
+  </div>
+  <div class="mention-grid">
+   <section class="mention-card">
+    <a class="mention-shot" href="mentions/Keyshoe-ThreeBestRated-Katong.jpg" aria-haspopup="dialog" aria-label="View ThreeBestRated Singapore screenshot" data-title="ThreeBestRated Singapore" data-group="Screenshot" data-credit="Open original page" data-x="0.83" data-y="0.59">
+     <span class="capture">
+      <img src="mentions/Keyshoe-ThreeBestRated-Katong.jpg" loading="lazy" decoding="async" width="1288" height="786" alt="Keyshoe appears on the right of the Katong locksmith guide, with the Parkway Parade address and unit #03-16.">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+     </span>
+     <span class="cap">01 · Key cutting</span><b>ThreeBestRated Singapore</b>
+    </a>
+    <p lang="en">ThreeBestRated lists Keyshoe Enterprises at #03-16 among its three recommended locksmiths in Katong. Look for our blue key sign on the right.</p>
+    <p lang="th">ThreeBestRated แนะนำ Keyshoe Enterprises ห้อง #03-16 เป็นหนึ่งในสามร้านช่างกุญแจในย่าน Katong สังเกตป้ายกุญแจสีฟ้าทางขวาของภาพ</p>
+    <div class="guide-links"><a href="https://threebestrated.sg/locksmiths-in-katong" target="_blank" rel="noopener noreferrer" aria-label="Open the original ThreeBestRated Singapore page">Visit website <span aria-hidden="true">↗</span></a></div>
+   </section>
+   <section class="mention-card">
+    <a class="mention-shot" href="mentions/Keyshoe-Cheap-and-Good-Parkway.jpg" aria-haspopup="dialog" aria-label="View Cheap &amp; Good screenshot" data-title="Cheap &amp; Good" data-group="Screenshot" data-credit="Open original page" data-x="0.40" data-y="0.25">
+     <span class="capture">
+      <img src="mentions/Keyshoe-Cheap-and-Good-Parkway.jpg" loading="lazy" decoding="async" width="1348" height="926" alt="The K Shoes &amp; Bags Services entry mentions Keyshoe Enterprise in its first paragraph and lists Parkway Parade under Address.">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+     </span>
+     <span class="cap">02 · Shoe repair</span><b>Cheap &amp; Good</b>
+    </a>
+    <p lang="en">The guide mentions Keyshoe Enterprise under K Shoes &amp; Bags Services. It lists Parkway Parade with three other locations, so the customer review could refer to any of them.</p>
+    <p lang="th">ย่อหน้าแรกในหัวข้อ K Shoes &amp; Bags Services กล่าวถึง Keyshoe Enterprise และระบุ Parkway Parade รวมกับอีกสามสาขา รีวิวในบทความไม่ได้เจาะจงว่าสาขาไหน</p>
+    <div class="guide-links"><a href="https://cheapandgood.sg/shoe-repair-singapore/" target="_blank" rel="noopener noreferrer" aria-label="Open the original Cheap &amp; Good page">Visit website <span aria-hidden="true">↗</span></a></div>
+   </section>
+   <section class="mention-card">
+    <a class="mention-shot" href="mentions/Keyshoe-Parkway-Parade-1983.jpg" aria-haspopup="dialog" aria-label="View Parkway Parade screenshot" data-title="Parkway Parade" data-group="Screenshot" data-credit="Open original page" data-x="0.35" data-y="0.50">
+     <span class="capture">
+      <img src="mentions/Keyshoe-Parkway-Parade-1983.jpg" loading="lazy" decoding="async" width="1348" height="926" alt="The mall directory shows the shop and describes the first Keyshoe branch opening at Parkway Parade in 1983.">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+     </span>
+     <span class="cap">03 · Our story</span><b>Parkway Parade</b>
+    </a>
+    <p lang="en">The mall confirms that Keyshoe opened its first shop at Parkway Parade in 1983. The story is just below the storefront photo.</p>
+    <p lang="th">เว็บไซต์ของห้างยืนยันว่า Keyshoe เปิดร้านแห่งแรกที่ Parkway Parade ในปี 1983 อ่านได้จากข้อความใต้ภาพหน้าร้าน</p>
+    <div class="guide-links"><a href="https://www.parkwayparade.com.sg/store-directory/keyshoe-enterprises/" target="_blank" rel="noopener noreferrer" aria-label="Open the original Parkway Parade page">Visit website <span aria-hidden="true">↗</span></a></div>
+   </section>
+  </div>
+  <small class="mentions-date" lang="en">Captured 30 December 2026 · Two local guides and the official mall directory.</small>
+  <small class="mentions-date" lang="th">บันทึกภาพเมื่อ 30 ธันวาคม 2026 จากเว็บแนะนำร้าน 2 แห่งและเว็บไซต์ทางการของห้าง</small>
+ </div>
+</details>
 <dialog id="photo-viewer" aria-labelledby="photo-caption">
  <div class="lightbar">
   <span id="photo-counter" aria-live="polite"></span>
   <div>
+   <button type="button" id="photo-zoom" hidden>Zoom in</button>
    <a id="photo-download" download title="Download photo" aria-label="Download photo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
    <a id="photo-original" target="_blank" rel="noopener" title="Open larger image" aria-label="Open larger image in a new tab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></a>
    <button type="button" id="photo-close" aria-label="Close photo" autofocus>×</button>
@@ -454,6 +552,7 @@ const resources = {
  library: ['Browse 31 references','#inspiration'],
  favourites: ['9 favourites & notes','#favourites'],
  photos: ['Store photos','#store-photos'],
+ mentions: ['Website mentions','#website-mentions'],
  pdf: ['Photo checklist (PDF)','Keyshoe-Photo-Checklist.pdf'],
  keyLogo: ['Storefront key logo (SVG)','../website-preview/assets/keyshoe.svg'],
  mobile: ['Mobile preview','../website-preview/?view=mobile'],
@@ -487,8 +586,8 @@ const briefs=[
  ['Direction','Make it easy to spot a repair, then show the quality of the work and the family behind it.','Use the homepage structure from Heel & Sole Man, clear photos of parts and equipment from Plus One, and close-ups of valued belongings from Evans. Use original textures and a concise service menu.',['favourites','heel','plus','evans']],
  ['Design preview','Moei prefers a deep navy leather background with fine grain and soft light from the right. Try the grain at 25% to see how it looks from a distance. The final choice is open.','Compare the three grain sizes, then use the slider to adjust the texture without scaling text or photos. The earlier blue mist, navy leather and walnut designs remain available in the original and Soft Luxury styles. Check how easily you can read the service list on mobile. Keep the horizontal storefront key (#009BE5) in the header and footer. The main preview uses navy (#07243B), white and light blue (#54D1FF). Keep orange (#FF913D) to about 5% for buttons and small markers. Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline.',['navyGrain','grainStudy','backgrounds','mobile','desktop','keyLogo','manfred','clegg','library']],
  ['Proposal','A new visitor needs to know if we can fix the problem, what to expect and how to reach us.','Try a simple action such as “Send a photo for an estimate”. Keep directions to Parkway Parade easy to find. Confirm whether estimates are free before using the word “free”.',['visit','maps']],
- ['Draft','Show services, repair results, the family story, materials and reviews, then directions and contact.','Keep the first screen clear about shoes, bags and keys. Display actual review scores only. Distinguish materials we use from brands we repair, and check permission before displaying logos. Add a quiet “Since 1983” cue. Later, tell how Joseph Tan founded Keyshoe in 1983 and how Ju carries it on as the second generation.',['services','results','story','timeline']],
- ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['photos','pdf','mall','maps','partner']],
+ ['Draft','Show services, repair results, the family story, materials and reviews, then directions and contact.','Keep the first screen clear about shoes, bags and keys. Display actual review scores only. Distinguish materials we use from brands we repair, and check permission before displaying logos. Add a quiet “Since 1983” cue. Later, tell how Joseph Tan founded Keyshoe in 1983 and how Ju carries it on as the second generation.',['services','results','story','timeline','mentions']],
+ ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['photos','pdf','mentions','mall','maps','partner']],
  ['Proposed sizes','Start with a 390 px mobile frame and a 1440 px desktop frame. Check 320 px and 768 px too.','Sketch the first screen with the service choices and a contact action. Try a vertical family timeline on mobile. Compare both preview modes before finalising the Figma layout.',['mobile','desktop','story']],
  ['Open decision','GitHub Pages hosts the public design preview. The customer domain, production host and budget are still open.','Compare the current setup with Hostinger. Record domain renewals, hosting, email, ongoing costs and who will manage access. Keep credentials out of this checklist.',['preview','repo']],
  ['Prototype','The current form prepares an enquiry on the device. It does not send messages or upload photos.','Confirm the shop’s WhatsApp number. Include the service and problem in a draft, let the customer add a photo in WhatsApp and let them choose when to send. Test the handoff before launch.',['visit','mobile']],
@@ -579,7 +678,16 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!valid(d))throw Error();if(confirm('Replace current progress with this backup?')){data=sessionOne(d);s=Math.max(0,current());f=0;save()}}catch{alert('Choose a valid Keyshoe roadmap backup.')}file.value='';menu.hidden=true}
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu.hidden=true});render()
 const gallery=el('collection'),favourites=el('favourites')
-const storePhotos=el('store-photos')
+const storePhotos=el('store-photos'),mentions=el('website-mentions')
+const mentionCards=Array.from(mentions.querySelectorAll('.mention-shot'))
+for(const card of mentionCards)card.dataset.source=card.parentElement.querySelector('.guide-links a').href
+const noteLanguages=el('mention-language')
+noteLanguages.addEventListener('click',event=>{
+ const choice=event.target.closest('button')
+ if(!choice)return
+ mentions.classList.toggle('thai',choice.dataset.lang==='th')
+ for(const button of noteLanguages.children)button.setAttribute('aria-pressed',String(button===choice))
+})
 const albumCards=Array.from(el('album-photos').children), albumFilters=el('album-filters')
 const albumViews=new Map(Array.from(albumFilters.children,button=>{
  const group=button.dataset.group
@@ -591,7 +699,7 @@ const photoCards=albumCards.filter(card=>!card.classList.contains('source-refere
 albumFilters.querySelector('[data-group="Google Maps"] span').textContent=mapsCards.length
 let albumHash='#store-photos'
 const viewer=el('photo-viewer'), stage=el('photo-stage'), fullPhoto=el('photo-image')
-let visiblePhotos=photoCards, photoIndex=0, touchStart=null
+let visiblePhotos=photoCards, viewerCards=photoCards, photoIndex=0, touchStart=null
 function filterAlbum(group){
  for(const button of albumFilters.children)button.setAttribute('aria-pressed',String(button.dataset.group===group))
  albumHash=Array.from(albumViews).find(([,name])=>name===group)[0]
@@ -615,10 +723,28 @@ albumFilters.addEventListener('click',event=>{
  filterAlbum(button.dataset.group)
  if(location.hash!==albumHash)history.replaceState(null,'',albumHash)
 })
+const zoomButton=el('photo-zoom')
+function setZoom(zoom){
+ stage.classList.toggle('zoomed',zoom)
+ zoomButton.textContent=zoom?'Zoom out':'Zoom in'
+ const card=viewerCards[photoIndex]
+ stage.scrollLeft=zoom?stage.scrollWidth*Number(card.dataset.x)-stage.clientWidth/2:0
+ stage.scrollTop=zoom?stage.scrollHeight*Number(card.dataset.y)-stage.clientHeight/2:0
+}
+function toggleZoom(){
+ if(viewerCards===mentionCards)setZoom(!stage.classList.contains('zoomed'))
+}
+zoomButton.onclick=toggleZoom
+fullPhoto.addEventListener('click',toggleZoom)
 function displayPhoto(index){
- if(!visiblePhotos.length)return
- photoIndex=(index+visiblePhotos.length)%visiblePhotos.length
- const card=visiblePhotos[photoIndex]
+ if(!viewerCards.length)return
+ photoIndex=(index+viewerCards.length)%viewerCards.length
+ const card=viewerCards[photoIndex]
+ const reading=viewerCards===mentionCards
+ viewer.classList.toggle('reading',reading)
+ zoomButton.hidden=!reading
+ el('photo-download').hidden=reading
+ setZoom(false)
  fullPhoto.alt=card.querySelector('img').alt
  fullPhoto.src=card.href
  fullPhoto.classList.toggle('small-preview',card.dataset.small==='true')
@@ -637,13 +763,14 @@ function displayPhoto(index){
   sourceLink.textContent=''
  }
  el('photo-caption').textContent=card.dataset.title
- el('photo-counter').textContent=card.dataset.group+' · '+(photoIndex+1)+' of '+visiblePhotos.length
- el('photo-controls').hidden=visiblePhotos.length<2
+ el('photo-counter').textContent=card.dataset.group+' · '+(photoIndex+1)+' of '+viewerCards.length
+ el('photo-controls').hidden=viewerCards.length<2
 }
-for(const card of photoCards)card.addEventListener('click',event=>{
+for(const card of [...photoCards,...mentionCards])card.addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!viewer.showModal)return
  event.preventDefault()
- displayPhoto(visiblePhotos.indexOf(card))
+ viewerCards=mentionCards.includes(card)?mentionCards:visiblePhotos
+ displayPhoto(viewerCards.indexOf(card))
  viewer.showModal()
 })
 el('photo-prev').onclick=()=>displayPhoto(photoIndex-1)
@@ -657,7 +784,7 @@ viewer.addEventListener('keydown',event=>{
 })
 viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close()})
 stage.addEventListener('touchstart',event=>{
- touchStart=event.touches.length===1?event.touches[0]:null
+ touchStart=event.touches.length===1&&!stage.classList.contains('zoomed')?event.touches[0]:null
 },{passive:true})
 stage.addEventListener('touchcancel',()=>{touchStart=null})
 stage.addEventListener('touchend',event=>{
@@ -712,6 +839,11 @@ function libraryHash(){
    storePhotos.scrollIntoView({block:'start'})
    storePhotos.querySelector('summary').focus({preventScroll:true})
  }
+ if(id==='#website-mentions'){
+   mentions.open=true
+   mentions.scrollIntoView({block:'start'})
+   mentions.querySelector('summary').focus({preventScroll:true})
+ }
  if(id==='#favourites'){
    favourites.open=true
    favourites.scrollIntoView({block:'start'})
@@ -720,7 +852,7 @@ function libraryHash(){
 }
 function removeFragment(){history.replaceState(null,'',location.pathname+location.search)}
 document.addEventListener('click',event=>{
- const a=event.target.closest('a[href="#favourites"],a[href="#inspiration"],a[href="#store-photos"]')
+ const a=event.target.closest('a[href="#favourites"],a[href="#inspiration"],a[href="#store-photos"],a[href="#website-mentions"]')
  if(!a)return
  event.preventDefault()
  returnFocus=a
@@ -731,6 +863,14 @@ gallery.querySelector('.dismiss').onclick=()=>gallery.close()
 gallery.addEventListener('close',()=>{
  if(location.hash==='#inspiration')removeFragment()
  if(returnFocus?.hash==='#inspiration')returnFocus.focus({preventScroll:true})
+})
+mentions.addEventListener('toggle',()=>{
+ if(mentions.open){
+   if(location.hash!=='#website-mentions')history.replaceState(null,'','#website-mentions')
+ }else if(location.hash==='#website-mentions'){
+   removeFragment()
+   if(returnFocus?.hash==='#website-mentions')returnFocus.focus()
+ }
 })
 favourites.addEventListener('toggle',()=>{
  if(!favourites.open&&location.hash==='#favourites'){
