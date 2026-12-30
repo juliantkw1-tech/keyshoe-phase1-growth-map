@@ -250,6 +250,34 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #generated-images{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 10px;padding:14px 12px;align-items:start}
  #generated-images .open-drive{grid-column:2;margin-left:0;font-size:13px}
 }
+/* Original homepage comparisons. Keep the JPGs intact for side-by-side viewing. */
+#backgrounds:not(.thai) [lang=th],#backgrounds.thai [lang=en]{display:none}
+#backgrounds .mention-shot .capture{aspect-ratio:1348/957;background:#0c1a27;border-color:#0c1a27}
+#backgrounds .mention-shot:hover img{opacity:.87}
+#backgrounds .mention-shot:focus-visible{outline-offset:4px;border-radius:10px}
+.finish-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.finish-list button{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 9px;font-size:13px;line-height:1.25;border-radius:9px}
+.finish-list button:before{content:"";flex:none;width:17px;height:17px;background:var(--sample);border:1px solid #183b3322;border-radius:50%}
+#backgrounds .guide-links{margin-top:7px}
+#photo-viewer.study{width:min(1348px,96vw)}
+#photo-viewer.study #photo-stage img{height:min(72dvh,68vw)}
+#photo-viewer.study .lightbar>div{flex-wrap:nowrap}
+#photo-viewer.study #photo-info{display:block}
+#photo-viewer.one-finish{width:min(570px,100vw)}
+#photo-crop{display:contents}
+.one-finish #photo-crop{display:block;position:relative;overflow:hidden;width:min(100%,max(136px,calc((94dvh - 154px)*392/806)));aspect-ratio:392/806}
+/* Each 1348px sheet has three 392px-wide phone screens, starting at y = 134. */
+#photo-viewer.one-finish #photo-stage #photo-crop img{position:absolute;width:calc(100% * 1348 / 392);height:auto;max-width:none;left:calc(-100% * var(--crop-x) / 392);top:calc(-100% * 134 / 806)}
+#photo-viewer.study #photo-image{cursor:zoom-in}
+#photo-viewer.one-finish #photo-image{cursor:zoom-out}
+@media(max-width:640px){
+ #photo-viewer.study{width:100vw}
+ #photo-viewer.study #photo-stage img{height:min(71vw,72dvh)}
+ #photo-viewer.study #photo-caption{font-size:17px}
+ #photo-viewer.study #photo-counter{font-size:12px}
+ #photo-viewer.study #photo-zoom{font-size:13px;min-width:64px;padding:0 9px}
+ .finish-list button{min-height:44px}
+}
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -287,6 +315,66 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  <div class="actions"><a class="primary" href="Keyshoe-Photo-Checklist.pdf" target="_blank" rel="noopener">Open PDF ↗</a><a href="Keyshoe-Photo-Checklist.pdf" download="Keyshoe-Photo-Checklist.pdf">Download PDF</a></div></div>
 </section>
 </section>
+<details id="backgrounds" class="album-library">
+ <summary data-action="Compare designs  ›">
+  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><rect x="3" y="2" width="7" height="20" rx="2"/><path d="M3 8h7M3 14h7m0-6 5-4 5 5-11 12m7-7h6v6a2 2 0 0 1-2 2H7"/><circle cx="6.5" cy="18" r=".7"/></svg>
+  <span><b>Website backgrounds</b><small>9 homepage designs · Original, Soft Luxury and navy leather grain</small></span>
+ </summary>
+ <div class="album">
+  <div class="mentions-tools">
+   <p lang="en">Tap a screenshot to compare all three designs, or pick a swatch to see one at a time.</p>
+   <p lang="th">แตะภาพเพื่อเทียบทั้ง 3 แบบ หรือเลือกสีด้านล่างเพื่อดูทีละแบบ แล้วปัดซ้ายขวาได้เลย</p>
+   <div id="background-language" class="album-filters" role="group" aria-label="Language for the background notes">
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+   </div>
+  </div>
+  <div class="mention-grid">
+   <section class="mention-card">
+    <a class="mention-shot" href="backgrounds/Keyshoe-Backgrounds.jpg" aria-haspopup="dialog" data-title="Original" data-group="Set">
+     <span class="capture"><img src="backgrounds/Keyshoe-Backgrounds.jpg" width="1348" height="957" loading="lazy" alt="Original Keyshoe homepage in pale blue, textured navy leather and walnut wood"></span>
+     <span class="cap">01 · Colour &amp; texture</span><b>Original</b>
+    </a>
+    <p lang="en">Compare a flat blue background with the visible grain of leather and walnut.</p>
+    <p lang="th">เทียบพื้นสีฟ้าเรียบกับลายหนังสีน้ำเงินและลายไม้วอลนัตที่เห็นชัด</p>
+    <div class="finish-list" role="group" aria-label="Original designs">
+     <button type="button" style="--sample:#c3dbe9" data-finish="mist">Blue mist</button>
+     <button type="button" style="--sample:#13233a url('../website-preview/assets/keyshoe-leather.webp') center/250px" data-finish="leather">Navy leather</button>
+     <button type="button" style="--sample:#633521 url('../website-preview/assets/keyshoe-walnut.webp') center/250px" data-finish="walnut">Walnut</button>
+    </div>
+    <div class="guide-links"><a href="../website-preview/backgrounds.html?lang=en&amp;mood=original#top" target="_blank" rel="noopener"><span lang="en">Try the original backgrounds ↗</span><span lang="th">ลองดูพื้นหลังชุดแรกบนเว็บ ↗</span></a></div>
+   </section>
+   <section class="mention-card">
+    <a class="mention-shot" href="backgrounds/Keyshoe-Soft-Luxury.jpg" aria-haspopup="dialog" data-title="Soft Luxury" data-group="Set">
+     <span class="capture"><img src="backgrounds/Keyshoe-Soft-Luxury.jpg" width="1348" height="955" loading="lazy" alt="Soft Luxury homepage with blurred pale blue, navy and warm walnut backgrounds"></span>
+     <span class="cap">02 · Softer textures</span><b>Soft Luxury</b>
+    </a>
+    <p lang="en">The same three colours with softer light and blurred textures behind the text.</p>
+    <p lang="th">สามโทนสีเดิม ปรับแสงให้นุ่มและเบลอลายพื้นหลังให้ข้อความเด่นขึ้น</p>
+    <div class="finish-list" role="group" aria-label="Soft Luxury designs">
+     <button type="button" style="--sample:linear-gradient(130deg,#ebf2f4,#aec6d0)" data-finish="mist">Blue mist</button>
+     <button type="button" style="--sample:linear-gradient(130deg,#3c536a,#101d30)" data-finish="leather">Navy leather</button>
+     <button type="button" style="--sample:linear-gradient(130deg,#956f57,#392821)" data-finish="walnut">Walnut</button>
+    </div>
+    <div class="guide-links"><a href="../website-preview/backgrounds.html?lang=en&amp;mood=soft#top" target="_blank" rel="noopener"><span lang="en">Try Soft Luxury ↗</span><span lang="th">ลองดู Soft Luxury บนเว็บ ↗</span></a></div>
+   </section>
+   <section class="mention-card">
+    <a class="mention-shot" href="backgrounds/Keyshoe-Navy-Grain.jpg" aria-haspopup="dialog" data-title="Navy leather" data-group="Set">
+     <span class="capture"><img src="backgrounds/Keyshoe-Navy-Grain.jpg" width="1348" height="955" loading="lazy" alt="Navy leather on the Keyshoe homepage at 100%, 50% and 25% grain size"></span>
+     <span class="cap">03 · Grain size</span><b>Navy leather</b>
+    </a>
+    <p lang="en">Zoom out from bold grain at 100% to fine grain at 25%. The type stays the same size.</p>
+    <p lang="th">ลองย่อลายหนังจาก 100% เป็น 50% และ 25% เพื่อให้ลายดูละเอียดขึ้น โดยตัวอักษรยังเท่าเดิม</p>
+    <div class="finish-list" role="group" aria-label="Navy leather grain sizes">
+     <button type="button" style="--sample:#13233a url('../website-preview/assets/navy-calfskin.webp') center/400px" data-grain="100">100%</button>
+     <button type="button" style="--sample:#13233a url('../website-preview/assets/navy-calfskin.webp') center/200px" data-grain="50">50%</button>
+     <button type="button" style="--sample:#13233a url('../website-preview/assets/navy-calfskin.webp') center/100px" data-grain="25">25%</button>
+    </div>
+    <div class="guide-links"><a href="../website-preview/backgrounds.html?lang=en&amp;grain=25#top" target="_blank" rel="noopener"><span lang="en">Compare grain sizes ↗</span><span lang="th">ลองเทียบขนาดลายหนังบนเว็บ ↗</span></a></div>
+   </section>
+  </div>
+ </div>
+</details>
 <details id="store-photos" class="album-library">
  <summary data-action="View album  ›"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 8a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span><b>Store photos</b><small>Parkway Parade · #03-16 · 28 images · 3 source links</small></span></summary>
  <div class="album">
@@ -532,7 +620,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
    <button type="button" id="photo-close" aria-label="Close photo" autofocus>×</button>
   </div>
  </div>
- <div id="photo-stage"><img id="photo-image" alt=""></div>
+ <div id="photo-stage"><div id="photo-crop"><img id="photo-image" alt=""></div></div>
  <div class="lightbar">
   <div id="photo-info">
    <h3 id="photo-caption"></h3>
@@ -590,6 +678,7 @@ const resources = {
  clegg: ['Clegg’s Shoe Repair','https://cleggsshoerepair.ie/'],
  search: ['Search Console','https://search.google.com/search-console/'],
  preview: ['Website preview','../website-preview/'],
+ backgroundAlbum: ['9 background designs','#backgrounds'],
  navyGrain: ['Fine navy leather','../website-preview/?view=mobile&lang=en&grain=25'],
  grainStudy: ['Compare leather grain sizes','../website-preview/backgrounds.html?lang=en&grain=25'],
  backgrounds: ['Compare Soft Luxury and original','../website-preview/backgrounds.html?mood=soft'],
@@ -601,7 +690,7 @@ const briefs=[
  ['Agreed','Launch one main website for Keyshoe at Parkway Parade first.','Lead with shoe repair, bag restoration and key cutting. Show real results, then introduce the family. Keep the specialist website idea for a later test.',['mobile','desktop']],
  ['Collected','31 references cover repair and care (12), heritage (7), minimalism (9) and sneaker care (3). Ju’s favourite is Mason & Smith.','Open a site or design project and tap its heart to save it. Use My picks to send a shortlist and one idea back on WhatsApp. The nine shared favourites have separate notes.',['library','favourites']],
  ['Direction','Make it easy to spot a repair, then show the quality of the work and the family behind it.','Use the homepage structure from Heel & Sole Man, clear photos of parts and equipment from Plus One, and close-ups of valued belongings from Evans. Use original textures and a concise service menu.',['favourites','heel','plus','evans']],
- ['Design preview','Moei prefers a deep navy leather background with fine grain and soft light from the right. Try the grain at 25% to see how it looks from a distance. The final choice is open.','Compare the three grain sizes, then use the slider to adjust the texture without scaling text or photos. The earlier blue mist, navy leather and walnut designs remain available in the original and Soft Luxury styles. Check how easily you can read the service list on mobile. Keep the horizontal storefront key (#009BE5) in the header and footer. The main preview uses navy (#07243B), white and light blue (#54D1FF). Keep orange (#FF913D) to about 5% for buttons and small markers. Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline.',['generated','navyGrain','grainStudy','backgrounds','mobile','desktop','keyLogo','manfred','clegg','library']],
+ ['Design preview','Moei prefers a deep navy leather background with fine grain and soft light from the right. Try the grain at 25% to see how it looks from a distance. The final choice is open.','Compare the three grain sizes, then use the slider to adjust the texture without scaling text or photos. The earlier blue mist, navy leather and walnut designs remain available in the original and Soft Luxury styles. Check how easily you can read the service list on mobile. Keep the horizontal storefront key (#009BE5) in the header and footer. The main preview uses navy (#07243B), white and light blue (#54D1FF). Keep orange (#FF913D) to about 5% for buttons and small markers. Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline.',['backgroundAlbum','generated','navyGrain','grainStudy','backgrounds','mobile','desktop','keyLogo','manfred','clegg','library']],
  ['Proposal','A new visitor needs to know if we can fix the problem, what to expect and how to reach us.','Try a simple action such as “Send a photo for an estimate”. Keep directions to Parkway Parade easy to find. Confirm whether estimates are free before using the word “free”.',['visit','maps']],
  ['Draft','Show services, repair results, the family story, materials and reviews, then directions and contact.','Keep the first screen clear about shoes, bags and keys. Display actual review scores only. Distinguish materials we use from brands we repair, and check permission before displaying logos. Add a quiet “Since 1983” cue. Later, tell how Joseph Tan founded Keyshoe in 1983 and how Ju carries it on as the second generation.',['services','results','story','timeline','mentions']],
  ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['photos','generated','pdf','mentions','mall','maps','partner']],
@@ -695,16 +784,26 @@ function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(n
 file.onchange=async()=>{try{let d=JSON.parse(await file.files[0].text());if(!valid(d))throw Error();if(confirm('Replace current progress with this backup?')){data=sessionOne(d);s=Math.max(0,current());f=0;save()}}catch{alert('Choose a valid Keyshoe roadmap backup.')}file.value='';menu.hidden=true}
 document.addEventListener('click',e=>{if(!e.target.closest('header'))menu.hidden=true});render()
 const gallery=el('collection'),favourites=el('favourites')
-const storePhotos=el('store-photos'),mentions=el('website-mentions')
+const storePhotos=el('store-photos'),mentions=el('website-mentions'),backgroundAlbum=el('backgrounds')
 const mentionCards=Array.from(mentions.querySelectorAll('.mention-shot'))
 for(const card of mentionCards)card.dataset.source=card.parentElement.querySelector('.guide-links a').href
-const noteLanguages=el('mention-language')
-noteLanguages.addEventListener('click',event=>{
- const choice=event.target.closest('button')
- if(!choice)return
- mentions.classList.toggle('thai',choice.dataset.lang==='th')
- for(const button of noteLanguages.children)button.setAttribute('aria-pressed',String(button===choice))
-})
+const backgroundSheets=Array.from(backgroundAlbum.querySelectorAll('.mention-shot'))
+const finishButtons=Array.from(backgroundAlbum.querySelectorAll('.finish-list button'))
+for(const button of finishButtons)button.setAttribute('aria-haspopup','dialog')
+for(const section of [mentions,backgroundAlbum]){
+ const languages=section.querySelector('.mentions-tools .album-filters')
+ languages.addEventListener('click',event=>{
+  const choice=event.target.closest('button')
+  if(!choice)return
+  section.classList.toggle('thai',choice.dataset.lang==='th')
+  for(const button of languages.children)button.setAttribute('aria-pressed',String(button===choice))
+  if(section===backgroundAlbum)for(const link of section.querySelectorAll('.guide-links a')){
+   const url=new URL(link.href)
+   url.searchParams.set('lang',choice.dataset.lang)
+   link.href=url.href
+  }
+ })
+}
 const albumCards=Array.from(el('album-photos').children), albumFilters=el('album-filters')
 const albumViews=new Map(Array.from(albumFilters.children,button=>{
  const group=button.dataset.group
@@ -748,19 +847,36 @@ function setZoom(zoom){
  stage.scrollLeft=zoom?stage.scrollWidth*Number(card.dataset.x)-stage.clientWidth/2:0
  stage.scrollTop=zoom?stage.scrollHeight*Number(card.dataset.y)-stage.clientHeight/2:0
 }
-function toggleZoom(){
+function toggleZoom(event){
  if(viewerCards===mentionCards)setZoom(!stage.classList.contains('zoomed'))
+ else if(viewerCards===backgroundSheets){
+  let column=0
+  if(event.target===fullPhoto){
+   const bounds=fullPhoto.getBoundingClientRect()
+   const width=Math.min(bounds.width,bounds.height*1348/955)
+   column=Math.max(0,Math.min(2,Math.floor(3*((event.clientX-bounds.left-bounds.width/2)/width+.5))))
+  }
+  viewerCards=finishButtons
+  displayPhoto(photoIndex*3+column)
+ }else if(viewerCards===finishButtons){
+  viewerCards=backgroundSheets
+  displayPhoto(Math.floor(photoIndex/3))
+ }
 }
 zoomButton.onclick=toggleZoom
 fullPhoto.addEventListener('click',toggleZoom)
 function displayPhoto(index){
  if(!viewerCards.length)return
  photoIndex=(index+viewerCards.length)%viewerCards.length
- const card=viewerCards[photoIndex]
+ const selected=viewerCards[photoIndex]
+ const single=viewerCards===finishButtons,study=single||viewerCards===backgroundSheets
+ const card=single?backgroundSheets[Math.floor(photoIndex/3)]:selected
  const reading=viewerCards===mentionCards
  viewer.classList.toggle('reading',reading)
- zoomButton.hidden=!reading
- el('photo-download').hidden=reading
+ viewer.classList.toggle('study',study)
+ viewer.classList.toggle('one-finish',single)
+ zoomButton.hidden=!reading&&!study
+ el('photo-download').hidden=reading||study
  setZoom(false)
  fullPhoto.alt=card.querySelector('img').alt
  fullPhoto.src=card.href
@@ -781,12 +897,29 @@ function displayPhoto(index){
  }
  el('photo-caption').textContent=card.dataset.title
  el('photo-counter').textContent=card.dataset.group+' · '+(photoIndex+1)+' of '+viewerCards.length
+ if(study){
+  const thai=backgroundAlbum.classList.contains('thai')
+  const url=new URL(card.parentElement.querySelector('.guide-links a').href)
+  zoomButton.textContent=single?(thai?'ดูทั้งชุด':'All three'):(thai?'ดูทีละแบบ':'Single view')
+  if(thai)el('photo-counter').textContent='ชุด · '+(photoIndex+1)+' / '+viewerCards.length
+  sourceLink.hidden=false
+  if(single){
+   el('photo-crop').style.setProperty('--crop-x',[64,478,892][photoIndex%3])
+   el('photo-caption').textContent=card.dataset.title+' · '+selected.textContent
+   fullPhoto.alt='Keyshoe homepage · '+el('photo-caption').textContent
+   el('photo-counter').textContent=(thai?'แบบ':'Design')+' · '+(photoIndex+1)+' / '+viewerCards.length
+   if(selected.dataset.grain)url.searchParams.set('grain',selected.dataset.grain)
+   else url.searchParams.set('finish',selected.dataset.finish)
+  }
+  sourceLink.href=url.href
+  sourceLink.textContent=(thai?'ลองดูบนเว็บ':'Live comparison')+' ↗'
+ }
  el('photo-controls').hidden=viewerCards.length<2
 }
-for(const card of [...photoCards,...mentionCards])card.addEventListener('click',event=>{
+for(const card of [...photoCards,...mentionCards,...backgroundSheets,...finishButtons])card.addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||!viewer.showModal)return
  event.preventDefault()
- viewerCards=mentionCards.includes(card)?mentionCards:visiblePhotos
+ viewerCards=[backgroundSheets,finishButtons,mentionCards].find(group=>group.includes(card))||visiblePhotos
  displayPhoto(viewerCards.indexOf(card))
  viewer.showModal()
 })
@@ -856,10 +989,11 @@ function libraryHash(){
    storePhotos.scrollIntoView({block:'start'})
    storePhotos.querySelector('summary').focus({preventScroll:true})
  }
- if(id==='#website-mentions'){
-   mentions.open=true
-   mentions.scrollIntoView({block:'start'})
-   mentions.querySelector('summary').focus({preventScroll:true})
+ if(id==='#website-mentions'||id==='#backgrounds'){
+   const section=el(id.slice(1))
+   section.open=true
+   section.scrollIntoView({block:'start'})
+   section.querySelector('summary').focus({preventScroll:true})
  }
  if(id==='#favourites'){
    favourites.open=true
@@ -869,7 +1003,7 @@ function libraryHash(){
 }
 function removeFragment(){history.replaceState(null,'',location.pathname+location.search)}
 document.addEventListener('click',event=>{
- const a=event.target.closest('a[href="#favourites"],a[href="#inspiration"],a[href="#store-photos"],a[href="#website-mentions"]')
+ const a=event.target.closest('a[href="#favourites"],a[href="#inspiration"],a[href="#store-photos"],a[href="#website-mentions"],a[href="#backgrounds"]')
  if(!a)return
  event.preventDefault()
  returnFocus=a
@@ -881,12 +1015,13 @@ gallery.addEventListener('close',()=>{
  if(location.hash==='#inspiration')removeFragment()
  if(returnFocus?.hash==='#inspiration')returnFocus.focus({preventScroll:true})
 })
-mentions.addEventListener('toggle',()=>{
- if(mentions.open){
-   if(location.hash!=='#website-mentions')history.replaceState(null,'','#website-mentions')
- }else if(location.hash==='#website-mentions'){
+for(const section of [mentions,backgroundAlbum])section.addEventListener('toggle',()=>{
+ const hash='#'+section.id
+ if(section.open){
+   if(location.hash!==hash)history.replaceState(null,'',hash)
+ }else if(location.hash===hash){
    removeFragment()
-   if(returnFocus?.hash==='#website-mentions')returnFocus.focus()
+   if(returnFocus?.hash===hash)returnFocus.focus()
  }
 })
 favourites.addEventListener('toggle',()=>{
