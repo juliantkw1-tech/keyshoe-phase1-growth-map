@@ -240,6 +240,16 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 @media(max-width:640px){.album-library:not([open])>summary:after{content:'＋'}}
 @media(max-width:400px){.reading #photo-counter{font-size:13px}#photo-zoom{padding:0 7px;min-width:68px;font-size:13px}}
 @media(max-height:500px){.reading #photo-stage img,.reading #photo-stage.zoomed{max-height:calc(100dvh - 144px)}.reading #photo-stage.zoomed img{max-height:none}}
+#generated-images{display:flex;align-items:center;gap:14px;margin-top:12px;scroll-margin-top:14px;background:white;border:1px solid #dce1db;border-radius:15px;color:#183b33;padding:13px 18px;text-decoration:none}
+#generated-images svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
+#generated-images small{display:block;line-height:1.4;color:#52685e;margin-top:4px}
+#generated-images .open-drive{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
+#generated-images:hover{background:#f6f9f4}
+#generated-images:target{border-color:#407155;box-shadow:0 0 0 2px #cee5d1}
+@media(max-width:640px){
+ #generated-images{display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 10px;padding:14px 12px;align-items:start}
+ #generated-images .open-drive{grid-column:2;margin-left:0;font-size:13px}
+}
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -450,6 +460,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
   </div>
  </div>
 </details>
+<a id="generated-images" href="https://drive.google.com/drive/folders/1uWihA0kdQCJKNTM5pxBg1LDp-2DRPvJZ" target="_blank" rel="noopener noreferrer">
+ <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z"/><path d="m3 18 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="10.5" r="1.2"/></svg>
+ <span><b>Generated images</b><small>31 originals · Shoes, shop views, repair examples, website concepts and textures</small><small>Private folder · Sign in with a Google account that has access.</small></span>
+ <span class="open-drive">Open in Google Drive ↗</span>
+</a>
 <details id="website-mentions" class="album-library">
  <summary data-action="View screenshots  ›">
   <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><rect x="2" y="3.5" width="20" height="17" rx="2"/><path d="M2 8h20M6 12h5v5H6zm9 0h3m-3 4h3M6 5.8h.01m3 0h.01"/></svg>
@@ -552,6 +567,7 @@ const resources = {
  library: ['Browse 31 references','#inspiration'],
  favourites: ['9 favourites & notes','#favourites'],
  photos: ['Store photos','#store-photos'],
+ generated: ['Generated images in Drive',document.getElementById('generated-images').href],
  mentions: ['Website mentions','#website-mentions'],
  pdf: ['Photo checklist (PDF)','Keyshoe-Photo-Checklist.pdf'],
  keyLogo: ['Storefront key logo (SVG)','../website-preview/assets/keyshoe.svg'],
@@ -584,10 +600,10 @@ const briefs=[
  ['Agreed','Launch one main website for Keyshoe at Parkway Parade first.','Lead with shoe repair, bag restoration and key cutting. Show real results, then introduce the family. Keep the specialist website idea for a later test.',['mobile','desktop']],
  ['Collected','31 references cover repair and care (12), heritage (7), minimalism (9) and sneaker care (3). Ju’s favourite is Mason & Smith.','Open a site or design project and tap its heart to save it. Use My picks to send a shortlist and one idea back on WhatsApp. The nine shared favourites have separate notes.',['library','favourites']],
  ['Direction','Make it easy to spot a repair, then show the quality of the work and the family behind it.','Use the homepage structure from Heel & Sole Man, clear photos of parts and equipment from Plus One, and close-ups of valued belongings from Evans. Use original textures and a concise service menu.',['favourites','heel','plus','evans']],
- ['Design preview','Moei prefers a deep navy leather background with fine grain and soft light from the right. Try the grain at 25% to see how it looks from a distance. The final choice is open.','Compare the three grain sizes, then use the slider to adjust the texture without scaling text or photos. The earlier blue mist, navy leather and walnut designs remain available in the original and Soft Luxury styles. Check how easily you can read the service list on mobile. Keep the horizontal storefront key (#009BE5) in the header and footer. The main preview uses navy (#07243B), white and light blue (#54D1FF). Keep orange (#FF913D) to about 5% for buttons and small markers. Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline.',['navyGrain','grainStudy','backgrounds','mobile','desktop','keyLogo','manfred','clegg','library']],
+ ['Design preview','Moei prefers a deep navy leather background with fine grain and soft light from the right. Try the grain at 25% to see how it looks from a distance. The final choice is open.','Compare the three grain sizes, then use the slider to adjust the texture without scaling text or photos. The earlier blue mist, navy leather and walnut designs remain available in the original and Soft Luxury styles. Check how easily you can read the service list on mobile. Keep the horizontal storefront key (#009BE5) in the header and footer. The main preview uses navy (#07243B), white and light blue (#54D1FF). Keep orange (#FF913D) to about 5% for buttons and small markers. Compare the slow zoom from Manfred’s with a still image. Try a workshop portrait of Joseph and Ju beside the timeline.',['generated','navyGrain','grainStudy','backgrounds','mobile','desktop','keyLogo','manfred','clegg','library']],
  ['Proposal','A new visitor needs to know if we can fix the problem, what to expect and how to reach us.','Try a simple action such as “Send a photo for an estimate”. Keep directions to Parkway Parade easy to find. Confirm whether estimates are free before using the word “free”.',['visit','maps']],
  ['Draft','Show services, repair results, the family story, materials and reviews, then directions and contact.','Keep the first screen clear about shoes, bags and keys. Display actual review scores only. Distinguish materials we use from brands we repair, and check permission before displaying logos. Add a quiet “Since 1983” cue. Later, tell how Joseph Tan founded Keyshoe in 1983 and how Ju carries it on as the second generation.',['services','results','story','timeline','mentions']],
- ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['photos','pdf','mentions','mall','maps','partner']],
+ ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['photos','generated','pdf','mentions','mall','maps','partner']],
  ['Proposed sizes','Start with a 390 px mobile frame and a 1440 px desktop frame. Check 320 px and 768 px too.','Sketch the first screen with the service choices and a contact action. Try a vertical family timeline on mobile. Compare both preview modes before finalising the Figma layout.',['mobile','desktop','story']],
  ['Open decision','GitHub Pages hosts the public design preview. The customer domain, production host and budget are still open.','Compare the current setup with Hostinger. Record domain renewals, hosting, email, ongoing costs and who will manage access. Keep credentials out of this checklist.',['preview','repo']],
  ['Prototype','The current form prepares an enquiry on the device. It does not send messages or upload photos.','Confirm the shop’s WhatsApp number. Include the service and problem in a draft, let the customer add a photo in WhatsApp and let them choose when to send. Test the handoff before launch.',['visit','mobile']],
