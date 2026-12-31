@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-finish="leather" data-mood="soft">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Keyshoe design concept: specialist shoe repairs, bag restoration and key cutting, with two generations of craftsmanship.">
     <meta name="robots" content="noindex,nofollow">
-    <meta name="theme-color" content="#07243B">
+    <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="preload" as="image" href="assets/hero-storefront.webp">
-    <link rel="stylesheet" href="style.css?v=key-machine-1">
+    <link rel="stylesheet" href="style.css?v=soft-navy-1">
     <script>
-      // A shared sample link only changes the appearance of this preview.
+      // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
         const query = new URLSearchParams(location.search);
         const finish = query.has('grain') ? 'leather' : query.get('finish');
-        if (!['mist', 'leather', 'walnut'].includes(finish)) return;
-        document.documentElement.dataset.finish = finish;
-        document.documentElement.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
+        if (!['mist', 'leather', 'walnut'].includes(finish)) {
+          const cover = document.createElement('link');
+          cover.rel = 'preload';
+          cover.as = 'image';
+          cover.href = 'assets/storefront-board.webp';
+          document.head.append(cover);
+          return;
+        }
+        const root = document.documentElement;
+        root.dataset.customize = 'true';
+        root.dataset.finish = finish;
+        root.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
         if (query.has('grain')) {
-          const root = document.documentElement;
           const value = Number(query.get('grain'));
           root.dataset.mood = 'soft';
           root.dataset.grain = String(Number.isInteger(value) && value >= 10 && value <= 100 ? value : 25);
@@ -27,7 +34,7 @@
           document.documentElement.dataset.sample = 'true';
       })();
     </script>
-    <link rel="stylesheet" href="backgrounds.css?v=1">
+    <link rel="stylesheet" href="backgrounds.css?v=soft-navy-1">
     <link rel="stylesheet" href="soft-luxury.css?v=3">
     <link rel="stylesheet" href="navy.css?v=1">
   </head>

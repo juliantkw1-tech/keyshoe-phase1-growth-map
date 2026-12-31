@@ -1,8 +1,8 @@
-/* The plain preview URL keeps the original palette. */
+/* Only links to the material studies need the second toolbar. */
 .finish-switch { display: none; }
+html[data-customize] { scroll-padding-top: 105px; }
 html[data-finish] {
   background: #233242;
-  scroll-padding-top: 105px;
   --grain: none;
   --surface: #c8dce6;
   --veil: transparent;
@@ -68,6 +68,7 @@ html[data-finish="walnut"] {
 [data-finish] .proof strong, [data-finish] .menu { color: var(--ink); }
 [data-finish] :is(.filters button, .service-search input, dialog select, dialog textarea) { border-color: var(--rule); }
 [data-finish] :is(.service-search input, dialog select, dialog textarea) { background: var(--paper); }
+[data-finish="leather"] dialog textarea::placeholder { color: var(--muted); opacity: 1; }
 [data-finish] .filters button:is(.selected,:hover) { border-color: var(--link); }
 [data-finish] .header nav, [data-finish] .header nav a { border-color: var(--rule); }
 [data-finish] .hero { background: var(--surface); }
@@ -122,7 +123,7 @@ html[data-finish="walnut"] {
 }
 /* A slim second toolbar is outside the site and the desktop scaling context. */
 [data-finish] .previewbar { --ink:#092840; --ice:#ddedf5; --light:#d3e6f1; flex-wrap: wrap; row-gap: 5px; }
-[data-finish] .finish-switch {
+[data-customize] .finish-switch {
   grid-column: 1/-1;
   flex: 0 0 100%;
   display: flex;
