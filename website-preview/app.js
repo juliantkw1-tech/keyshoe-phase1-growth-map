@@ -316,12 +316,18 @@ new ResizeObserver(([entry]) => {
   kicker.style.setProperty('--scroll-time', entry.contentRect.width / 36 + 's');
 }).observe(announcements);
 
+const heroPhotos = all('.hero-photo');
+// Keep the outgoing zoom running until the photo is fully transparent.
+for (const photo of heroPhotos) {
+  photo.addEventListener('transitionend', () => photo.classList.remove('fading'));
+}
 let slide = 0;
 let paused = !!document.documentElement.dataset.sample || matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer;
 function setSlide(index) {
+  if (index !== slide) heroPhotos[slide].classList.add('fading');
   slide = index;
-  all('.hero-photo').forEach((photo, i) => photo.classList.toggle('active', i === slide));
+  heroPhotos.forEach((photo, i) => photo.classList.toggle('active', i === slide));
   all('[data-slide]').forEach((button, i) => {
     button.classList.toggle('active', i === slide);
     button.setAttribute('aria-pressed', i === slide);
@@ -330,9 +336,10 @@ function setSlide(index) {
 }
 function start() {
   clearInterval(timer);
-  if (!paused) timer = setInterval(() => setSlide((slide + 1) % strings.slides.length), 7000);
+  if (!paused) timer = setInterval(() => setSlide((slide + 1) % strings.slides.length), 6000);
 }
 function showPlayback() {
+  qs('.hero-images').classList.toggle('is-paused', paused);
   qs('.pause').textContent = paused ? '▶' : 'Ⅱ';
   qs('.pause').setAttribute('aria-label', strings.playback[Number(paused)]);
 }
