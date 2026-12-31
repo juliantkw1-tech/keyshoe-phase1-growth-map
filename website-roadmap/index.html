@@ -240,15 +240,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
 @media(max-width:640px){.album-library:not([open])>summary:after{content:'＋'}}
 @media(max-width:400px){.reading #photo-counter{font-size:13px}#photo-zoom{padding:0 7px;min-width:68px;font-size:13px}}
 @media(max-height:500px){.reading #photo-stage img,.reading #photo-stage.zoomed{max-height:calc(100dvh - 144px)}.reading #photo-stage.zoomed img{max-height:none}}
-:is(#generated-images,#saved-photos){display:flex;align-items:center;gap:14px;margin-top:12px;scroll-margin-top:14px;background:white;border:1px solid #dce1db;border-radius:15px;color:#183b33;padding:13px 18px;text-decoration:none}
-:is(#generated-images,#saved-photos) svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
-:is(#generated-images,#saved-photos) small{display:block;line-height:1.4;color:#52685e;margin-top:4px}
-:is(#generated-images,#saved-photos) .open-drive{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
-:is(#generated-images,#saved-photos):hover{background:#f6f9f4}
-:is(#generated-images,#saved-photos):target{border-color:#407155;box-shadow:0 0 0 2px #cee5d1}
+:is(#generated-images,#saved-photos,#taobao-references){display:flex;align-items:center;gap:14px;margin-top:12px;scroll-margin-top:14px;background:white;border:1px solid #dce1db;border-radius:15px;color:#183b33;padding:13px 18px;text-decoration:none}
+:is(#generated-images,#saved-photos,#taobao-references) svg{background:#eaf2e4;padding:9px;border-radius:11px;flex:none}
+:is(#generated-images,#saved-photos,#taobao-references) small{display:block;line-height:1.4;color:#52685e;margin-top:4px}
+:is(#generated-images,#saved-photos,#taobao-references) .open-drive{margin-left:auto;font-weight:600;font-size:14px;white-space:nowrap}
+:is(#generated-images,#saved-photos,#taobao-references):hover{background:#f6f9f4}
+:is(#generated-images,#saved-photos,#taobao-references):target{border-color:#407155;box-shadow:0 0 0 2px #cee5d1}
 @media(max-width:640px){
- :is(#generated-images,#saved-photos){display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 10px;padding:14px 12px;align-items:start}
- :is(#generated-images,#saved-photos) .open-drive{grid-column:2;margin-left:0;font-size:13px}
+ :is(#generated-images,#saved-photos,#taobao-references){display:grid;grid-template-columns:42px minmax(0,1fr);gap:7px 10px;padding:14px 12px;align-items:start}
+ :is(#generated-images,#saved-photos,#taobao-references) .open-drive{grid-column:2;margin-left:0;font-size:13px}
 }
 /* Original homepage comparisons. Keep the JPGs intact for side-by-side viewing. */
 #backgrounds:not(.thai) [lang=th],#backgrounds.thai [lang=en]{display:none}
@@ -552,6 +552,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4M3 14l5-5 4 4 3-3 6 6"/><circle cx="16" cy="7" r="1"/></svg>
  <span><b>Photos on this computer</b><small>View saved albums or extract photos from a ZIP into a new folder on this PC</small></span>
  <span class="open-drive">Open album ↗</span>
+</a>
+<a id="taobao-references" href="keyshoe-taobao://open">
+ <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z"/><path d="m3 18 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="10.5" r="1.2"/></svg>
+ <span><b>Taobao References</b><small>11 ร้าน · รูปร้าน 247 รูป · รูปรีวิว 599 รูป · เปิดจากเครื่องนี้</small></span>
+ <span class="open-drive">Open folder ↗</span>
 </a>
 <a id="generated-images" href="keyshoe-images://open">
  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#194c40" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7V5a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7Z"/><path d="m3 18 5-5 4 4 3-3 6 6"/><circle cx="16.5" cy="10.5" r="1.2"/></svg>
