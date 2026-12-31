@@ -114,8 +114,6 @@ html[data-mood="soft"] .finish-switch [data-choice="walnut"]::before { backgroun
 @container (max-width:720px) {
   html[data-mood="soft"] .hero-images { bottom: 53%; }
   html[data-mood="soft"] .hero-photo { background-position: center 46%; }
-  /* Frame the clasp and hand at the top of a phone without blurring either. */
-  html[data-mood="soft"] .hero-bag { background-position: center 82%; }
   html[data-mood="soft"] .hero-shade {
     background:
       radial-gradient(ellipse 75% 48% at 106% 36%, var(--glow), transparent),

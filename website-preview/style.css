@@ -57,7 +57,7 @@ nav a:hover,.text-link:hover{color:var(--link)}
 .hero-images{left:27%}
 .hero-photo{background-size:cover;background-position:center;opacity:0;transition:opacity 1.2s;transform:scale(1)}
 .hero-photo.active{opacity:1;animation:zoom 9s linear forwards}
-.hero-bag{background-image:url('assets/service-0.jpg')}
+.hero-bag{background-image:url('assets/hero-bag-restoration.webp')}
 .hero-shoe{background-image:url('assets/hero-shoe-repair.webp')}
 .hero-key{background-image:url('assets/hero-key-cutting.webp')}
 .hero-shade{background:linear-gradient(90deg,var(--night) 0%,var(--navy) 27%,#07243BEB 33%,#0320398C 53%,#04243B18 79%,#04243B05 100%)}
@@ -160,8 +160,7 @@ dialog .btn{margin-top:14px}
 .header nav a{padding:14px 6%;border-bottom:1px solid var(--light)}
 .hero{min-height:610px;align-items:end}
 .hero-images{left:0;bottom:21%}
-.hero-photo{background-position:center 36%}
-.hero-shoe,.hero-key{max-height:300px;mask-image:linear-gradient(#000 70%,transparent)}
+.hero-photo{background-position:center 36%;max-height:300px;mask-image:linear-gradient(#000 70%,transparent)}
 .hero-shade{background:linear-gradient(0deg,var(--night) 4%,#07243B 21%,#07243BEB 39%,#04213CB3 60%,#05243C40 78%,#05243C03 98%)}
 .hero-content{padding:180px 6% 64px;width:100%;max-width:100%}
 .kicker{font-size:9px;letter-spacing:1.1px}
