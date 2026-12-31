@@ -41,7 +41,6 @@ h2{font-size:26px}
 #status{padding:14px 20px;background:#fff4e7;border-color:#ead6bb}
 #hint,.source small,#duplicates{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:6px}
 #sources{list-style:none;padding:0;max-height:300px;overflow:auto}
-#once{border:0;font-size:14px;color:#215d4b;min-height:36px;text-decoration:underline;text-underline-offset:3px;padding:5px 0;background:transparent;text-align:left}
 .source{padding:12px 0;border-top:1px solid var(--line)}
 .source:first-child{margin-top:16px}
 .source:last-child{padding-bottom:0}
@@ -102,4 +101,34 @@ dialog::backdrop{background:#061b17db}
  .toolbar input,.toolbar select{font-size:16px}
  dialog{width:100vw;border-radius:0}
  .tools{padding:9px;gap:7px}
+}
+#choose,#once{border:0;font-weight:500;font-size:14px;color:#215d4b;min-height:40px;text-decoration:underline;text-underline-offset:3px;padding:6px 0;background:transparent;text-align:left}
+#choose{margin-right:22px}
+#sources:not(:empty){margin-bottom:12px}
+#importBox{background:#f1f6e9;border-color:#b6ceab;scroll-margin:24px}
+#importBox .eyebrow{color:#35725e;margin-bottom:6px}
+#selection{margin:10px 0 8px;font-weight:600;overflow-wrap:anywhere}
+#importNote{color:#455e50;max-width:82ch;font-size:15px}
+#importError{color:#8a4122;margin-top:12px}
+#receipt{padding:15px 20px;border-radius:12px;background:#edf4e6;border:1px solid #c1d5b6;margin-top:14px;overflow-wrap:anywhere;font-size:15px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+#extract{background:#174c41;border-color:#174c41;color:white}
+#extract:hover{background:#236051}
+#progress{width:100%;margin-top:14px;accent-color:#216c59}
+.hero.compact{display:block;padding:22px 26px}
+.compact :is(.illustration,.eyebrow,#lead){display:none}
+.compact .intro{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center}
+.compact h1{font-size:32px;margin:0 auto 0 0}
+.compact .actions{margin:0}
+.compact .privacy{flex-basis:100%}
+main:has(#intro.compact){display:flex;flex-direction:column}
+main:has(#intro.compact) #sourcesBox{order:2}
+@media(max-width:800px){
+ .toolbar label{flex:1 1 180px}
+ .toolbar label:last-child{flex:1 1 220px}
+ .hero.compact{padding:20px}
+}
+@media(max-width:550px){
+ .compact .actions,.buttons button{width:100%}
+ .compact h1{font-size:26px}
 }

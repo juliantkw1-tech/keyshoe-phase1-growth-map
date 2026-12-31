@@ -1,4 +1,4 @@
-// The picker grants read access. Only the handles and their local IDs persist.
+// Store only handles and their local IDs. Scanning and reopening require read access only.
 (() => {
   'use strict'
   const session = new Map()
@@ -49,6 +49,10 @@
           } }]
         })
 
+    return remember(selected)
+  }
+
+  async function remember(selected) {
     await restore()
     const picked = new Map()
     for (const handle of selected) {
@@ -86,7 +90,7 @@
 
   async function scan(source) {
     const entries = []
-    let skipped = 0, visited = 0
+    let skipped = 0, visited = 0, nodes = 0
     const full = () => visited >= limit || entries.length >= limit
     async function add(path, file, direct = false) {
       if (archive.test(path)) {
@@ -102,13 +106,15 @@
     }
     async function walk(dir, prefix = '', depth = 0) {
       for await (const item of dir.values()) {
-        if (full()) { skipped++; break }
-        visited++
+        if (full() || ++nodes > limit * 6) { skipped++; break }
         const path = prefix + item.name
         if (hidden.test(path)) { skipped++; continue }
         try {
           if (item.kind === 'directory' && depth < 12) await walk(item, path + '/', depth + 1)
-          else if (item.kind === 'file' && (photos.test(path) || archive.test(path))) await add(path, await item.getFile())
+          else if (item.kind === 'file' && (photos.test(path) || archive.test(path))) {
+            visited++
+            await add(path, await item.getFile())
+          }
           else skipped++
         } catch { skipped++ }
       }
@@ -134,5 +140,5 @@
     }
     return { entries, skipped }
   }
-  globalThis.KeyshoeSources = { pick, restore, forget, allow, scan }
+  globalThis.KeyshoeSources = { pick, remember, restore, forget, allow, scan }
 })()
