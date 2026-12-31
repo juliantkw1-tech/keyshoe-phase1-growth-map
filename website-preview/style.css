@@ -45,6 +45,7 @@ footer .brand{width:160px}
 .header{height:92px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 6%;gap:24px}
 /* Reserve the longest label's width so the logo and menu stay still. */
 .header-services {
+  --service-interval: 5s;
   display: grid;
   place-items: center;
   flex: none;
@@ -59,18 +60,19 @@ footer .brand{width:160px}
 [data-finish="mist"] .header-services { color: var(--link); }
 .header-services:lang(th) { font-size: 16px; letter-spacing: normal; }
 @media (prefers-reduced-motion: no-preference) {
-  .header-services span {
-    grid-area: 1 / 1;
-    opacity: 0;
-    text-shadow: 0 0 7px #0bbcff40;
-    transition: opacity .6s ease-in-out;
+  .header-services span { grid-area: 1 / 1; opacity: 0; }
+  .header-services span:first-child { opacity: 1; }
+  html:not([data-sample]) .header-services span {
+    animation: service-glow calc(3 * var(--service-interval)) ease-in-out infinite;
+    animation-delay: calc(-.2 * var(--service-interval));
   }
-  /* Fade one name out, then the next in, within the photo's 1.2s crossfade. */
-  .header-services .is-current { opacity: 1; transition-delay: .6s; }
-  html:not([data-sample]) .header-services .is-current { animation: service-glow 2.4s ease-in-out; }
+  html:not([data-sample]) .header-services span:nth-child(2) { animation-delay: calc(.8 * var(--service-interval)); }
+  html:not([data-sample]) .header-services span:nth-child(3) { animation-delay: calc(1.8 * var(--service-interval)); }
 }
 @keyframes service-glow {
-  50% { text-shadow: 0 0 5px #2bcfffad, 0 0 14px #0bbcff99; }
+  0%, 33.333%, 100% { opacity: 0; text-shadow: none; }
+  6% { opacity: 1; text-shadow: 0 0 5px #2bcfffad, 0 0 14px #0bbcff99; }
+  15%, 27% { opacity: 1; text-shadow: 0 0 7px #0bbcff40; }
 }
 nav{display:flex;align-items:center;gap:29px;font-size:14px;font-weight:600}
 nav a:hover,.text-link:hover{color:var(--link)}
