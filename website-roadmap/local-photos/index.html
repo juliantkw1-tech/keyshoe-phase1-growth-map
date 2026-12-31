@@ -8,6 +8,7 @@
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
  <title>Photos on this computer · Keyshoe</title>
  <link rel="stylesheet" href="album.css?v=2">
+ <link rel="stylesheet" href="folders.css?v=1">
  <script defer src="zip.js"></script>
  <script defer src="sources.js?v=2"></script>
  <script defer src="extract.js?v=2"></script>
@@ -16,8 +17,8 @@
 <body>
 <header>
  <div class="wrap bar">
-  <a href="../?v=albums2#saved-photos" class="brand"><span class="mark" aria-hidden="true">K</span>Keyshoe</a>
-  <a class="back" href="../?v=albums2#saved-photos" data-th="← โร้ดแมพ">← Roadmap</a>
+  <a href="../?v=albums3#saved-photos" class="brand"><span class="mark" aria-hidden="true">K</span>Keyshoe</a>
+  <a class="back" href="../?v=albums3#saved-photos" data-th="← โร้ดแมพ">← Roadmap</a>
   <div class="lang" role="group" aria-label="Language">
    <button id="en" lang="en" aria-pressed="true">EN</button>
    <button id="th" lang="th" aria-pressed="false">ไทย</button>
@@ -59,6 +60,16 @@
    </g>
   </svg>
  </section>
+ <div id="repair-folders" class="repair-folders">
+  <a href="keyshoe-bags://open">
+   <span><b data-th="กระเป๋า">Bags</b><small data-th="34 รูป · ในเครื่องนี้">34 images · On this PC</small></span>
+   <span class="folder-action" data-th="เปิดโฟลเดอร์ ↗">Open folder ↗</span>
+  </a>
+  <a href="keyshoe-repairs://open">
+   <span><b data-th="รองเท้าและกระเป๋า">Shoes &amp; bags</b><small data-th="97 รูป · ในเครื่องนี้">97 images · On this PC</small></span>
+   <span class="folder-action" data-th="เปิดโฟลเดอร์ ↗">Open folder ↗</span>
+  </a>
+ </div>
  <noscript>Enable JavaScript to open local files.</noscript>
  <section id="importBox" class="box" hidden aria-labelledby="importTitle">
   <div class="eyebrow" data-th="ขั้นตอนที่ 2 จาก 2">STEP 2 OF 2</div>

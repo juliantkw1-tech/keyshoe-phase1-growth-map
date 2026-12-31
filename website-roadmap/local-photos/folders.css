@@ -1,0 +1,28 @@
+.repair-folders {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));
+  gap:12px;
+  margin-top:12px;
+  scroll-margin-top:14px;
+}
+.repair-folders a {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  padding:14px 18px;
+  background:white;
+  border:1px solid #dce1db;
+  border-radius:15px;
+  color:#183b33;
+  text-decoration:none;
+}
+.repair-folders a:is(:hover,:focus-visible) { background:#f6f9f4; border-color:#407155; }
+.repair-folders small { display:block; font:14px/1.4 Arial,sans-serif; margin-top:3px; color:#52685e; }
+.repair-folders .folder-action {
+  font:bold 14px/1.5 Arial,sans-serif;
+  background:#eaf2e4;
+  border-radius:9px;
+  padding:8px 12px;
+}
