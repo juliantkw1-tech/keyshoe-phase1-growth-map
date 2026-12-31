@@ -317,15 +317,23 @@ new ResizeObserver(([entry]) => {
 }).observe(announcements);
 
 const heroPhotos = all('.hero-photo');
+const headerServices = all('.header-services span');
 // Keep the outgoing zoom running until the photo is fully transparent.
 for (const photo of heroPhotos) {
   photo.addEventListener('transitionend', () => photo.classList.remove('fading'));
 }
 let slide = 0;
+let serviceLabel = 0;
 let paused = !!document.documentElement.dataset.sample || matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer;
 function setSlide(index) {
-  if (index !== slide) heroPhotos[slide].classList.add('fading');
+  if (index !== slide) {
+    heroPhotos[slide].classList.add('fading');
+    // Advance the three names once per photo change, including the fifth-to-first wrap.
+    headerServices[serviceLabel].classList.remove('is-current');
+    serviceLabel = (serviceLabel + 1) % headerServices.length;
+    headerServices[serviceLabel].classList.add('is-current');
+  }
   slide = index;
   heroPhotos.forEach((photo, i) => photo.classList.toggle('active', i === slide));
   all('[data-slide]').forEach((button, i) => {
