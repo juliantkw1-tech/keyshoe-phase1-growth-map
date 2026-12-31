@@ -12,6 +12,18 @@ function initialLanguage() {
   return 'en';
 }
 
+// Include the shop details and a second, decorative copy before collecting translations.
+const announcements = qs('.announcements');
+for (const field of announcements.querySelectorAll('[data-shop]')) {
+  const source = document.getElementById(field.dataset.shop);
+  const separator = source.id === 'shop-location' ? ' @ ' : ' · ';
+  field.textContent = separator + source.textContent;
+  field.dataset.th = separator + source.dataset.th;
+}
+const repeat = announcements.cloneNode(true);
+repeat.setAttribute('aria-hidden', 'true');
+announcements.after(repeat);
+
 // The English HTML remains readable without JavaScript. Translate only text
 // and labels, keeping the original links, form fields and event handlers.
 const translations = [];
@@ -30,6 +42,7 @@ const copy = {
     description: qs('meta[name="description"]').content,
     menu: ['Open menu', 'Close menu'],
     playback: ['Pause slideshow', 'Play slideshow'],
+    announcementPlayback: ['Pause announcements', 'Resume announcements'],
     slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
     groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & remotes'},
     count: n => n === 1 ? '1 service' : n === 0 ? 'No matching services' : n + ' services',
@@ -59,6 +72,7 @@ const copy = {
     description: 'เว็บไซต์ตัวอย่างของ Keyshoe ร้านซ่อมรองเท้า ฟื้นฟูกระเป๋า และตัดกุญแจ สืบทอดฝีมือจากรุ่นพ่อสู่รุ่นลูก',
     menu: ['เปิดเมนู', 'ปิดเมนู'],
     playback: ['หยุดสไลด์ชั่วคราว', 'เล่นสไลด์'],
+    announcementPlayback: ['หยุดแถบประกาศชั่วคราว', 'เลื่อนแถบประกาศต่อ'],
     slides: ['หน้าร้าน Keyshoe ที่ Parkway Parade', 'ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'ตัดกุญแจด้วยเครื่อง', 'ช่างเจียรเก็บขอบกุญแจ'],
     groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
     count: n => n ? n + ' บริการ' : 'ไม่พบบริการที่ตรงกับคำค้น',
@@ -286,6 +300,22 @@ qs('#copy').onclick = async () => {
       event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 }));
 
+const announcementToggle = qs('.announcement-toggle');
+const kicker = qs('.kicker');
+function showAnnouncementControl() {
+  const stopped = kicker.classList.contains('is-paused');
+  announcementToggle.setAttribute('aria-label', strings.announcementPlayback[Number(stopped)]);
+}
+announcementToggle.onclick = () => {
+  kicker.classList.toggle('is-paused');
+  showAnnouncementControl();
+};
+announcementToggle.hidden = false;
+// Keep the scrolling speed steady when the language, font or message changes.
+new ResizeObserver(([entry]) => {
+  kicker.style.setProperty('--scroll-time', entry.contentRect.width / 36 + 's');
+}).observe(announcements);
+
 let slide = 0;
 let paused = !!document.documentElement.dataset.sample || matchMedia('(prefers-reduced-motion: reduce)').matches;
 let timer;
@@ -443,6 +473,7 @@ function renderLanguage() {
   renderEnquiry();
   setSlide(slide);
   showPlayback();
+  showAnnouncementControl();
   showEra(era);
   setMenu(nav.classList.contains('open'));
 }

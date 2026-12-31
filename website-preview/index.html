@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=soft-navy-2">
+    <link rel="stylesheet" href="style.css?v=announcements-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
@@ -95,9 +95,18 @@
             </div>
             <div class="hero-shade"></div>
             <div class="hero-content">
-              <div class="kicker">
-                <span></span>
-                <div data-th="ซ่อมรองเท้า · ฟื้นฟูกระเป๋า · ตัดกุญแจ">SHOE REPAIRS · BAG RESTORATION · KEY CUTTING</div>
+              <div class="kicker" role="group" aria-label="Shop announcements" data-th-aria="ประกาศจากร้าน">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 8.5h5L18 4v15L8 14.5H3zM8 8.5v6M5 14.5l1.5 6h3l-1.5-6M21 9a5 5 0 0 1 0 5"/>
+                </svg>
+                <div class="announcement-window">
+                  <!-- Add one span per announcement. Location and hours come from Visit Us below. -->
+                  <div class="announcements">
+                    <span><span data-th="ซ่อมรองเท้า · ฟื้นฟูกระเป๋า · ตัดกุญแจ">Shoe repairs · Bag restoration · Key cutting</span><span data-shop="shop-location"></span></span>
+                    <span><span data-th="เปิดให้บริการตามปกติ">Open as usual</span><span data-shop="shop-hours"></span></span>
+                  </div>
+                </div>
+                <button type="button" class="announcement-toggle" aria-label="Pause announcements" hidden></button>
               </div>
               <h1><span data-th="ให้ของชิ้นโปรด">Bringing your</span><br><span data-th="กลับมามีชีวิต">favourite things</span><br><em data-th="อีกครั้ง">back to life.</em></h1>
               <p data-th="เราใส่ใจดูแลของทุกชิ้นที่มีค่าสำหรับคุณ รับซ่อมรองเท้าคู่โปรดและกระเป๋าใบเก่งที่คุณอยากเก็บไว้ใช้ต่อ">Expert care for the things you value. We repair the shoes and bags you’d rather keep than replace.</p>
@@ -263,8 +272,8 @@
             </div>
             <div class="visit-details">
               <h3 data-th="มาที่ร้าน Keyshoe">Find Keyshoe</h3>
-              <p><strong data-th="ที่ตั้งร้าน">Location</strong><br><span data-th="รอตรวจสอบที่อยู่ร้าน">Shop address to be verified</span></p>
-              <p><strong data-th="เวลาเปิดทำการ">Opening hours</strong><br><span data-th="รอยืนยัน">To be confirmed</span></p>
+              <p><strong data-th="ที่ตั้งร้าน">Location</strong><br><span id="shop-location" data-th="Parkway Parade ชั้น 3 ห้อง #03-16">Parkway Parade #03-16</span></p>
+              <p><strong data-th="เวลาเปิดทำการ">Opening hours</strong><br><span id="shop-hours" data-th="ทุกวัน 11.00–21.00 น.">Daily 11am–9pm</span></p>
               <p><strong data-th="ติดต่อเรา">Contact</strong><br><span data-th="จะเพิ่มข้อมูล WhatsApp และเบอร์โทรศัพท์">WhatsApp and phone details to be added</span></p>
               <small data-th="เว็บไซต์นี้เป็นเพียงตัวอย่าง ยังใช้ช่องทางติดต่อหรือส่งข้อความสอบถามไม่ได้">Design preview only — contact details and enquiry delivery are not connected.</small>
             </div>
@@ -307,6 +316,6 @@
       </div>
     </dialog>
     <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=key-machine-1"></script>
+    <script src="app.js?v=announcements-1"></script>
   </body>
 </html>
