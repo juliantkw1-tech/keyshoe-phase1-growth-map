@@ -43,6 +43,35 @@ p{line-height:1.65}
 .brand img{display:block;width:100%;height:auto}
 footer .brand{width:160px}
 .header{height:92px;background:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 6%;gap:24px}
+/* Reserve the longest label's width so the logo and menu stay still. */
+.header-services {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #80e4ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .075em;
+  white-space: nowrap;
+}
+[data-finish="mist"] .header-services { color: var(--link); }
+.header-services:lang(th) { font-size: 16px; letter-spacing: normal; }
+@media (prefers-reduced-motion: no-preference) {
+  .header-services span { grid-area: 1 / 1; opacity: 0; }
+  .header-services span:first-child { opacity: 1; }
+  html:not([data-sample]) .header-services span {
+    animation: service-glow 9s ease-in-out infinite;
+    animation-delay: -.6s;
+  }
+  html:not([data-sample]) .header-services span:nth-child(2) { animation-delay: 2.4s; }
+  html:not([data-sample]) .header-services span:nth-child(3) { animation-delay: 5.4s; }
+}
+@keyframes service-glow {
+  0%, 33.333%, 100% { opacity: 0; text-shadow: none; }
+  6% { opacity: 1; text-shadow: 0 0 5px #2bcfffad, 0 0 14px #0bbcff99; }
+  15%, 27% { opacity: 1; text-shadow: 0 0 7px #0bbcff40; }
+}
 nav{display:flex;align-items:center;gap:29px;font-size:14px;font-weight:600}
 nav a:hover,.text-link:hover{color:var(--link)}
 .btn{border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:var(--night);padding:16px 25px;font-weight:700;font-size:14px;border:1px solid var(--orange);min-height:48px;transition:background-color .2s,border-color .2s}
@@ -177,6 +206,8 @@ dialog .btn{margin-top:14px}
 #copy-status{margin:12px 0 0}
 @container (max-width:720px){.header .brand{width:min(41cqw,166px)}
 .header{height:76px;padding:0 5%;gap:12px;position:relative}
+.header-services{margin-left:auto;justify-items:end;font-size:clamp(10px,2.9cqw,12px);letter-spacing:.05em}
+.header-services:lang(th){font-size:clamp(13px,3.6cqw,15px)}
 .menu{display:grid}
 .header nav{box-shadow:0 15px 23px #07243b24;display:none;position:absolute;z-index:10;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;align-items:stretch;border-top:1px solid var(--light)}
 .header nav.open{display:flex}
