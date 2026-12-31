@@ -16,7 +16,7 @@ function initialLanguage() {
 const announcements = qs('.announcements');
 for (const field of announcements.querySelectorAll('[data-shop]')) {
   const source = document.getElementById(field.dataset.shop);
-  const separator = source.id === 'shop-location' ? ' @ ' : ' · ';
+  const separator = field.parentElement === announcements ? '' : ' · ';
   field.textContent = separator + source.textContent;
   field.dataset.th = separator + source.dataset.th;
 }
