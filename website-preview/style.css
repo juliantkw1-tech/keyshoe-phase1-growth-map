@@ -47,7 +47,6 @@ nav{display:flex;align-items:center;gap:29px;font-size:14px;font-weight:600}
 nav a:hover,.text-link:hover{color:var(--link)}
 .btn{border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--orange);color:var(--night);padding:16px 25px;font-weight:700;font-size:14px;border:1px solid var(--orange);min-height:48px;transition:background-color .2s,border-color .2s}
 .btn:hover{background:var(--orange-hover);border-color:var(--orange-hover)}
-.btn.small{padding:10px 20px;min-height:42px}
 .btn.outline{background:transparent;color:#fff;border-color:#A4D7EF}
 .btn.outline:hover{background:#ffffff1d}
 .menu{display:none;place-items:center;width:44px;min-height:44px;padding:0;margin-right:-9px;color:var(--navy);background:transparent;flex:none}
@@ -162,7 +161,6 @@ dialog .btn{margin-top:14px}
 #copy-status{margin:12px 0 0}
 @container (max-width:720px){.header .brand{width:min(41cqw,166px)}
 .header{height:76px;padding:0 5%;gap:12px;position:relative}
-.header .quote{padding:9px 14px;font-size:13px;min-height:42px;white-space:nowrap;flex:none;margin-left:auto}
 .menu{display:grid}
 .header nav{box-shadow:0 15px 23px #07243b24;display:none;position:absolute;z-index:10;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;gap:0;align-items:stretch;border-top:1px solid var(--light)}
 .header nav.open{display:flex}
@@ -243,7 +241,6 @@ html{scroll-padding-top:58px}
 .previewbar{justify-content:center}
 }
 @container (max-width:359px){.header{padding:0 3%;gap:6px}
-.header .quote{padding:6px 9px;font-size:12px;white-space:nowrap}
 }
 
 /* The preview and language controls stay at full size outside the scaled site. */
@@ -356,7 +353,6 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   html:lang(th) .eyebrow { font-size: 12px; }
 }
 @container (max-width:370px) {
-  html:lang(th) .header .quote { padding-inline: 8px; }
   .hero-actions .btn { padding-inline: 10px; font-size: 12.5px; }
   .hero-since { letter-spacing: normal; font-size: 11px; }
   .hero-since i { width: 10px; }
