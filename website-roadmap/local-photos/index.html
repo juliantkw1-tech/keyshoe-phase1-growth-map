@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="robots" content="noindex,nofollow">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+ <title>Photos on this computer · Keyshoe</title>
+ <link rel="stylesheet" href="album.css">
+ <script defer src="zip.js"></script>
+ <script defer src="sources.js"></script>
+ <script defer src="album.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a href="../#saved-photos" class="brand"><span class="mark" aria-hidden="true">K</span>Keyshoe</a>
+  <a class="back" href="../#saved-photos" data-th="← โร้ดแมพ">← Roadmap</a>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="en" lang="en" aria-pressed="true">EN</button>
+   <button id="th" lang="th" aria-pressed="false">ไทย</button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div class="intro">
+   <div class="eyebrow">KEYSHOE &nbsp; / &nbsp; 09.01</div>
+   <h1 data-th="รูปในคอมเครื่องนี้">Photos on this computer</h1>
+   <p data-th="เลือกไฟล์ ZIP ของร้านใน Downloads ได้หลายไฟล์โดยไม่ต้องแตกไฟล์ หรือเลือกเฉพาะโฟลเดอร์ที่เก็บรูปของร้าน">Select one or more Keyshoe ZIPs in Downloads to view them without extracting. For loose photos, choose just the shop’s photo folder.</p>
+   <div class="actions">
+    <button id="choose" class="primary" disabled>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M4 17l5-5 4 4 3-3 5 5"/><circle cx="15.5" cy="8" r="1.5"/></svg>
+     <span data-th="เลือก ZIP หรือรูปภาพ">Open ZIP or photos</span>
+    </button>
+    <button id="chooseDir" disabled>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V5a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2ZM2 10h20"/></svg>
+     <span data-th="เลือกโฟลเดอร์">Open folder</span>
+    </button>
+    <input id="files" type="file" multiple accept=".zip,.jpeg,.jpg,.png,.gif,.bmp,.webp,.avif,.heif,.heic,.tif,.tiff" hidden>
+    <input id="directory" type="file" webkitdirectory multiple hidden>
+   </div>
+   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg><span data-th="รูปอยู่ในเครื่องคุณเท่านั้น หน้านี้ไม่อัปโหลดรูปหรือชื่อไฟล์">Photos and filenames stay on this device. Nothing is uploaded.</span></p>
+  </div>
+  <svg class="illustration" viewBox="0 0 367 278" fill="none" aria-hidden="true">
+   <g transform="rotate(-12 165 140)"><rect x="46" y="25" width="225" height="199" rx="10" fill="#a4c8aa"/><rect x="58" y="37" width="201" height="154" rx="3" fill="#5c947d"/></g>
+   <g transform="rotate(7 190 137)">
+    <rect x="85" y="44" width="228" height="202" rx="10" fill="#f8f6e8"/>
+    <rect x="97" y="56" width="204" height="157" rx="3" fill="#d6e5ca"/>
+    <circle cx="240" cy="102" r="30" fill="#f4ad65"/>
+    <path d="M97 148l43-40 63 57 39-34 59 48v34H97" fill="#7da185"/>
+    <path d="M97 205l92-93 51 46 20-18 41 35v38H97" fill="#386957"/>
+    <path d="M152 149l37-37 31 28-23-9-10 8-8-6z" fill="#f8f6e8"/>
+    <path d="M97 187q44-34 99 0t105-1v27H97" fill="#1b483f"/>
+    <path d="M106 228h76" stroke="#abc1ad" stroke-width="4" stroke-linecap="round"/>
+   </g>
+  </svg>
+ </section>
+ <noscript>Enable JavaScript to open local files.</noscript>
+ <p id="status" role="status" hidden></p>
+ <section class="box" id="sourcesBox">
+  <h2 data-th="ทางลัดบนเครื่องนี้">Local shortcuts</h2>
+  <p id="hint" data-th="Chrome และ Edge บนคอมจะจำไฟล์ที่เลือกไว้ในโปรไฟล์นี้ เมื่อเปิดครั้งถัดไป เบราว์เซอร์อาจขอสิทธิ์อ่านอีกครั้ง">Chrome and Edge on desktop can remember your selection in this browser profile. You may be asked for read access again when you return.</p>
+  <button id="once" hidden data-th="เปิด ZIP หรือรูปภาพครั้งเดียวโดยไม่จำทางลัด">Open ZIP or photos once without remembering</button>
+  <ul id="sources"></ul>
+ </section>
+ <section id="gallery" hidden>
+  <div class="toolbar">
+   <h2 id="count" aria-live="polite"></h2>
+   <label><span class="sr" data-th="เลือกชุดรูป">Filter by source</span><select id="filter"></select></label>
+   <label><span class="sr" data-th="ค้นหาชื่อไฟล์หรือโฟลเดอร์">Search photos</span><input id="search" type="search" placeholder="Search filenames or folders" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <p id="duplicates"></p>
+  <div id="grid"></div>
+  <button id="more" hidden data-th="ดูรูปเพิ่มเติม">Show more</button>
+ </section>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="bar tools">
+  <span id="position" aria-live="polite"></span>
+  <a id="save" download hidden data-th="บันทึกสำเนา">Save a copy</a>
+  <button id="close" aria-label="Close">×</button>
+ </div>
+ <div id="stage"><img id="full" alt="" hidden><span id="notice"></span></div>
+ <div class="bar tools">
+  <div class="filename"><b id="caption"></b><small id="dimensions"></small></div>
+  <button id="prev" aria-label="Previous photo">←</button>
+  <button id="next" aria-label="Next photo">→</button>
+ </div>
+</dialog>
+</body>
+</html>
