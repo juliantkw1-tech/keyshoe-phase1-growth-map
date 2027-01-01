@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 232" fill="none">
+  <defs>
+    <linearGradient id="wine" x2=".23" y2="1">
+      <stop stop-color="#822034"/><stop offset=".35" stop-color="#be3541"/>
+      <stop offset=".66" stop-color="#981d32"/><stop offset="1" stop-color="#541326"/>
+    </linearGradient>
+    <linearGradient id="heel" x2="1" y2=".12">
+      <stop stop-color="#420e20"/><stop offset=".64" stop-color="#7d1128"/>
+      <stop offset=".88" stop-color="#be4247"/><stop offset="1" stop-color="#720e22"/>
+    </linearGradient>
+    <linearGradient id="lining" x2=".44" y2="1">
+      <stop stop-color="#94552f"/><stop offset=".6" stop-color="#f6d5aa"/><stop offset="1" stop-color="#d08c59"/>
+    </linearGradient>
+    <linearGradient id="calf" x2=".11" y2="1">
+      <stop stop-color="#602e1e"/><stop offset=".35" stop-color="#ad5e34"/>
+      <stop offset=".62" stop-color="#a6592f"/><stop offset="1" stop-color="#532b23"/>
+    </linearGradient>
+    <radialGradient id="cap" cx=".56" cy=".32" r=".71">
+      <stop stop-color="#d58b4e"/><stop offset=".55" stop-color="#a4512c"/><stop offset="1" stop-color="#602b1f"/>
+    </radialGradient>
+    <linearGradient id="stack" x2="1" y2="0">
+      <stop stop-color="#2e1c19"/><stop offset=".45" stop-color="#815031"/><stop offset="1" stop-color="#372521"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#223749" stop-opacity=".24"/><stop offset="1" stop-color="#50636e" stop-opacity="0"/>
+    </radialGradient>
+    <circle id="pin" r="7" fill="#f68632" stroke="white" stroke-width="3"/>
+  </defs>
+  <ellipse fill="url(#shadow)" cx="104" cy="196" rx="105" ry="9"/>
+  <ellipse fill="url(#shadow)" cx="277" cy="196" rx="35" ry="6"/>
+  <ellipse fill="url(#shadow)" cx="506" cy="196" rx="175" ry="10"/>
+
+  <!-- Pump, shown from slightly above to expose the inside of the heel. -->
+  <g stroke="#461829" stroke-width="2.6" stroke-linejoin="round">
+    <path fill="url(#heel)" d="M229 93Q259 95 267 131L271 193H281Q282 125 300 74L279 65Z"/>
+    <path fill="#2f2025" d="M270 188H282V196H270Z"/>
+    <path fill="#ba8650" d="M26 174Q57 188 96 185C167 185 198 93 246 87L299 75 296 87 260 91C198 91 172 194 109 194Q49 194 26 174Z"/>
+    <path fill="#312023" d="M29 175Q79 195 126 185L134 188Q118 198 87 196Q43 192 29 175Z"/>
+    <path fill="url(#lining)" d="M85 155C115 127 140 142 190 95Q244 43 273 23Q288 40 291 73L148 167Z"/>
+    <path stroke="#b26d3c" stroke-width="2" d="M144 149Q212 92 265 65"/>
+    <path fill="url(#wine)" d="M25 173C18 157 59 148 105 132Q119 127 128 117Q145 149 199 108C225 90 249 54 273 23Q301 33 302 72L300 80Q283 87 250 87C203 89 170 173 120 185Q57 195 25 173Z"/>
+    <path d="M25 172Q71 190 117 181C167 171 200 86 250 83L299 77" stroke="#431220" stroke-width="2"/>
+    <path d="M101 138Q118 134 127 124C139 144 172 136 203 111Q235 83 275 28" stroke="#f8b188" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <path d="M299 72Q298 45 277 30M291 88Q279 134 278 181" stroke="#fd9383" stroke-width="2"/>
+    <path d="M43 162Q76 145 112 143Q82 149 43 162" fill="#f69c89" stroke="none"/>
+    <path d="M254 58Q274 33 277 39L286 58Q275 42 254 58" fill="#fb9c8a" stroke="none" opacity=".6"/>
+  </g>
+
+  <!-- Cap-toe Oxford, stacked heel and stitched welt. -->
+  <g stroke="#382220" stroke-width="2.5" stroke-linejoin="round">
+    <path fill="url(#stack)" d="M367 155L449 159 449 192Q407 198 367 193Z"/>
+    <path stroke="#ba8356" stroke-width="1.4" d="M369 175L447 177M369 181L447 183M369 187L447 189"/>
+    <path fill="#271a18" d="M367 188Q411 192 449 189V196H367Z"/>
+    <path fill="#43261c" d="M362 149C438 149 470 171 534 171Q618 173 655 155L654 174C633 197 557 197 517 194C470 190 463 171 426 172L364 169Z"/>
+    <path fill="#ac6d3d" d="M363 151C434 150 485 175 527 175Q614 181 657 155L657 164Q632 190 528 185C476 183 457 163 422 164L363 161Z"/>
+    <path fill="url(#calf)" d="M366 152Q364 137 371 111L377 72Q393 72 410 80Q438 87 474 65Q520 114 555 119C601 125 650 125 654 157Q630 178 549 177C482 177 448 151 366 152Z"/>
+    <path fill="#352021" d="M378 72Q409 73 427 77Q457 73 474 65L452 90Q410 97 378 72Z"/>
+    <path fill="url(#calf)" d="M366 152Q364 128 372 108L377 72Q414 96 460 70L471 61 516 106 498 112Q475 126 472 165Q423 152 366 152Z"/>
+    <path d="M378 78Q421 103 467 71M380 84Q418 105 450 87L485 116Q469 130 466 161" stroke="#ebac72" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <path d="M374 101C417 117 415 139 413 154M448 83L485 116" stroke="#592c21"/>
+    <path d="M375 106C407 120 410 136 408 153" stroke="#dc955c" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <path fill="url(#cap)" d="M570 122C612 126 653 132 654 157Q636 174 573 176C582 154 581 142 570 122Z"/>
+    <path d="M564 121Q580 151 567 175M363 157C457 152 464 180 545 180Q622 181 653 161" stroke="#f8c181" stroke-dasharray="4 3" stroke-width="2"/>
+    <path d="M583 134Q623 136 637 149Q616 139 583 140Z" fill="#f4bd82" stroke="none"/>
+    <path stroke="#321e1a" stroke-width="5.5" stroke-linecap="round" d="M468 84L482 73M477 92L490 81M487 99L499 88M496 106L507 95"/>
+    <path stroke="#d59b6e" stroke-width="1.3" stroke-linecap="round" d="M468 82L481 72M477 90L489 80M487 97L498 87M496 104L506 94"/>
+    <path d="M481 74Q456 34 447 50C441 63 461 62 481 74Q510 39 515 54Q518 65 481 74L478 108M481 74Q461 92 434 97" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Endpoints line up with the translated HTML labels above and below. -->
+  <g stroke="#116689" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M170 3V22L221 76M510 3V21L593 148M170 229V217L111 191M510 229V216L534 189"/>
+  </g>
+  <use href="#pin" x="221" y="76"/><use href="#pin" x="593" y="148"/>
+  <use href="#pin" x="111" y="191"/><use href="#pin" x="534" y="189"/>
+</svg>

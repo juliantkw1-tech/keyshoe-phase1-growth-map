@@ -101,7 +101,10 @@ const copy = {
 
 let lang = initialLanguage();
 let strings = copy[lang];
-const grid = qs('#service-grid');
+const grid = qs('#service-grid > .service-grid');
+const shoeOverview = qs('#shoe-overview');
+const shoeList = qs('#shoe-services');
+const shoeGrid = shoeList.querySelector('.service-grid');
 const detail = qs('#detail-dialog');
 const quote = qs('#quote-dialog');
 const select = qs('#quote-service');
@@ -155,11 +158,16 @@ function renderServices() {
   qs('#service-count').textContent = strings.count(matches.length);
   clearSearch.hidden = !query && filter === 'all';
   qs('#no-services').hidden = matches.length !== 0;
+  // Browsing starts with the illustrated overview. A search goes straight to matching cards.
+  shoeOverview.hidden = !!query || !['all', 'shoe'].includes(filter);
+  shoeList.hidden = location.hash !== '#shoe-services';
+  shoeGrid.replaceChildren();
   grid.replaceChildren();
   for (const category of categories) {
     const group = matches.filter(service => service.category === category);
     if (!group.length) continue;
-    if (filter === 'all') {
+    const target = category === 'shoe' && !query ? shoeGrid : grid;
+    if (filter === 'all' && target === grid) {
       const heading = document.createElement('h3');
       heading.className = 'group-heading';
       heading.innerHTML = `${strings.groups[category]} <span>${group.length}</span>`;
@@ -182,7 +190,7 @@ function renderServices() {
         detail.showModal();
         detail.scrollTop = 0;
       };
-      grid.appendChild(button);
+      target.appendChild(button);
     }
   }
 }
@@ -197,13 +205,44 @@ function setFilter(value) {
   renderServices();
 }
 
-search.oninput = renderServices;
+// Support deep links and browser history as well as the link in the guide.
+window.addEventListener('hashchange', () => {
+  const showList = location.hash === '#shoe-services';
+  if ((showList || location.hash === '#shoe-repairs') && shoeOverview.hidden) {
+    search.value = '';
+    setFilter('all');
+  }
+  shoeList.hidden = !showList;
+  if (showList) {
+    shoeList.querySelector('a').focus({preventScroll: true});
+    shoeList.scrollIntoView();
+  } else if (location.hash === '#shoe-repairs') {
+    qs('#shoe-repairs').scrollIntoView();
+  }
+});
+
+function leaveShoeGuide() {
+  if (location.hash === '#shoe-services' || location.hash === '#shoe-repairs') {
+    history.replaceState(history.state, '', '#services');
+  }
+}
+search.oninput = () => {
+  leaveShoeGuide();
+  renderServices();
+};
 clearSearch.onclick = () => {
+  leaveShoeGuide();
   search.value = '';
   setFilter('all');
   search.focus({preventScroll: true});
 };
-all('[data-filter]').forEach(button => button.onclick = () => setFilter(button.dataset.filter));
+all('[data-filter]').forEach(button => button.onclick = () => {
+  leaveShoeGuide();
+  setFilter(button.dataset.filter);
+  if (filter === 'shoe' && !shoeOverview.hidden) {
+    qs('#shoe-repairs').scrollIntoView({block: 'nearest'});
+  }
+});
 all('[data-filter-link]').forEach(link => link.onclick = () => {
   search.value = '';
   setFilter(link.dataset.filterLink);
@@ -396,7 +435,7 @@ function visibleSection() {
   const bottom = frame ? frame.bottom : window.innerHeight;
   // A linked section may start lower down when the browser reaches the end of the page.
   const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('main > section')) {
+  if (target?.matches('main > section, #shoe-repairs, #shoe-services')) {
     const rect = target.getBoundingClientRect();
     if (rect.top < bottom - 60 && rect.bottom > top) return target;
   }

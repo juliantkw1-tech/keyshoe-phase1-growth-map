@@ -485,6 +485,153 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 .group-heading:not(:first-child) { margin-top: 28px; }
 .group-heading span { font: 14px Arial,sans-serif; color: var(--link); }
 .group-heading::after { content: ""; height: 1px; flex: 1; background: var(--rule); margin-left: 7px; }
+
+/* The simulated phone has its own unscaled viewport. On a handset use the visible screen. */
+#shoe-overview {
+  --screen: var(--phone-height, 100dvh);
+  margin-bottom: 32px;
+}
+#shoe-repairs, #shoe-services { scroll-margin-top: 12px; }
+.shoe-guide {
+  --inset: clamp(12px, 3.7cqw, 24px);
+  --gap: clamp(8px, calc(var(--screen) * .019), 18px);
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+  max-block-size: calc(var(--screen) * .9);
+  overflow: auto;
+  background: #fffdfa;
+  color: #122f46;
+  border: 1px solid #afc4cf;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px #061a3026;
+}
+.shoe-guide h3 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: calc(var(--gap) * .8) 8px;
+  color: #fff;
+  font-size: clamp(25px, 7.6cqw, 36px);
+  background: #0c253b;
+}
+.shoe-guide h3::before, .shoe-guide h3::after {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--orange);
+}
+.shoe-intro {
+  font-size: clamp(14px, 3.9cqw, 18px);
+  text-align: center;
+  line-height: 1.5;
+  text-wrap: balance;
+  padding: var(--gap) var(--inset);
+}
+.shoe-intro span:first-child { white-space: pre-line; }
+.shoe-intro span:last-child { display: block; color: #08628a; font-weight: 600; }
+.shoe-photos {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
+  margin-inline: var(--inset);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.shoe-photos img {
+  width: 100%;
+  height: min(28cqw, calc(var(--screen) * .135));
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.shoe-photos img:nth-child(2) { object-position: 50% 74%; }
+.shoe-menu {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: calc(var(--gap) * .62) 10px;
+  margin: 0;
+  padding: calc(var(--gap) * 1.2) var(--inset);
+  font-size: clamp(13px, 3.5cqw, 17px);
+  line-height: 1.45;
+}
+.shoe-menu li { display: flex; align-items: baseline; gap: 7px; }
+.shoe-menu li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ed7923;
+  flex: none;
+  align-self: flex-start;
+  margin-top: .48em;
+}
+.shoe-map {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  padding-block: calc(var(--gap) * .82);
+  gap: 4px 0;
+  text-align: center;
+  justify-items: center;
+  background: #eaf2f5;
+  color: #095777;
+  font-weight: 600;
+  font-size: clamp(13px,3.6cqw,17px);
+  line-height: 1.45;
+}
+.shoe-map img { grid-column: 1 / -1; width: 100%; height: auto; max-height: calc(var(--screen) * .155); object-fit: contain; }
+.shoe-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 46px;
+  background: var(--orange);
+  color: var(--night);
+  font-size: clamp(14px,3.85cqw,17px);
+  font-weight: 700;
+  padding: 8px;
+  margin: var(--gap) var(--inset);
+  border-radius: 6px;
+  text-align: center;
+}
+.shoe-link:hover { background: var(--orange-hover); }
+.shoe-link:focus-visible { outline-color: #00638a; }
+#shoe-services { margin-top: 24px; }
+#shoe-services .text-link { padding-block: 10px 6px; }
+#shoe-services .group-heading { margin: 16px 0; }
+@media (max-height: 780px) {
+  html:not(.phone-preview) .shoe-guide { --gap: clamp(7px, calc(2.5dvh - 7px), 12px); }
+  html:not(.phone-preview) #shoe-repairs { scroll-margin-top: 3px; }
+}
+@media (max-height: 610px) {
+  html:not(.phone-preview) .shoe-photos img { height: 11dvh; }
+  html:not(.phone-preview) .shoe-map img { max-height: 14dvh; }
+}
+@container (min-width: 721px) {
+  .shoe-guide {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-rows: auto 1fr auto auto;
+    align-items: center;
+    padding-bottom: var(--gap);
+  }
+  .shoe-guide h3 { grid-column: 1 / -1; }
+  .shoe-intro { grid-column: 1; }
+  .shoe-photos { grid-column: 1; }
+  .shoe-photos img { height: min(11cqw, calc(var(--screen) * .21)); }
+  .shoe-menu { grid-column: 1; padding-bottom: 0; }
+  .shoe-map {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    margin: var(--gap) var(--inset) 0 0;
+    border-radius: 7px;
+    align-self: stretch;
+    align-content: center;
+  }
+  .shoe-map img { max-height: min(16cqw, calc(var(--screen) * .26)); }
+  .shoe-link { grid-column: 2; margin: var(--gap) var(--inset) 0 0; min-height: 52px; }
+}
 .service-card {
   border-radius: 9px;
   background: var(--paper);

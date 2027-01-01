@@ -132,7 +132,7 @@ const services = [
       "materials": "กาวที่เหมาะกับวัสดุของตัวรองเท้าและพื้นรองเท้า",
       "timing": "หลังตรวจสภาพพื้น ช่างจะประเมินเวลาเตรียมผิวและรอให้กาวเซตตัว"
     },
-    "keywords": "running shoes trainers sneakers sole separation repair รองเท้าวิ่ง สนีกเกอร์",
+    "keywords": "running shoes trainers sneakers fashion footwear fashion shoes foam soles foam-soled sole separation repair รองเท้าวิ่ง สนีกเกอร์ รองเท้าผ้าใบ รองเท้าแฟชั่น รองเท้าพื้นโฟม",
     "sheet": "soles",
     "tile": 8
   },
@@ -321,7 +321,7 @@ const services = [
       "materials": "แผ่นรองหนังหรือแผ่นรองเสริมความนุ่มตามพื้นที่ในรองเท้า",
       "timing": "ขอเช็กขนาดและวัสดุที่มีก่อนประเมินระยะเวลา"
     },
-    "keywords": "replace parts buckles shoe buckle fasteners studs",
+    "keywords": "inner soles replace insoles แผ่นรองใน",
     "sheet": "leather",
     "tile": 10
   },
@@ -348,7 +348,7 @@ const services = [
       "materials": "อะไหล่ที่มีขนาดและสีผิวใกล้เคียงของเดิม",
       "timing": "ระยะเวลาขึ้นอยู่กับว่ามีอะไหล่ที่เข้ากันได้พร้อมใช้หรือไม่"
     },
-    "keywords": "inner soles replace insoles แผ่นรองใน",
+    "keywords": "replace parts buckles shoe buckle fasteners studs",
     "sheet": "parts",
     "tile": 0
   },

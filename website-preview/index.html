@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=phone-frame-1">
+    <link rel="stylesheet" href="style.css?v=shoe-guide-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
@@ -172,7 +172,47 @@
               <p data-th="ลองค้นหาด้วยคำที่สั้นลง เลือกหมวดอื่น หรือสอบถามเราได้เลย">Try a shorter search, choose another category or ask us about your item.</p>
               <button class="btn" data-quote data-th="สอบถามเรา">Ask us</button>
             </div>
-            <div class="service-grid" id="service-grid"></div>
+            <div id="service-grid">
+              <div id="shoe-overview">
+                <article class="shoe-guide" id="shoe-repairs" aria-labelledby="shoe-heading">
+                  <h3 id="shoe-heading" data-th="ซ่อมรองเท้า">Shoe Repairs</h3>
+                  <p class="shoe-intro">
+                    <span data-th="รับซ่อมรองเท้าหนัง ส้นสูง และรองเท้าแฟชั่น&#10;รวมถึงสนีกเกอร์และรองเท้าวิ่ง">We repair fashion shoes, leather shoes, heels, sneakers and running shoes.</span>
+                    <span data-th="รองเท้าพื้นโฟม รับซ่อมตามสภาพวัสดุ">Foam soles are checked before repair.</span>
+                  </p>
+                  <div class="shoe-photos">
+                    <img src="assets/service-1.jpg" alt="" width="418" height="418" loading="lazy">
+                    <img src="assets/service-3.jpg" alt="" width="418" height="418" loading="lazy">
+                    <img src="assets/service-4.jpg" alt="" width="418" height="418" loading="lazy">
+                  </div>
+                  <ul class="shoe-menu">
+                    <li data-th="ซ่อมพื้นและส้น">Soles &amp; heels</li>
+                    <li data-th="ติดกาวและเย็บ">Gluing &amp; stitching</li>
+                    <li data-th="ซับในและแผ่นรอง">Linings &amp; insoles</li>
+                    <li data-th="เปลี่ยนอะไหล่">Buckles &amp; eyelets</li>
+                    <li data-th="ซ่อมหนังและทำสี">Leather &amp; colour</li>
+                    <li data-th="ทำความสะอาด ขัดเงา">Cleaning &amp; polishing</li>
+                  </ul>
+                  <div class="shoe-map">
+                    <span data-th="ซ่อมซับใน">Patch the lining</span>
+                    <span data-th="เติมสีหนัง">Restore colour</span>
+                    <img src="assets/shoe-repairs.svg" alt="" width="680" height="232">
+                    <span data-th="เสริมพื้นกันลื่น">Add grip</span>
+                    <span data-th="เปลี่ยนพื้นรองเท้า">Replace the sole</span>
+                  </div>
+                  <a class="shoe-link" href="#shoe-services">
+                    <span data-th="ดูบริการซ่อมรองเท้าทั้ง 13 รายการ">View all 13 shoe services</span>
+                    <svg width="21" height="20" viewBox="0 0 21 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg>
+                  </a>
+                </article>
+                <section id="shoe-services" aria-labelledby="shoe-list-title" hidden>
+                  <a class="text-link" href="#shoe-repairs" data-th="← กลับไปดูภาพรวมงานซ่อมรองเท้า">← Back to shoe repairs</a>
+                  <h3 class="group-heading" id="shoe-list-title" data-th="บริการรองเท้าทั้ง 13 รายการ">All 13 shoe services</h3>
+                  <div class="service-grid"></div>
+                </section>
+              </div>
+              <div class="service-grid"></div>
+            </div>
             <a class="text-link catalog-top" href="#services" data-th="กลับไปที่ตัวกรองบริการ ↑">Back to service filters ↑</a>
           </section>
           <section class="section results" id="results">
@@ -315,7 +355,7 @@
         <p id="copy-status" role="status"></p>
       </div>
     </dialog>
-    <script src="services.js?v=catalog1"></script>
-    <script src="app.js?v=phone-frame-1"></script>
+    <script src="services.js?v=shoe-guide-1"></script>
+    <script src="app.js?v=shoe-guide-1"></script>
   </body>
 </html>
