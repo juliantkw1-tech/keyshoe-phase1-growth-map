@@ -707,7 +707,7 @@ const services = [
     "id": "access-cards",
     "category": "key",
     "en": {
-      "name": "Access cards",
+      "name": "Access cards & fobs",
       "summary": "Need a spare entry card or key fob for your building?",
       "options": [
         "Check with building management that you have permission to make a spare.",
@@ -717,7 +717,7 @@ const services = [
       "timing": "We can advise on timing once permission and compatibility are confirmed."
     },
     "th": {
-      "name": "ทำคีย์การ์ดสำรอง",
+      "name": "คีย์การ์ดและแท็กเข้าอาคาร",
       "summary": "ต้องการบัตรหรือพวงกุญแจสำหรับเข้าอาคารเพิ่มใช่ไหม?",
       "options": [
         "ตรวจสอบกับนิติบุคคลหรือผู้ดูแลอาคารว่าคุณได้รับอนุญาตให้ทำสำเนา",
@@ -726,61 +726,87 @@ const services = [
       "materials": "บัตรหรือพวงกุญแจที่ใช้กับระบบของอาคารได้",
       "timing": "แจ้งเวลาได้หลังยืนยันสิทธิ์และตรวจสอบว่ารองรับระบบของอาคาร"
     },
-    "keywords": "access card cards condo tag fobs บัตรผ่าน คีย์การ์ด",
+    "keywords": "access card cards condo tag fobs บัตรผ่าน คีย์การ์ด แท็ก แท็กเข้าอาคาร",
     "sheet": "details",
     "tile": 9
   },
   {
-    "id": "gate-remotes",
+    "id": "car-gate-remotes",
     "category": "key",
     "en": {
-      "name": "Auto-gate remotes",
-      "summary": "Looking for a spare remote for your automatic gate?",
+      "name": "Car & gate remotes",
+      "summary": "Need a spare remote for your car or automatic gate?",
       "options": [
-        "Bring a working remote or the model number.",
-        "Ask whether a spare is available for your gate system."
+        "For a car, tell us the make, model and year. Ask what proof of ownership to bring.",
+        "For a gate, bring a working remote or tell us the model number."
       ],
-      "materials": "A remote compatible with your gate receiver.",
-      "timing": "Timing depends on the model and whether a compatible remote is in stock."
+      "materials": "A remote that matches your vehicle or gate receiver.",
+      "timing": "We’ll confirm timing once we’ve checked compatibility and stock."
     },
     "th": {
-      "name": "รีโมตประตูอัตโนมัติ",
-      "summary": "อยากได้รีโมตสำรองสำหรับประตูรั้วอัตโนมัติใช่ไหม?",
+      "name": "รีโมตรถและประตูรั้ว",
+      "summary": "ต้องการรีโมตสำรองสำหรับรถยนต์หรือประตูรั้วอัตโนมัติใช่ไหม?",
       "options": [
-        "นำรีโมตที่ยังใช้งานได้มาด้วยหรือแจ้งเลขรุ่น",
-        "สอบถามว่ามีรีโมตสำรองที่ใช้ได้กับระบบประตูของคุณหรือไม่"
+        "สำหรับรถยนต์ แจ้งยี่ห้อ รุ่น ปีของรถ และสอบถามว่าต้องนำหลักฐานความเป็นเจ้าของอะไรมาบ้าง",
+        "สำหรับประตูรั้ว นำรีโมตที่ใช้งานได้มาด้วยหรือแจ้งเลขรุ่น"
       ],
-      "materials": "รีโมตที่ใช้กับตัวรับสัญญาณประตูรุ่นของคุณได้",
-      "timing": "ระยะเวลาขึ้นอยู่กับรุ่นและว่ามีรีโมตที่ใช้แทนกันได้พร้อมหรือไม่"
+      "materials": "รีโมตที่ใช้กับรถยนต์หรือตัวรับสัญญาณประตูรั้วของคุณได้",
+      "timing": "ช่างจะแจ้งระยะเวลาหลังตรวจรุ่นที่รองรับและเช็กอะไหล่"
     },
-    "keywords": "autogate auto gate gate remote remotes garage รีโมทประตู",
+    "keywords": "car key remote remotes fob vehicle autogate auto gate garage รีโมทประตู รีโมทประตูรั้ว รีโมทรถ รีโมตกุญแจรถยนต์ รีโมตประตู",
+    "sheet": "remotes"
+  },
+  {
+    "id": "battery-replacement",
+    "category": "key",
+    "en": {
+      "name": "Battery replacement",
+      "summary": "Does your remote only work at close range?",
+      "options": [
+        "Bring your remote or send a photo of the model number.",
+        "Ask us to check which battery fits your remote."
+      ],
+      "materials": "The battery type depends on your remote model.",
+      "timing": "Ask us about availability and timing for your model."
+    },
+    "th": {
+      "name": "เปลี่ยนถ่านรีโมต",
+      "summary": "ต้องเข้าไปใกล้ ๆ ถึงจะกดรีโมตได้ใช่ไหม?",
+      "options": [
+        "นำรีโมตมาที่ร้านหรือส่งรูปเลขรุ่นให้ช่างดู",
+        "สอบถามชนิดถ่านที่ใช้กับรีโมตของคุณ"
+      ],
+      "materials": "ชนิดของถ่านขึ้นอยู่กับรุ่นของรีโมต",
+      "timing": "แจ้งรุ่นเพื่อสอบถามว่ามีถ่านพร้อมเปลี่ยนหรือไม่และใช้เวลานานเท่าไร"
+    },
+    "keywords": "remote batteries key fob change dead weak cell เปลี่ยนถ่าน ถ่านหมด ถ่านอ่อน เปลี่ยนแบต แบตเตอรี่ รีโมทรถ",
     "sheet": "details",
     "tile": 10
   },
   {
-    "id": "car-remotes",
+    "id": "remote-repairs",
     "category": "key",
     "en": {
-      "name": "Car key remotes",
-      "summary": "Need a spare remote for your car?",
+      "name": "Remote repairs & parts",
+      "summary": "Is the case cracked or a button hard to press?",
       "options": [
-        "Tell us the make, model and year of your vehicle.",
-        "Ask which remote options we can offer and what proof of ownership to bring."
+        "Bring the remote and any loose parts, or send a photo of the damage.",
+        "Tell us which buttons have stopped working."
       ],
-      "materials": "A key fob matched to a supported vehicle model.",
-      "timing": "We’ll confirm availability and timing after checking your vehicle details."
+      "materials": "Ask which replacement cases and buttons are available for your model.",
+      "timing": "Timing depends on the damage and whether matching parts are available."
     },
     "th": {
-      "name": "รีโมตกุญแจรถยนต์",
-      "summary": "ต้องการรีโมตกุญแจรถสำรองใช่ไหม?",
+      "name": "ซ่อมรีโมตและเปลี่ยนอะไหล่",
+      "summary": "กรอบรีโมตแตกหรือปุ่มกดยากใช่ไหม?",
       "options": [
-        "แจ้งยี่ห้อ รุ่น และปีของรถ",
-        "สอบถามว่ามีรีโมตรุ่นใดที่ใช้ได้และต้องนำหลักฐานความเป็นเจ้าของอะไรมาบ้าง"
+        "นำรีโมตและชิ้นส่วนที่หลุดมาด้วย หรือส่งรูปจุดที่เสียหายให้ช่างดู",
+        "แจ้งช่างว่าปุ่มไหนกดแล้วไม่ทำงาน"
       ],
-      "materials": "รีโมตสำหรับรถรุ่นที่รองรับ",
-      "timing": "ช่างจะตรวจข้อมูลรถก่อนยืนยันว่ามีรีโมตที่ใช้ได้และแจ้งระยะเวลา"
+      "materials": "สอบถามว่ามีกรอบและปุ่มกดที่ใช้กับรุ่นของคุณได้หรือไม่",
+      "timing": "ขึ้นอยู่กับความเสียหายและอะไหล่ที่มีตรงรุ่น"
     },
-    "keywords": "car key remote remotes fob vehicle รีโมทรถ",
+    "keywords": "remote repair key fob shell casing button pad broken spare parts ซ่อมรีโมท เปลี่ยนกรอบ กรอบกุญแจ ปุ่มกด อะไหล่",
     "sheet": "details",
     "tile": 11
   }

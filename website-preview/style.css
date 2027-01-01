@@ -665,6 +665,15 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 .guide-link:hover { background: var(--orange-hover); }
 .guide-link:focus-visible { outline-color: #00638a; }
+@container (max-width: 374px) {
+  #key-cutting .guide-menu {
+    grid-template-columns: .94fr 1.06fr;
+    column-gap: 6px;
+    font-size: clamp(12px, 3.6cqw, 13px);
+  }
+  #key-cutting .guide-menu li { gap: 4px; }
+  #key-cutting .guide-link { gap: 6px; font-size: 13px; }
+}
 .service-list { margin-top: 24px; }
 .service-list .text-link { padding-block: 10px 6px; }
 .service-list .group-heading { margin: 16px 0; }
@@ -733,6 +742,14 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 .tile.parts { background-size: 200% 100%; }
 .tile.original { background-size: cover; background-position: center; height: 100%; }
+.tile.remote-pair { display: flex; gap: 2px; width: 100%; }
+.remote-pair::before, .remote-pair::after {
+  content: "";
+  flex: 1;
+  background: center / cover no-repeat;
+}
+.remote-pair::before { background-image: url('assets/key-gallery/05.webp'); }
+.remote-pair::after { background-image: url('assets/key-gallery/04.webp'); }
 .service-card .service-body { display: flex; flex-direction: column; width: 100%; padding: 17px 18px; flex: 1; }
 .service-name { font: normal 23px/1.12 Georgia,serif; text-wrap: balance; overflow-wrap: anywhere; }
 .service-summary { font-size: 14px; color: var(--copy); line-height: 1.45; margin: 9px 0 15px; text-wrap: pretty; }

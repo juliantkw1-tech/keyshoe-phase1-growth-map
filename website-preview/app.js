@@ -45,7 +45,7 @@ const copy = {
     playback: ['Pause slideshow', 'Play slideshow'],
     announcementPlayback: ['Pause announcements', 'Resume announcements'],
     slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
-    groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & remotes'},
+    groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & Remotes'},
     count: n => n === 1 ? '1 service' : n === 0 ? 'No matching services' : n + ' services',
     options: 'View details',
     stages: ['Before', 'After'],
@@ -142,6 +142,9 @@ const searchText = new Map(services.map(service => {
 // The bag comparison and key cutter reuse the original preview photography.
 function photo(service, after = false) {
   const {sheet, tile} = service;
+  if (sheet === 'remotes') {
+    return '<span class="tile original remote-pair"></span>';
+  }
   if (sheet === 'bag' || sheet === 'key') {
     const file = sheet === 'key' ? 'service-2' : after ? 'after' : 'before';
     return `<span class="tile original" style="background-image:url(assets/${file}.jpg)"></span>`;
