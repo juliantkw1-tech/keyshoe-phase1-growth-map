@@ -495,12 +495,13 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 .shoe-guide {
   --inset: clamp(12px, 3.7cqw, 24px);
   --gap: clamp(8px, calc(var(--screen) * .019), 18px);
+  --guide-paper: #fffdfa;
   display: grid;
   grid-template-columns: minmax(0,1fr);
   align-content: start;
   max-block-size: calc(var(--screen) * .9);
   overflow: auto;
-  background: #fffdfa;
+  background: var(--guide-paper);
   color: #122f46;
   border: 1px solid #afc4cf;
   border-radius: 12px;
@@ -508,22 +509,20 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 #shoe-heading {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: calc(var(--gap) * .7) 8px;
+  padding: calc(var(--gap) * .65) var(--inset) max(18px, calc(var(--gap) * 2.1));
   color: #fff;
   font-family: var(--thai, system-ui, sans-serif);
   font-size: clamp(20px, 3cqw, 24px);
   font-weight: 600;
   line-height: 1.4;
-  background: #0c253b;
+  background: linear-gradient(to bottom, #0c253b, #1d405b 36%, #536d82 59%, #b5c4cc 80%, var(--guide-paper));
 }
-#shoe-heading::before, #shoe-heading::after {
-  content: "";
-  width: 1em;
-  height: 2px;
-  background: var(--orange);
+#shoe-heading svg {
+  width: auto;
+  height: 1.4em;
 }
 .shoe-intro {
   font-size: clamp(14px, 3.9cqw, 18px);
@@ -532,7 +531,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   text-align: center;
   line-height: 1.5;
   text-wrap: balance;
-  padding: var(--gap) var(--inset);
+  padding: 2px var(--inset) var(--gap);
 }
 .shoe-photos {
   margin-inline: var(--inset);
@@ -673,6 +672,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 @media (max-height: 610px) {
   html:not(.phone-preview) .shoe-track { height: 11dvh; }
+  html:not(.phone-preview) .repair-pairs { max-width: 40dvh; }
 }
 @container (min-width: 721px) {
   .shoe-guide {
@@ -682,7 +682,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
     padding-bottom: var(--gap);
   }
   #shoe-heading { grid-column: 1 / -1; }
-  .shoe-intro { grid-column: 1; padding-top: calc(2 * var(--gap)); padding-bottom: 0; }
+  .shoe-intro { grid-column: 1; padding-top: var(--gap); padding-bottom: 0; }
   .shoe-photos { grid-column: 1; }
   .shoe-track { height: min(14cqw, calc(var(--screen) * .24)); }
   .shoe-menu { grid-column: 1; padding-block: 0 var(--gap); }
