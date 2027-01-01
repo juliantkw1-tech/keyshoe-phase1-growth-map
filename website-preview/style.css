@@ -535,20 +535,84 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   padding: var(--gap) var(--inset);
 }
 .shoe-photos {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 4px;
+  position: relative;
   margin-inline: var(--inset);
   border-radius: 6px;
   overflow: hidden;
+  background: #fffdfa;
 }
-.shoe-photos img {
-  width: 100%;
+.shoe-track {
+  --gutter: 4px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gutter)) / 3);
+  grid-template-rows: minmax(0,1fr);
+  gap: var(--gutter);
   height: min(28cqw, calc(var(--screen) * .135));
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.shoe-track:active { cursor: grabbing; }
+.shoe-track > * {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 50% 60%;
+  pointer-events: none;
 }
-.shoe-photos img:nth-child(2) { object-position: 50% 74%; }
+.shoe-track .shoe-heel { object-position: 50% 74%; }
+.shoe-photos button {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  color: white;
+  background: #031a2fb3;
+  outline-offset: -2px;
+}
+.shoe-toggle { bottom: 4px; right: 4px; }
+.shoe-toggle::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+  margin: auto;
+}
+.shoe-toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 10px solid currentColor;
+  border-right: 0;
+  transform: translateX(1px);
+}
+.shoe-back, .shoe-next {
+  top: calc(50% - 16px);
+  opacity: 0;
+  pointer-events: none;
+}
+.shoe-back { left: 4px; }
+.shoe-next { right: 4px; }
+.shoe-back::before, .shoe-next::before {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateX(2px) rotate(-135deg);
+}
+.shoe-next::before { transform: translateX(-2px) rotate(45deg); }
+.shoe-photos button:focus-visible { opacity: 1; outline-color: white; }
+@media (hover: hover) and (pointer: fine) {
+  .shoe-photos:hover button { opacity: 1; pointer-events: auto; }
+}
 .shoe-menu {
   list-style: none;
   display: grid;
@@ -609,7 +673,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   html:not(.phone-preview) #shoe-repairs { scroll-margin-top: 3px; }
 }
 @media (max-height: 610px) {
-  html:not(.phone-preview) .shoe-photos img { height: 11dvh; }
+  html:not(.phone-preview) .shoe-track { height: 11dvh; }
   html:not(.phone-preview) .shoe-map img { max-height: 14dvh; }
 }
 @container (min-width: 721px) {
@@ -622,7 +686,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   #shoe-heading { grid-column: 1 / -1; }
   .shoe-intro { grid-column: 1; }
   .shoe-photos { grid-column: 1; }
-  .shoe-photos img { height: min(11cqw, calc(var(--screen) * .21)); }
+  .shoe-track { height: min(11cqw, calc(var(--screen) * .21)); }
   .shoe-menu { grid-column: 1; padding-bottom: 0; }
   .shoe-map {
     grid-column: 2;

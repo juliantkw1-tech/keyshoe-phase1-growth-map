@@ -42,6 +42,7 @@ const copy = {
     description: qs('meta[name="description"]').content,
     menu: ['Open menu', 'Close menu'],
     playback: ['Pause slideshow', 'Play slideshow'],
+    shoePlayback: ['Pause shoe photos', 'Play shoe photos'],
     announcementPlayback: ['Pause announcements', 'Resume announcements'],
     slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
     groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & remotes'},
@@ -72,6 +73,7 @@ const copy = {
     description: 'เว็บไซต์ตัวอย่างของ Keyshoe ร้านซ่อมรองเท้า ฟื้นฟูกระเป๋า และตัดกุญแจ สืบทอดฝีมือจากรุ่นพ่อสู่รุ่นลูก',
     menu: ['เปิดเมนู', 'ปิดเมนู'],
     playback: ['หยุดสไลด์ชั่วคราว', 'เล่นสไลด์'],
+    shoePlayback: ['หยุดเลื่อนภาพรองเท้า', 'เลื่อนภาพรองเท้าต่อ'],
     announcementPlayback: ['หยุดแถบประกาศชั่วคราว', 'เลื่อนแถบประกาศต่อ'],
     slides: ['หน้าร้าน Keyshoe ที่ Parkway Parade', 'ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'ตัดกุญแจด้วยเครื่อง', 'ช่างเจียรเก็บขอบกุญแจ'],
     groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
@@ -146,6 +148,93 @@ function photo(service, after = false) {
   const x = sheet === 'parts' ? index * 100 : (index % 4) * 100 / 3;
   const y = Math.floor(index / 4) * 50;
   return `<span class="tile ${sheet}" style="background-image:url(assets/catalog-${sheet}.webp);background-position:${x}% ${y}%"></span>`;
+}
+
+function showShoeControl() {
+  const toggle = qs('.shoe-toggle');
+  const stopped = toggle.classList.contains('is-paused');
+  toggle.setAttribute('aria-label', strings.shoePlayback[Number(stopped)]);
+}
+
+// Keep a spare photo just outside each end, so the strip wraps in either direction.
+function setupShoePhotos() {
+  const track = qs('.shoe-track');
+  const toggle = qs('.shoe-toggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const slot of track.querySelectorAll('[data-example]')) {
+    const service = services.find(item => item.id === slot.dataset.example);
+    if (service) slot.innerHTML = photo(service, true);
+    else slot.remove();
+  }
+  if (track.children.length < 5) return;
+  const position = offset => 'translateX(calc((100% + var(--gutter)) * ' + (offset - 1) / 3 + '))';
+  track.prepend(track.lastElementChild);
+  track.style.transform = position(0);
+  let visible = false, moving = false, drag = null, timer;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && !document.hidden && !moving && !drag && !toggle.classList.contains('is-paused')) {
+      timer = setTimeout(() => move(1), 3500);
+    }
+  }
+  function move(direction, from = 0) {
+    if (moving || drag) return;
+    clearTimeout(timer);
+    moving = true;
+    const animation = track.animate([
+      {transform: position(from)}, {transform: position(direction)}
+    ], {
+      duration: motion.matches ? 0 : from ? 240 : 650,
+      easing: 'cubic-bezier(.4,0,.2,1)'
+    });
+    animation.onfinish = () => {
+      if (direction > 0) track.prepend(track.lastElementChild);
+      if (direction < 0) track.append(track.firstElementChild);
+      track.style.transform = position(0);
+      moving = false;
+      schedule();
+    };
+  }
+  function setPaused(stopped) {
+    toggle.classList.toggle('is-paused', stopped);
+    showShoeControl();
+    schedule();
+  }
+  for (const control of all('.shoe-photos button')) control.hidden = false;
+  toggle.onclick = () => setPaused(!toggle.classList.contains('is-paused'));
+  qs('.shoe-back').onclick = () => move(1);
+  qs('.shoe-next').onclick = () => move(-1);
+  motion.onchange = () => setPaused(motion.matches);
+  setPaused(motion.matches);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(qs('.shoe-photos'));
+  document.addEventListener('visibilitychange', schedule);
+
+  // Measure in screen pixels so a swipe also tracks a scaled mobile preview.
+  track.onpointerdown = event => {
+    if (moving || !event.isPrimary || event.button !== 0) return;
+    const [a, b] = track.children;
+    const width = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+    drag = {id: event.pointerId, x: event.clientX, width, offset: 0};
+    clearTimeout(timer);
+    track.setPointerCapture(event.pointerId);
+  };
+  track.onpointermove = event => {
+    if (event.pointerId !== drag?.id) return;
+    drag.offset = Math.max(-1, Math.min(1, (event.clientX - drag.x) / drag.width));
+    track.style.transform = position(drag.offset);
+  };
+  track.onpointerup = track.onpointercancel = track.onlostpointercapture = event => {
+    if (event.pointerId !== drag?.id) return;
+    const {offset} = drag;
+    drag = null;
+    if (!offset) return schedule();
+    const advance = event.type === 'pointerup' && Math.abs(offset) >= .22;
+    move(advance ? Math.sign(offset) : 0, offset);
+  };
 }
 
 function renderServices() {
@@ -559,6 +648,7 @@ function renderLanguage() {
   renderEnquiry();
   setSlide(slide);
   showPlayback();
+  showShoeControl();
   showAnnouncementControl();
   showEra(era);
   setMenu(nav.classList.contains('open'));
@@ -585,5 +675,6 @@ function changeLanguage(next) {
 
 all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(button.dataset.lang));
 fitPreview();
+setupShoePhotos();
 renderLanguage();
 start();
