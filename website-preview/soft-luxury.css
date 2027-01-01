@@ -48,6 +48,30 @@ html[data-mood="soft"][data-finish="walnut"] {
   --link: #165271;
 }
 
+/* The shared Walnut preview keeps the cyan branding and orange actions. */
+html[data-finish="walnut"]:not([data-customize]) :is(.shell, dialog) {
+  --link: #714128;
+  --night: #281a14;
+  --key: #995e39;
+}
+html[data-finish="walnut"]:not([data-customize]) .service-guide {
+  color: var(--ink);
+  border-color: var(--rule);
+  box-shadow: 0 8px 22px #3c241519;
+}
+html[data-finish="walnut"]:not([data-customize]) .guide-heading {
+  background: linear-gradient(to bottom, var(--edge), #5b4032 36%, #8a6d5b 59%, #d2bfae 80%, var(--guide-paper));
+}
+html[data-finish="walnut"]:not([data-customize]) .guide-intro { color: var(--link); }
+html[data-finish="walnut"]:not([data-customize]) .pair-caption { color: var(--muted); }
+html[data-finish="walnut"]:not([data-customize]) .pair-caption :is(button,.pair-count) { color: var(--ink); }
+html[data-finish="walnut"]:not([data-customize]) .pair-caption button:hover { color: var(--key); }
+html[data-finish="walnut"]:not([data-customize]) .guide-link:focus-visible { outline-color: var(--link); }
+html[data-finish="walnut"]:not([data-customize]) :is(.pair-frame,.service-photo,.detail-image) { background-color: var(--ice); }
+html[data-finish="walnut"]:not([data-customize]) :is(.tag,.story-caption,.detail-image > span:last-child:not(.tile)) { background: #35251fdb; }
+html[data-finish="walnut"]:not([data-customize]) .hero-pagination .pause { background: #35251f66; }
+html[data-finish="walnut"]:not([data-customize]) dialog::backdrop { background: #24160fb8; }
+
 /* Broad light and shade give each material depth. Only the decorative layers
    get a blur. The header stays above the slideshow when its menu is open. */
 html[data-mood="soft"] :is(.header,footer,.story-copy,.visit,.hero-shade) {

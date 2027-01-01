@@ -7,13 +7,19 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=keys-remotes-1">
+    <link rel="stylesheet" href="style.css?v=walnut-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
         const query = new URLSearchParams(location.search);
         const finish = query.has('grain') ? 'leather' : query.get('finish');
+        const root = document.documentElement;
         if (!['mist', 'leather', 'walnut'].includes(finish)) {
+          // Shared links keep the standard preview toolbar and the current site content.
+          if (query.get('theme') === 'walnut') {
+            root.dataset.finish = 'walnut';
+            document.querySelector('meta[name="theme-color"]').content = '#44302a';
+          }
           const cover = document.createElement('link');
           cover.rel = 'preload';
           cover.as = 'image';
@@ -21,7 +27,6 @@
           document.head.append(cover);
           return;
         }
-        const root = document.documentElement;
         root.dataset.customize = 'true';
         root.dataset.finish = finish;
         root.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
@@ -35,7 +40,7 @@
       })();
     </script>
     <link rel="stylesheet" href="backgrounds.css?v=soft-navy-1">
-    <link rel="stylesheet" href="soft-luxury.css?v=3">
+    <link rel="stylesheet" href="soft-luxury.css?v=walnut-1">
     <link rel="stylesheet" href="navy.css?v=1">
   </head>
   <body>
