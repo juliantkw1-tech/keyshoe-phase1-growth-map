@@ -98,7 +98,7 @@ nav a:hover,.text-link:hover{color:var(--link)}
 .hero-images.is-paused .hero-photo{animation-play-state:paused}
 .hero-storefront{background-image:url('assets/hero-storefront.webp');background-position:46% center;transform-origin:40% 55%}
 /* Keep the full blue sign in frame with the storefront crop from the design board. */
-html[data-mood="soft"][data-finish="leather"]:not([data-grain]) .hero-storefront{
+html[data-mood="soft"][data-finish]:not([data-grain]) .hero-storefront{
   background-image:url('assets/storefront-board.webp');
   background-position:40% top;
   bottom:-10%;
@@ -224,7 +224,7 @@ dialog .btn{margin-top:14px}
 .hero-images{left:0;bottom:21%}
 .hero-photo{background-position:center 36%;max-height:300px;mask-image:linear-gradient(#000 70%,transparent)}
 .hero .hero-photo.hero-storefront{background-position:36% center;transform-origin:40% 25%;mask-image:linear-gradient(#000 135px,transparent 210px)}
-html[data-mood="soft"]:is([data-sample],[data-finish="leather"]:not([data-grain])) .hero-storefront{
+html[data-mood="soft"]:is([data-sample],[data-finish]:not([data-grain])) .hero-storefront{
   background-image:url('assets/storefront-board.webp');
   background-position:36% top;
   bottom:auto;

@@ -7,13 +7,20 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=phone-frame-1">
+    <link rel="stylesheet" href="style.css?v=soft-colours-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
         const query = new URLSearchParams(location.search);
         const finish = query.has('grain') ? 'leather' : query.get('finish');
         if (!['mist', 'leather', 'walnut'].includes(finish)) {
+          // Share a single Soft Luxury colour without the background comparison controls.
+          const colour = query.get('theme');
+          if (colour === 'mist' || colour === 'walnut') {
+            document.documentElement.dataset.finish = colour;
+            document.querySelector('meta[name="theme-color"]').content =
+              colour === 'mist' ? '#d2e1e7' : '#44302a';
+          }
           const cover = document.createElement('link');
           cover.rel = 'preload';
           cover.as = 'image';
