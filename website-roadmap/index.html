@@ -17,8 +17,12 @@
 .actions a:hover,.demo a:hover,.guide-links a:hover,.cb a:hover{text-decoration:underline;text-underline-offset:4px}
 .actions .primary:hover{text-decoration:none}
 .demo{padding:8px 20px;margin:12px 0 0;gap:20px}
-.demo a{min-height:38px}
+.demo a{min-height:44px}
 .demo b{font-size:15px;margin-right:auto}
+.preview-variant{display:flex;align-items:center;gap:16px}
+.preview-variant strong{display:flex;align-items:center;gap:8px;font-size:14px}
+.preview-variant strong::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--swatch)}
+.preview-variant + .preview-variant{border-left:1px solid #dce1db;padding-left:20px}
 #photo-checklist:target,#inspiration:target{border-color:#407155}
 #collection{width:min(1240px,96vw);max-width:none;padding:0;overflow:hidden;height:min(950px,93vh);height:min(950px,93dvh);max-height:100dvh}
 body:has(dialog[open]){overflow:hidden}
@@ -279,6 +283,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  #photo-viewer.study #photo-zoom{font-size:13px;min-width:64px;padding:0 9px}
  .finish-list button{min-height:44px}
 }
+@media(max-width:760px){
+ .demo{display:grid;gap:0;padding-block:10px 4px}
+ .demo b{padding-bottom:4px}
+ .preview-variant{display:grid;grid-template-columns:1fr auto 5.6em;gap:10px}
+ .preview-variant + .preview-variant{border:0;border-top:1px solid #e7ebe5;padding:0}
+ .preview-variant a:last-child{justify-self:end}
+}
 </style>
 <header><div class=row><svg width="33" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#18493e"/><path d="M10 7V27M24 7L13 17L24 27" stroke="#daefb9" stroke-width="4" fill="none"/></svg><strong>Keyshoe</strong><small>　 /　 Project 09.01</small></div><div style="position:relative"><button onclick="menu.hidden=!menu.hidden">Backup & restore　⌄</button><div id=menu hidden><button onclick="backup()">Download progress</button><button onclick="file.click()">Restore from file</button></div><input hidden type=file id=file accept=".json"></div></header>
 <main><section class=hero>
@@ -303,6 +314,19 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  <button type="button" id="next-task" onclick="jump()">Go to next task　→</button>
  <span id="project-done" hidden>Project complete ✓</span>
 </div></div></section>
+<nav id="website-preview" class="demo" aria-label="Live website preview">
+ <b>Website preview</b>
+ <div class="preview-variant" style="--swatch:#172b40">
+  <strong>Navy</strong>
+  <a id="navy-mobile" href="../website-preview/?view=mobile&amp;lang=en&amp;v=7d336ea" target="_blank" rel="noopener" aria-label="Navy mobile preview">Mobile ↗</a>
+  <a href="../website-preview/?view=desktop&amp;lang=en&amp;v=7d336ea" target="_blank" rel="noopener" aria-label="Navy desktop preview">Desktop ↗</a>
+ </div>
+ <div class="preview-variant" style="--swatch:#654535">
+  <strong>Walnut</strong>
+  <a id="walnut-mobile" href="../website-preview/?view=mobile&amp;lang=en&amp;v=7d336ea&amp;theme=walnut" target="_blank" rel="noopener" aria-label="Walnut mobile preview">Mobile ↗</a>
+  <a href="../website-preview/?view=desktop&amp;lang=en&amp;v=7d336ea&amp;theme=walnut" target="_blank" rel="noopener" aria-label="Walnut desktop preview">Desktop ↗</a>
+ </div>
+</nav>
 <section aria-label="Project resources" class="library">
 <section class="resource" id="inspiration" aria-labelledby="design-heading">
  <img src="../website-preview/assets/service-1.jpg" alt="">
@@ -655,7 +679,6 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
  </div>
 </dialog>
 
-<nav class="demo" aria-label="Live website preview"><b>Website preview</b><a href="../website-preview/?view=mobile" target="_blank" rel="noopener">Mobile ↗</a><a href="../website-preview/?view=desktop" target="_blank" rel="noopener">Desktop ↗</a></nav>
 <dialog id="collection" aria-labelledby="collection-title">
  <div class="cb"><h2 id="collection-title">Design inspiration</h2><a href="../design-references/" target="_blank" rel="noopener">Full page ↗</a><button type="button" class="dismiss" aria-label="Close design inspiration">Close ×</button></div>
  <iframe title="Keyshoe’s 31 website design references" loading="lazy" data-page="../design-references/"></iframe>
@@ -685,6 +708,8 @@ const resources = {
  keyLogo: ['Storefront key logo (SVG)','../website-preview/assets/keyshoe.svg'],
  mobile: ['Mobile preview','../website-preview/?view=mobile'],
  desktop: ['Desktop preview','../website-preview/?view=desktop'],
+ navy: ['Navy preview',document.getElementById('navy-mobile').href],
+ walnut: ['Walnut preview',document.getElementById('walnut-mobile').href],
  services: ['Service catalogue','../website-preview/?view=mobile#services'],
  results: ['Before & after','../website-preview/?view=mobile#results'],
  story: ['Family timeline','../website-preview/?view=mobile#heritage'],
@@ -713,7 +738,7 @@ const briefs=[
  ['Agreed','Launch one main website for Keyshoe at Parkway Parade first.','Lead with shoe repair, bag restoration and key cutting. Show real results, then introduce the family. Keep the specialist website idea for a later test.',['mobile','desktop']],
  ['Collected','31 references cover repair and care (12), heritage (7), minimalism (9) and sneaker care (3). Ju’s favourite is Mason & Smith.','Open a site or design project and tap its heart to save it. Use My picks to send a shortlist and one idea back on WhatsApp. The nine shared favourites have separate notes.',['library','favourites']],
  ['Direction','Make it easy to spot a repair, then show the quality of the work and the family behind it.','Use the homepage structure from Heel & Sole Man, clear photos of parts and equipment from Plus One, and close-ups of valued belongings from Evans. Use original textures and a concise service menu.',['favourites','heel','plus','evans']],
- ['Design preview','The website now uses the navy leather option from Soft Luxury. The opening slide shows the Parkway Parade storefront fading into a soft navy background.','Check the homepage and service list on mobile and desktop in both English and Thai. Keep the horizontal blue key logo in the header and footer, light blue highlights and orange action buttons. The original finishes and leather grain sizes remain available for comparison.',['mobile','desktop','backgroundAlbum','backgrounds','navyGrain','grainStudy','generated','keyLogo','manfred','clegg','library']],
+ ['Design preview','Navy is the default theme. Open Walnut to see the same storefront, slideshow and services in warm brown.','Check the homepage and service list on mobile and desktop in both English and Thai. Keep the horizontal blue key logo in the header and footer, light blue highlights and orange action buttons. The original finishes and leather grain sizes remain available for comparison.',['navy','walnut','desktop','backgroundAlbum','backgrounds','navyGrain','grainStudy','generated','keyLogo','manfred','clegg','library']],
  ['Proposal','A new visitor needs to know if we can fix the problem, what to expect and how to reach us.','Try a simple action such as “Send a photo for an estimate”. Keep directions to Parkway Parade easy to find. Confirm whether estimates are free before using the word “free”.',['visit','maps']],
  ['Draft','Show services, repair results, the family story, materials and reviews, then directions and contact.','Keep the first screen clear about shoes, bags and keys. Display actual review scores only. Distinguish materials we use from brands we repair, and check permission before displaying logos. Add a quiet “Since 1983” cue. Later, tell how Joseph Tan founded Keyshoe in 1983 and how Ju carries it on as the second generation.',['services','results','story','timeline','mentions']],
  ['To confirm','Parkway Parade, 80 Marine Parade Road, #03-16, Singapore 449269. The preview still uses sample photos.','Use the saved store photos to plan a fresh shot of the blue sign and unit number. Collect before, work in progress, after and key cutting shots too. Ask for a father-and-son portrait separately. Confirm hours, phone, WhatsApp, prices and turnaround with the shop. The partner’s catalogue is for service ideas only.',['localPhotos','photos','generated','pdf','mentions','mall','maps','partner']],
