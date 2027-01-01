@@ -1,0 +1,131 @@
+/* Soft Luxury is a preview treatment. Keep all foreground photography, type
+   and controls on their own unfiltered layer. */
+html[data-mood="soft"][data-finish="mist"] {
+  --surface: #d2e1e7;
+  --paper: #e2ecf0;
+  --panel: #dae7ec;
+  --ice: #c4d9e2;
+  --rule: #a5bdc8;
+  --glow: #f5fafb;
+  --edge: #b9d2de;
+  --base: #dae7ed;
+  --glaze: #eef5f866;
+  --shadow: #45718a25;
+  --story: #12334b;
+  --paste: #e8eff3;
+  --ink: #133149;
+  --link: #075676;
+}
+html[data-mood="soft"][data-finish="leather"] {
+  --surface: #172b40;
+  --paper: #22384e;
+  --panel: #162b40;
+  --ice: #112439;
+  --rule: #415669;
+  --glow: #334c63;
+  --edge: #101f32;
+  --base: #192d42;
+  --glaze: #a5c6e11c;
+  --shadow: #030d1838;
+  --story: #162a3f;
+  --paste: #23394e;
+  --copy: #d9e4ee;
+  --link: #91daff;
+}
+html[data-mood="soft"][data-finish="walnut"] {
+  --surface: #44302a;
+  --paper: #f1e6d8;
+  --panel: #e8dacc;
+  --ice: #ddcbb7;
+  --rule: #bea991;
+  --glow: #715546;
+  --edge: #35251f;
+  --base: #4d382f;
+  --glaze: #ffe3be17;
+  --shadow: #24100b35;
+  --story: #44312a;
+  --paste: #f4eadf;
+  --link: #165271;
+}
+
+/* Broad light and shade give each material depth. Only the decorative layers
+   get a blur. The header stays above the slideshow when its menu is open. */
+html[data-mood="soft"] :is(.header,footer,.story-copy,.visit,.hero-shade) {
+  background:
+    radial-gradient(ellipse at 108% 8%, var(--glow), transparent 64%),
+    linear-gradient(117deg, var(--base) 10%, var(--edge) 99%);
+  isolation: isolate;
+}
+html[data-mood="soft"] :is(.header,footer,.story-copy,.visit) { position: relative; }
+html[data-mood="soft"] .header { z-index: 5; border: none; }
+html[data-mood="soft"] :is(.header,footer,.story-copy,.visit,.hero-shade)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: var(--grain) center / 1150px auto;
+  opacity: .095;
+  filter: blur(2.7px);
+  clip-path: inset(0);
+}
+/* A distant, defocused view of the workshop softens the transition into
+   the solid colour. No overlay on the service cards or the repair subject. */
+html[data-mood="soft"] :is(.hero-shade,.story-copy,.visit)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: url('assets/workshop.jpg') 30% 50% / cover no-repeat;
+  filter: blur(14px) saturate(.38);
+  opacity: .1;
+  clip-path: inset(0);
+}
+html[data-mood="soft"] .hero-shade {
+  background:
+    radial-gradient(ellipse 45% 95% at 0 25%, var(--glaze), transparent 95%),
+    radial-gradient(ellipse 60% 70% at 32% 90%, var(--shadow), transparent 78%),
+    linear-gradient(128deg, var(--base) 9%, var(--glow) 55%, var(--edge));
+  mask-image: linear-gradient(90deg, #000 27%, #000f 31%, #000e 41%, #0009 53%, #0002 71%, transparent 86%);
+}
+html[data-mood="soft"] .hero-shade::after { background-position: left 50%; }
+html[data-mood="soft"][data-finish] .proof {
+  background: linear-gradient(115deg,var(--panel),var(--ice));
+  border: 0;
+  box-shadow: inset 0 1px 0 #ffffff17, inset 0 -1px 0 #1020330e;
+}
+html[data-mood="soft"] .section:not(.results) {
+  background:
+    radial-gradient(ellipse 100% 540px at 0 0, var(--paper), transparent),
+    linear-gradient(112deg,var(--panel),var(--ice));
+}
+html[data-mood="soft"] .service-card { background: var(--paste); }
+html[data-mood="soft"] .heritage { background: var(--story); }
+html[data-mood="soft"][data-finish="mist"] :is(.story-copy,.visit) {
+  background: linear-gradient(130deg,#1b425b,#0f2c42 75%);
+}
+html[data-mood="soft"] .finish-switch [data-choice="leather"]::before { background: linear-gradient(140deg,#3a536d,#112338); }
+html[data-mood="soft"] .finish-switch [data-choice="walnut"]::before { background: linear-gradient(140deg,#91674f,#432e26); }
+@container (min-width:721px) {
+  html[data-mood="soft"] .header nav.open { color: inherit; background: transparent; }
+  html[data-mood="soft"][data-finish="walnut"] .header nav.open a:hover { color: var(--sky); }
+}
+@container (max-width:720px) {
+  html[data-mood="soft"] .hero-images { bottom: 53%; }
+  html[data-mood="soft"] .hero-photo { background-position: center 46%; }
+  html[data-mood="soft"] .hero-shade {
+    background:
+      radial-gradient(ellipse 75% 48% at 106% 36%, var(--glow), transparent),
+      radial-gradient(ellipse 90% 60% at -17% 76%, var(--glaze), transparent),
+      linear-gradient(150deg,var(--edge),var(--base) 42%,var(--base) 68%,var(--edge));
+    mask-image: linear-gradient(to bottom,transparent 8%,#0001 13%,#0005 18%,#000c 26%,#000f 33%,#000);
+  }
+  html[data-mood="soft"] .hero-shade::after {
+    top: 18%;
+    background-position: 24% 50%;
+    transform: scaleX(-1);
+    filter: blur(10px) saturate(.35);
+  }
+  html[data-mood="soft"] .hero-shade::before { background-size: 900px auto; }
+}

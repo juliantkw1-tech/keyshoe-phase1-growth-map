@@ -1,0 +1,550 @@
+const qs = selector => document.querySelector(selector);
+const all = selector => document.querySelectorAll(selector);
+const languageKey = 'keyshoe.preview.language';
+const params = new URLSearchParams(location.search);
+
+function initialLanguage() {
+  const requested = params.get('lang');
+  if (requested === 'th' || requested === 'en') return requested;
+  try {
+    if (localStorage.getItem(languageKey) === 'th') return 'th';
+  } catch { /* Storage may be disabled. The URL still works. */ }
+  return 'en';
+}
+
+// Include the shop details and a second, decorative copy before collecting translations.
+const announcements = qs('.announcements');
+for (const field of announcements.querySelectorAll('[data-shop]')) {
+  const source = document.getElementById(field.dataset.shop);
+  const separator = field.parentElement === announcements ? '' : ' · ';
+  field.textContent = separator + source.textContent;
+  field.dataset.th = separator + source.dataset.th;
+}
+const repeat = announcements.cloneNode(true);
+repeat.setAttribute('aria-hidden', 'true');
+announcements.after(repeat);
+
+// The English HTML remains readable without JavaScript. Translate only text
+// and labels, keeping the original links, form fields and event handlers.
+const translations = [];
+for (const [source, target] of [
+  ['data-th', null], ['data-th-aria', 'aria-label'], ['data-th-placeholder', 'placeholder']
+]) {
+  for (const el of all('[' + source + ']')) {
+    const en = target ? el.getAttribute(target) : el.textContent;
+    translations.push({el, target, en, th: el.getAttribute(source)});
+  }
+}
+
+const copy = {
+  en: {
+    title: document.title,
+    description: qs('meta[name="description"]').content,
+    menu: ['Open menu', 'Close menu'],
+    playback: ['Pause slideshow', 'Play slideshow'],
+    announcementPlayback: ['Pause announcements', 'Resume announcements'],
+    slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
+    groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & remotes'},
+    count: n => n === 1 ? '1 service' : n === 0 ? 'No matching services' : n + ' services',
+    options: 'View details',
+    stages: ['Before', 'After'],
+    example: 'AI illustration of a possible repair. Results vary by item.',
+    keyExample: 'Illustrative image. Please check compatibility with us.',
+    repair: 'Repair options',
+    check: 'What to bring or check',
+    materials: 'Materials',
+    parts: 'Parts & compatibility',
+    timing: 'Estimated turnaround',
+    choose: 'Choose a service',
+    other: 'Other service',
+    missing: ['Please choose a service.', 'Please tell us what you need.'],
+    draft: (service, description) => `Hello Keyshoe, I would like to enquire about ${service.toLowerCase()}.\n\n${description}\n\nCould you let me know the options, estimated price and turnaround time?`,
+    copied: 'Enquiry copied.',
+    manual: 'Select and copy the draft manually.',
+    eras: {
+      '1983': ['Where it all began', 'Joseph Tan establishes the family business in 1983, laying the foundation for a legacy in repair craftsmanship.'],
+      second: ['A craft passed down', 'Ju represents the second generation, continuing the knowledge and craftsmanship passed from father to son.'],
+      today: ['Continuing the craft', 'A family heritage of repair, restoration and care for the belongings people value.']
+    }
+  },
+  th: {
+    title: 'Keyshoe — ซ่อมรองเท้า ฟื้นฟูกระเป๋า และตัดกุญแจ',
+    description: 'เว็บไซต์ตัวอย่างของ Keyshoe ร้านซ่อมรองเท้า ฟื้นฟูกระเป๋า และตัดกุญแจ สืบทอดฝีมือจากรุ่นพ่อสู่รุ่นลูก',
+    menu: ['เปิดเมนู', 'ปิดเมนู'],
+    playback: ['หยุดสไลด์ชั่วคราว', 'เล่นสไลด์'],
+    announcementPlayback: ['หยุดแถบประกาศชั่วคราว', 'เลื่อนแถบประกาศต่อ'],
+    slides: ['หน้าร้าน Keyshoe ที่ Parkway Parade', 'ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'ตัดกุญแจด้วยเครื่อง', 'ช่างเจียรเก็บขอบกุญแจ'],
+    groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
+    count: n => n ? n + ' บริการ' : 'ไม่พบบริการที่ตรงกับคำค้น',
+    options: 'ดูรายละเอียด',
+    stages: ['ก่อนซ่อม', 'หลังซ่อม'],
+    example: 'ภาพจำลองสร้างด้วย AI ผลลัพธ์จริงขึ้นอยู่กับสภาพของแต่ละชิ้น',
+    keyExample: 'ภาพประกอบ โปรดสอบถามรุ่นที่รองรับกับทางร้าน',
+    repair: 'วิธีซ่อมที่เป็นไปได้',
+    check: 'สิ่งที่ควรเตรียมหรือตรวจสอบ',
+    materials: 'วัสดุที่ใช้',
+    parts: 'อะไหล่และรุ่นที่รองรับ',
+    timing: 'ระยะเวลาโดยประมาณ',
+    choose: 'เลือกบริการ',
+    other: 'บริการอื่น ๆ',
+    missing: ['กรุณาเลือกบริการ', 'กรุณาระบุสิ่งที่ต้องการ'],
+    draft: (service, description) => `สวัสดี Keyshoe ขอสอบถามเกี่ยวกับบริการ${service}\n\n${description}\n\nรบกวนแจ้งตัวเลือก ราคา และระยะเวลาโดยประมาณได้ไหม ขอบคุณมาก`,
+    copied: 'คัดลอกข้อความแล้ว',
+    manual: 'กรุณาเลือกข้อความแล้วคัดลอกด้วยตนเอง',
+    eras: {
+      '1983': ['จุดเริ่มต้นของเรา', 'Joseph Tan เปิดร้านในปี 1983 วางรากฐานงานซ่อมที่กลายเป็นอาชีพของครอบครัว'],
+      second: ['ส่งต่อฝีมือจากพ่อสู่ลูก', 'Ju ช่างรุ่นที่สองของครอบครัว สานต่องานซ่อมด้วยความรู้และฝีมือที่ได้รับจากคุณพ่อ'],
+      today: ['สานต่องานช่างของครอบครัว', 'เรายังคงซ่อมแซม ฟื้นฟู และดูแลข้าวของที่มีความหมายให้เจ้าของได้ใช้ต่อไป']
+    }
+  }
+};
+
+let lang = initialLanguage();
+let strings = copy[lang];
+const grid = qs('#service-grid');
+const detail = qs('#detail-dialog');
+const quote = qs('#quote-dialog');
+const select = qs('#quote-service');
+const description = qs('#description');
+const form = qs('#quote-form');
+const result = qs('#quote-result');
+let filter = 'all';
+let activeService;
+let copyStatus = '';
+
+// Search both languages, even when the visitor changes the display language.
+const categories = ['shoe', 'bag', 'key'];
+const search = qs('#service-search');
+const clearSearch = qs('#clear-search');
+const normalise = value => value.normalize('NFC').toLowerCase().replace(/[-/&.,?!]+/g, ' ').trim();
+const categoryTerms = {
+  shoe: 'shoe repairs shoes ซ่อมรองเท้า',
+  bag: 'bag repairs bags handbag leather ซ่อมกระเป๋า เครื่องหนัง',
+  key: 'keys กุญแจ'
+};
+const searchText = new Map(services.map(service => {
+  const fields = [service.keywords, categoryTerms[service.category]];
+  for (const locale of ['en', 'th']) {
+    const {name, summary, options, materials} = service[locale];
+    fields.push(name, summary, ...options, materials);
+  }
+  return [service.id, normalise(fields.join(' '))];
+}));
+
+// Each sheet has four columns and three rows, apart from the buckle pair.
+// The bag comparison and key cutter reuse the original preview photography.
+function photo(service, after = false) {
+  const {sheet, tile} = service;
+  if (sheet === 'bag' || sheet === 'key') {
+    const file = sheet === 'key' ? 'service-2' : after ? 'after' : 'before';
+    return `<span class="tile original" style="background-image:url(assets/${file}.jpg)"></span>`;
+  }
+  const index = tile + Number(after);
+  const x = sheet === 'parts' ? index * 100 : (index % 4) * 100 / 3;
+  const y = Math.floor(index / 4) * 50;
+  return `<span class="tile ${sheet}" style="background-image:url(assets/catalog-${sheet}.webp);background-position:${x}% ${y}%"></span>`;
+}
+
+function renderServices() {
+  const query = normalise(search.value);
+  const terms = query.split(/\s+/);
+  const matches = services.filter(service =>
+    (filter === 'all' || filter === service.category) &&
+    terms.every(word => searchText.get(service.id).includes(word))
+  );
+  qs('#service-count').textContent = strings.count(matches.length);
+  clearSearch.hidden = !query && filter === 'all';
+  qs('#no-services').hidden = matches.length !== 0;
+  grid.replaceChildren();
+  for (const category of categories) {
+    const group = matches.filter(service => service.category === category);
+    if (!group.length) continue;
+    if (filter === 'all') {
+      const heading = document.createElement('h3');
+      heading.className = 'group-heading';
+      heading.innerHTML = `${strings.groups[category]} <span>${group.length}</span>`;
+      grid.appendChild(heading);
+    }
+    for (const service of group) {
+      const {name, summary} = service[lang];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'service-card';
+      button.dataset.service = service.id;
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.innerHTML = `<span class="service-photo" aria-hidden="true">${photo(service)}</span>
+        <span class="service-body"><strong class="service-name">${name}</strong>
+        <span class="service-summary">${summary}</span>
+        <span class="service-open">${strings.options} <span aria-hidden="true">→</span></span></span>`;
+      button.onclick = () => {
+        activeService = service;
+        renderDetail();
+        detail.showModal();
+        detail.scrollTop = 0;
+      };
+      grid.appendChild(button);
+    }
+  }
+}
+
+function setFilter(value) {
+  filter = value;
+  all('[data-filter]').forEach(button => {
+    const selected = button.dataset.filter === filter;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', selected);
+  });
+  renderServices();
+}
+
+search.oninput = renderServices;
+clearSearch.onclick = () => {
+  search.value = '';
+  setFilter('all');
+  search.focus({preventScroll: true});
+};
+all('[data-filter]').forEach(button => button.onclick = () => setFilter(button.dataset.filter));
+all('[data-filter-link]').forEach(link => link.onclick = () => {
+  search.value = '';
+  setFilter(link.dataset.filterLink);
+});
+
+function renderDetail() {
+  const {name, summary, options, materials, timing} = activeService[lang];
+  const isKey = activeService.category === 'key';
+  const images = isKey
+    ? `<div class="detail-image single">${photo(activeService)}</div>`
+    : strings.stages.map((stage, i) =>
+      `<div class="detail-image">${photo(activeService, i === 1)}<span>${stage}</span></div>`
+    ).join('');
+  qs('#detail-content').innerHTML = `
+    <figure class="detail-examples">
+      ${images}
+      <figcaption>${isKey ? strings.keyExample : strings.example}</figcaption>
+    </figure>
+    <h2 id="service-title">${name}</h2><p>${summary}</p>
+    <h3>${isKey ? strings.check : strings.repair}</h3>
+    <ul class="dialog-list">${options.map(option => '<li>' + option + '</li>').join('')}</ul>
+    <dl class="service-facts">
+      <dt>${isKey ? strings.parts : strings.materials}</dt><dd>${materials}</dd>
+      <dt>${strings.timing}</dt><dd>${timing}</dd>
+    </dl>`;
+}
+
+function renderEnquiry() {
+  const selected = select.value;
+  select.replaceChildren(new Option(strings.choose, ''));
+  for (const category of categories) {
+    const group = document.createElement('optgroup');
+    group.label = strings.groups[category];
+    for (const service of services) {
+      if (service.category === category) group.appendChild(new Option(service[lang].name, service.id));
+    }
+    select.appendChild(group);
+  }
+  select.appendChild(new Option(strings.other, 'other'));
+  select.value = selected;
+  if (!result.hidden) renderDraft();
+  qs('#copy-status').textContent = strings[copyStatus] || '';
+}
+
+function openQuote(service = '') {
+  result.hidden = true;
+  form.hidden = false;
+  select.value = service;
+  description.value = '';
+  copyStatus = '';
+  qs('#copy-status').textContent = '';
+  quote.showModal();
+  quote.scrollTop = 0;
+}
+
+all('[data-quote]').forEach(button => button.onclick = () => openQuote());
+qs('#detail-quote').onclick = () => {
+  detail.close();
+  openQuote(activeService.id);
+};
+
+[select, description].forEach((field, index) => {
+  field.oninvalid = () => field.setCustomValidity(strings.missing[index]);
+  field.oninput = () => field.setCustomValidity('');
+  quote.addEventListener('close', () => field.setCustomValidity(''));
+});
+
+function renderDraft() {
+  qs('#draft').value = strings.draft(select.selectedOptions[0].text, description.value);
+}
+
+form.onsubmit = event => {
+  event.preventDefault();
+  renderDraft();
+  form.hidden = true;
+  result.hidden = false;
+};
+
+qs('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(qs('#draft').value);
+    copyStatus = 'copied';
+  } catch {
+    qs('#draft').select();
+    copyStatus = 'manual';
+  }
+  qs('#copy-status').textContent = strings[copyStatus];
+};
+
+[detail, quote].forEach(dialog => dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+}));
+
+const announcementToggle = qs('.announcement-toggle');
+const kicker = qs('.kicker');
+function showAnnouncementControl() {
+  const stopped = kicker.classList.contains('is-paused');
+  announcementToggle.setAttribute('aria-label', strings.announcementPlayback[Number(stopped)]);
+}
+announcementToggle.onclick = () => {
+  kicker.classList.toggle('is-paused');
+  showAnnouncementControl();
+};
+announcementToggle.hidden = false;
+// Keep the scrolling speed steady when the language, font or message changes.
+new ResizeObserver(([entry]) => {
+  kicker.style.setProperty('--scroll-time', entry.contentRect.width / 36 + 's');
+}).observe(announcements);
+
+const heroPhotos = all('.hero-photo');
+// Keep the outgoing zoom running until the photo is fully transparent.
+for (const photo of heroPhotos) {
+  photo.addEventListener('transitionend', () => photo.classList.remove('fading'));
+}
+let slide = 0;
+let paused = !!document.documentElement.dataset.sample || matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timer;
+function setSlide(index) {
+  if (index !== slide) heroPhotos[slide].classList.add('fading');
+  slide = index;
+  heroPhotos.forEach((photo, i) => photo.classList.toggle('active', i === slide));
+  all('[data-slide]').forEach((button, i) => {
+    button.classList.toggle('active', i === slide);
+    button.setAttribute('aria-pressed', i === slide);
+  });
+  qs('#slide-caption').textContent = strings.slides[slide];
+}
+function start() {
+  clearInterval(timer);
+  if (!paused) timer = setInterval(() => setSlide((slide + 1) % strings.slides.length), 6000);
+}
+function showPlayback() {
+  qs('.hero-images').classList.toggle('is-paused', paused);
+  qs('.pause').textContent = paused ? '▶' : 'Ⅱ';
+  qs('.pause').setAttribute('aria-label', strings.playback[Number(paused)]);
+}
+all('[data-slide]').forEach(button => button.onclick = () => {
+  setSlide(Number(button.dataset.slide));
+  start();
+});
+qs('.pause').onclick = () => {
+  paused = !paused;
+  showPlayback();
+  start();
+};
+
+qs('#compare-range').oninput = event => {
+  const value = event.target.value;
+  qs('#before').style.clipPath = 'inset(0 ' + (100 - value) + '% 0 0)';
+  qs('#handle').style.left = value + '%';
+};
+
+let era = '1983';
+function showEra(key) {
+  era = key;
+  all('[data-era]').forEach(button => {
+    const selected = button.dataset.era === era;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-selected', selected);
+  });
+  const [heading, paragraph] = strings.eras[era];
+  qs('#timeline-content strong').textContent = heading;
+  qs('#timeline-content p').textContent = paragraph;
+}
+all('[data-era]').forEach(button => button.onclick = () => showEra(button.dataset.era));
+
+const mobile = qs('#mobile'), desktop = qs('#desktop'), shell = qs('#shell');
+const stage = qs('.stage'), previewBar = qs('.previewbar');
+const root = document.documentElement;
+const previewMode = params.get('view');
+let preferredView = ['mobile','desktop'].includes(previewMode) ? previewMode : null;
+let framed = false, phoneScale = 1;
+
+function fitPhone() {
+  if (!framed) return;
+  const rect = stage.getBoundingClientRect();
+  // Fit the entire screen below the controls without changing its CSS viewport.
+  phoneScale = Math.max(.1, Math.min(1, (rect.width - 24) / shell.offsetWidth,
+    (rect.height - 28) / shell.offsetHeight));
+  root.style.setProperty('--phone-scale', phoneScale);
+  root.style.setProperty('--phone-center-y', (rect.top + rect.height / 2) + 'px');
+}
+
+function visibleSection() {
+  const frame = framed ? shell.getBoundingClientRect() : null;
+  const top = frame ? frame.top : previewBar.offsetHeight;
+  const bottom = frame ? frame.bottom : window.innerHeight;
+  // A linked section may start lower down when the browser reaches the end of the page.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('main > section')) {
+    const rect = target.getBoundingClientRect();
+    if (rect.top < bottom - 60 && rect.bottom > top) return target;
+  }
+  const y = top + 8;
+  return [...qs('.site').children].find(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.top <= y && rect.bottom > y;
+  });
+}
+
+function fitPreview() {
+  const isMobile = preferredView ? preferredView === 'mobile' : window.innerWidth <= 720;
+  // Real phones and the embedded design comparison already have their own viewport.
+  const handset = window.innerWidth <= 520 && matchMedia('(pointer: coarse)').matches;
+  const useFrame = isMobile && !handset && !root.hasAttribute('data-sample');
+  const changingView = shell.classList.contains('mobile') !== isMobile || useFrame !== framed;
+  const section = changingView && (framed ? shell.scrollTop : window.scrollY) > 0
+    ? visibleSection() : null;
+  if (framed && !useFrame) shell.scrollTo({top: 0, behavior: 'instant'});
+  framed = useFrame;
+  root.classList.toggle('phone-preview', framed);
+  shell.classList.toggle('mobile', isMobile);
+  if (framed) shell.tabIndex = 0;
+  else shell.removeAttribute('tabindex');
+  const w = root.clientWidth;
+  const scaleDesktop = !isMobile && w < 1040;
+  shell.style.width = scaleDesktop ? '1280px' : '';
+  shell.style.zoom = scaleDesktop ? String(w / 1280) : '';
+  fitPhone();
+  if (section) section.scrollIntoView({block: 'start', behavior: 'instant'});
+  for (const button of [mobile, desktop]) {
+    const pressed = button === (isMobile ? mobile : desktop);
+    button.classList.toggle('chosen', pressed);
+    button.setAttribute('aria-pressed', String(pressed));
+  }
+}
+function view(mode) {
+  preferredView = mode;
+  const url = new URL(location.href);
+  url.searchParams.set('view', mode);
+  history.replaceState(null, '', url);
+  fitPreview();
+}
+mobile.onclick=()=>view('mobile');
+desktop.onclick=()=>view('desktop');
+window.addEventListener('resize',fitPreview);
+new ResizeObserver(fitPhone).observe(stage);
+const menu = qs('.menu');
+const nav = qs('#nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', open);
+  menu.setAttribute('aria-label', strings.menu[Number(open)]);
+}
+menu.onclick = () => setMenu(!nav.classList.contains('open'));
+qs('.header .brand').addEventListener('click', () => setMenu(false));
+qs('.header').addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+nav.querySelectorAll('a').forEach(link => link.onclick = () => setMenu(false));
+
+// Grain is a percentage of a texture tile, independent of the photo or viewport.
+const grain = qs('#grain');
+if (document.documentElement.dataset.grain) {
+  grain.value = document.documentElement.dataset.grain;
+  qs('.grain-tools').hidden = false;
+  grain.addEventListener('input', () => {
+    document.documentElement.dataset.grain = grain.value;
+    markFinish();
+  });
+  grain.addEventListener('change', () => {
+    const url = new URL(location.href);
+    url.searchParams.set('grain', grain.value);
+    history.replaceState(history.state, '', url);
+  });
+}
+
+// Finish choices stay local to this preview link.
+function markFinish() {
+  const finish = document.documentElement.dataset.finish;
+  if (!finish) return;
+  if (document.documentElement.dataset.grain) {
+    document.documentElement.style.setProperty('--grain-scale', String(grain.valueAsNumber / 100));
+    qs('#grain-size').value = grain.value + '%';
+    grain.setAttribute('aria-valuetext', grain.value + '%');
+    qs('#compare-grain').href = 'backgrounds.html?lang=' + lang + '&grain=' + grain.value;
+    return;
+  }
+  all('[data-choice]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.choice === finish);
+  });
+  const comparison = new URLSearchParams({lang,finish,mood:document.documentElement.dataset.mood});
+  qs('#compare-finishes').href = 'backgrounds.html?' + comparison;
+}
+all('[data-choice]').forEach(button => button.onclick = () => {
+  const url = new URL(location.href);
+  url.searchParams.set('finish', button.dataset.choice);
+  history.replaceState(history.state, '', url);
+  document.documentElement.dataset.finish = button.dataset.choice;
+  markFinish();
+});
+
+function renderLanguage() {
+  strings = copy[lang];
+  document.documentElement.lang = lang;
+  markFinish();
+  document.title = strings.title;
+  qs('meta[name="description"]').content = strings.description;
+  for (const item of translations) {
+    if (item.target) item.el.setAttribute(item.target, item[lang]);
+    else item.el.textContent = item[lang];
+  }
+  all('[data-lang]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.lang === lang);
+  });
+  setFilter(filter);
+  if (activeService) renderDetail();
+  renderEnquiry();
+  setSlide(slide);
+  showPlayback();
+  showAnnouncementControl();
+  showEra(era);
+  setMenu(nav.classList.contains('open'));
+}
+
+function changeLanguage(next) {
+  const url = new URL(location.href);
+  url.searchParams.set('lang', next);
+  history.replaceState(history.state, '', url);
+  try { localStorage.setItem(languageKey, next); } catch { /* URL fallback */ }
+  if (next === lang) return;
+
+  // Keep the current section in place when the new copy changes page height.
+  const current = visibleSection();
+  const oldTop = current?.getBoundingClientRect().top;
+  lang = next;
+  renderLanguage();
+  if (current) {
+    const shift = current.getBoundingClientRect().top - oldTop;
+    if (framed) shell.scrollBy({top: shift / phoneScale, behavior: 'instant'});
+    else window.scrollBy({top: shift, behavior: 'instant'});
+  }
+}
+
+all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(button.dataset.lang));
+fitPreview();
+renderLanguage();
+start();

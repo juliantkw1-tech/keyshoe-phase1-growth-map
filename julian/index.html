@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-finish="leather" data-mood="soft">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Keyshoe design concept: specialist shoe repairs, bag restoration and key cutting, with two generations of craftsmanship.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#172B40">
+    <title>Keyshoe — Repair. Restore. Renew.</title>
+    <link rel="stylesheet" href="style.css?v=phone-frame-1">
+    <script>
+      // Explicit comparison links override the site's Soft Luxury navy theme.
+      (() => {
+        const query = new URLSearchParams(location.search);
+        const finish = query.has('grain') ? 'leather' : query.get('finish');
+        if (!['mist', 'leather', 'walnut'].includes(finish)) {
+          const cover = document.createElement('link');
+          cover.rel = 'preload';
+          cover.as = 'image';
+          cover.href = 'assets/storefront-board.webp';
+          document.head.append(cover);
+          return;
+        }
+        const root = document.documentElement;
+        root.dataset.customize = 'true';
+        root.dataset.finish = finish;
+        root.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
+        if (query.has('grain')) {
+          const value = Number(query.get('grain'));
+          root.dataset.mood = 'soft';
+          root.dataset.grain = String(Number.isInteger(value) && value >= 10 && value <= 100 ? value : 25);
+        }
+        if (query.get('board') === '1' && window.parent !== window)
+          document.documentElement.dataset.sample = 'true';
+      })();
+    </script>
+    <link rel="stylesheet" href="backgrounds.css?v=soft-navy-1">
+    <link rel="stylesheet" href="soft-luxury.css?v=3">
+    <link rel="stylesheet" href="navy.css?v=1">
+  </head>
+  <body>
+    <div class="previewbar">
+      <span data-th="KEYSHOE · ตัวอย่างเว็บไซต์">KEYSHOE · DESIGN PREVIEW</span>
+      <div class="view-switch" aria-label="Preview size" role="group" data-th-aria="ขนาดหน้าจอตัวอย่าง">
+        <button id="desktop" class="chosen" aria-pressed="true" data-th="▭ เดสก์ท็อป">▭ Desktop</button>
+        <button id="mobile" aria-pressed="false" data-th="▯ มือถือ">▯ Mobile</button>
+      </div>
+      <div class="preview-tools">
+        <span class="draftlabel" data-th="สำหรับดูตัวอย่างเท่านั้น">Preview only</span>
+        <div class="language-switch" role="group" aria-label="Language" data-th-aria="ภาษา">
+          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-lang="th" lang="th" aria-label="ไทย" aria-pressed="false">ไทย</button>
+        </div>
+      </div>
+      <div class="finish-switch" role="group" aria-label="Background" data-th-aria="พื้นหลัง">
+        <button type="button" data-choice="mist" data-th="ฟ้าหม่น">Mist</button>
+        <button type="button" data-choice="leather" data-th="หนัง">Leather</button>
+        <button type="button" data-choice="walnut" data-th="ไม้">Walnut</button>
+        <a id="compare-finishes" href="backgrounds.html" data-th="เทียบ 3 แบบ">Compare all</a>
+      </div>
+      <div class="grain-tools" hidden>
+        <label for="grain" data-th="ขนาดลายหนัง">Leather grain</label>
+        <input id="grain" type="range" min="10" max="100" step="1" value="25">
+        <output for="grain" id="grain-size">25%</output>
+        <a id="compare-grain" href="backgrounds.html?grain=25" data-th="เทียบ 3 ระยะ">Compare</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div id="shell" class="shell">
+        <main class="site" id="top">
+          <header class="header">
+            <a class="brand" href="#top" aria-label="Keyshoe home" data-th-aria="หน้าแรกของ Keyshoe">
+              <img src="assets/keyshoe.svg" width="294" height="92" alt="Keyshoe">
+            </a>
+            <nav id="nav">
+              <a href="#services" data-th="บริการ">Services</a>
+              <a href="#results" data-th="ผลงาน">Our Work</a>
+              <a href="#heritage" data-th="เรื่องราวของเรา">Our Story</a>
+              <a href="#visit" data-th="ที่ตั้งร้าน">Visit Us</a>
+            </nav>
+            <button class="menu" aria-controls="nav" aria-label="Open menu" aria-expanded="false">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 5.5h18M3 12h18M3 18.5h18"/>
+                <path d="m5 5 14 14M5 19 19 5"/>
+              </svg>
+            </button>
+          </header>
+          <section class="hero">
+            <div class="hero-images" aria-hidden="true">
+              <div class="hero-photo hero-storefront active"></div>
+              <div class="hero-photo hero-bag"></div>
+              <div class="hero-photo hero-shoe"></div>
+              <div class="hero-photo hero-key-machine"></div>
+              <div class="hero-photo hero-key"></div>
+            </div>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="kicker" role="group" aria-label="Shop announcements" data-th-aria="ประกาศจากร้าน">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                  <path d="M3 8.5h5L18 4v15L8 14.5H3zM8 8.5v6M5 14.5l1.5 6h3l-1.5-6M21 9a5 5 0 0 1 0 5"/>
+                </svg>
+                <div class="announcement-window">
+                  <!-- Add one span per announcement. Location and hours come from Visit Us below. -->
+                  <div class="announcements">
+                    <span data-shop="shop-location"></span>
+                    <span><span data-th="เปิดให้บริการตามปกติ">Open as usual</span><span data-shop="shop-hours"></span></span>
+                  </div>
+                </div>
+                <button type="button" class="announcement-toggle" aria-label="Pause announcements" hidden></button>
+              </div>
+              <h1><span data-th="ให้ของชิ้นโปรด">Bringing your</span><br><span data-th="กลับมามีชีวิต">favourite things</span><br><em data-th="อีกครั้ง">back to life.</em></h1>
+              <p data-th="เราใส่ใจดูแลของทุกชิ้นที่มีค่าสำหรับคุณ รับซ่อมรองเท้าคู่โปรดและกระเป๋าใบเก่งที่คุณอยากเก็บไว้ใช้ต่อ">Expert care for the things you value. We repair the shoes and bags you’d rather keep than replace.</p>
+              <div class="hero-actions">
+                <a class="btn" href="#services" data-th="ดูบริการของเรา">Explore Our Services</a>
+                <button class="btn outline" data-quote data-th="ขอประเมินราคา">Get a Quote</button>
+              </div>
+              <div class="hero-since">
+                <span data-th="ก่อตั้งปี 1983">EST. 1983</span>
+                <i></i>
+                <div data-th="ฝีมือช่างที่สืบทอดกันมาสองรุ่น">Two generations of craftsmanship</div>
+              </div>
+            </div>
+            <div class="hero-pagination">
+              <button aria-label="Keyshoe storefront slide" class="active" data-slide="0" data-th-aria="ดูภาพหน้าร้าน Keyshoe"></button>
+              <button aria-label="Bag restoration slide" data-slide="1" data-th-aria="ดูภาพงานฟื้นฟูกระเป๋า"></button>
+              <button aria-label="Shoe repair slide" data-slide="2" data-th-aria="ดูภาพงานซ่อมรองเท้า"></button>
+              <button aria-label="Key cutting machine slide" data-slide="3" data-th-aria="ดูภาพเครื่องตัดกุญแจ"></button>
+              <button aria-label="Key finishing slide" data-slide="4" data-th-aria="ดูภาพช่างเจียรเก็บขอบกุญแจ"></button>
+              <button class="pause" aria-label="Pause slideshow">Ⅱ</button>
+            </div>
+            <div class="hero-caption" id="slide-caption">KEYSHOE AT PARKWAY PARADE</div>
+          </section>
+          <div class="proof">
+            <div>
+              <strong data-th="ตั้งแต่ปี 1983">Since 1983</strong>
+              <span data-th="พิถีพิถันทุกงานซ่อม">A legacy of careful workmanship</span>
+            </div>
+            <div>
+              <strong data-th="ช่างสองรุ่น">Two generations</strong>
+              <span data-th="ส่งต่อจากพ่อสู่ลูก">Skills passed from father to son</span>
+            </div>
+            <div>
+              <strong data-th="ใส่ใจทุกชิ้น">Everyday to luxury</strong>
+              <span data-th="ทั้งของใช้และของหรู">Care for what matters to you</span>
+            </div>
+          </div>
+          <section class="section services" id="services">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow" data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">REPAIR. RESTORE. RENEW.</div>
+                <h2 data-th="อยากซ่อมอะไร?">What needs fixing?</h2>
+              </div>
+              <p data-th="เลือกประเภทหรือค้นหาจากปัญหาที่พบ แล้วแตะบริการเพื่อดูตัวอย่างและสอบถามราคา">Choose a category or search for a problem. Select a service to see examples and ask about pricing.</p>
+            </div>
+            <div class="catalog-tools">
+              <div class="filters" aria-label="Filter services" role="group" data-th-aria="เลือกประเภทบริการ">
+                <button class="selected" data-filter="all" data-th="บริการทั้งหมด">All services</button>
+                <button data-filter="shoe" data-th="รองเท้า">Shoes</button>
+                <button data-filter="bag" data-th="กระเป๋าและเครื่องหนัง">Bags &amp; leather</button>
+                <button data-filter="key" data-th="กุญแจและรีโมต">Keys &amp; remotes</button>
+              </div>
+              <div class="service-search">
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+                <input type="search" id="service-search" aria-label="Search services" data-th-aria="ค้นหาบริการ" placeholder="Try heel, zip or remote" data-th-placeholder="ลองค้นหา ส้นรองเท้า ซิป หรือรีโมต" aria-controls="service-grid" autocomplete="off">
+              </div>
+            </div>
+            <div class="catalog-status">
+              <span id="service-count" role="status" aria-live="polite"></span>
+              <button type="button" id="clear-search" hidden data-th="ดูบริการทั้งหมด">Show all services</button>
+            </div>
+            <div id="no-services" hidden>
+              <p data-th="ลองค้นหาด้วยคำที่สั้นลง เลือกหมวดอื่น หรือสอบถามเราได้เลย">Try a shorter search, choose another category or ask us about your item.</p>
+              <button class="btn" data-quote data-th="สอบถามเรา">Ask us</button>
+            </div>
+            <div class="service-grid" id="service-grid"></div>
+            <a class="text-link catalog-top" href="#services" data-th="กลับไปที่ตัวกรองบริการ ↑">Back to service filters ↑</a>
+          </section>
+          <section class="section results" id="results">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow" data-th="ความแตกต่างอยู่ที่รายละเอียด">THE DIFFERENCE IS IN THE DETAILS</div>
+                <h2 data-th="ของรักที่คุ้มค่าแก่การซ่อม">Worth restoring.</h2>
+              </div>
+              <p data-th="เลื่อนแถบเพื่อเปรียบเทียบภาพตัวอย่างก่อนและหลังซ่อม แล้วดูว่าของชิ้นโปรดเปลี่ยนไปแค่ไหน">See how a well-loved item can be transformed. Explore our illustrative restoration comparison.</p>
+            </div>
+            <div class="compare-row">
+              <div class="compare" id="compare">
+                <div class="after"></div>
+                <div class="before" id="before"></div>
+                <span class="tag before-tag" data-th="ก่อนซ่อม">BEFORE</span>
+                <span class="tag after-tag" data-th="หลังซ่อม">AFTER</span>
+                <div class="handle" id="handle">
+                  <span>‹ ›</span>
+                </div>
+                <input id="compare-range" type="range" min="0" max="100" value="48" aria-label="Reveal before and after comparison" data-th-aria="เลื่อนเพื่อเปรียบเทียบภาพก่อนและหลังซ่อม">
+              </div>
+              <div class="compare-copy">
+                <span class="eyebrow" data-th="ฟื้นฟูเครื่องหนัง">LEATHER RESTORATION</span>
+                <h3 data-th="ของบางชิ้นไม่มีอะไรมาแทนได้">Some things are too special to replace.</h3>
+                <p data-th="แม้หนังจะถลอก สายจะสึก หรือสีจะซีด ก็ยังไม่ต้องบอกลาของชิ้นโปรด การดูแลที่เหมาะสมอาจช่วยให้คุณใช้งานต่อได้อีกหลายปี">Scuffed leather, worn straps and discolouration need not mean saying goodbye. The right care can give a treasured piece more years of use.</p>
+                <a class="text-link" href="#services" data-filter-link="bag" data-th="ดูบริการซ่อมกระเป๋า">Explore bag repairs</a>
+                <small data-th="ภาพเหล่านี้เป็นเพียงตัวอย่าง เราจะนำภาพผลงานจริงจากร้านมาใช้แทนในภายหลัง">Illustrative concept images — real workshop examples will replace these.</small>
+              </div>
+            </div>
+          </section>
+          <section class="heritage" id="heritage">
+            <div class="story-photo">
+              <div class="story-caption" data-th="ภาพตัวอย่างห้องทำงานของช่าง · จะเปลี่ยนเป็นภาพ Joseph และ Ju">Workshop concept photography · replace with Joseph &amp; Ju portrait</div>
+            </div>
+            <div class="story-copy">
+              <div class="eyebrow" data-th="เรื่องราวของครอบครัวเรา">OUR HERITAGE</div>
+              <h2><span data-th="ช่างสองรุ่น">Two generations.</span><br><span data-th="สืบทอดฝีมือ">One dedication to</span><br><em data-th="จากพ่อสู่ลูก">craftsmanship.</em></h2>
+              <p data-th="Joseph Tan ก่อตั้ง Keyshoe ในปี 1983 วันนี้ Ju สานต่อกิจการของครอบครัวด้วยความใส่ใจในงานซ่อมและดูแลของที่มีคุณค่าทางใจ">Keyshoe's story began in 1983 with Joseph Tan. Today, Ju carries that tradition forward: a family legacy of caring for the things people value.</p>
+              <div class="timeline" role="tablist" aria-label="Our history" data-th-aria="เส้นทางของ Keyshoe">
+                <button class="active" data-era="1983" role="tab" aria-selected="true">1983<small data-th="จุดเริ่มต้น">The beginning</small></button>
+                <button data-era="second" role="tab" aria-selected="false"><span data-th="รุ่นที่สอง">2nd gen</span><small data-th="ส่งต่อฝีมือ">Passing it on</small></button>
+                <button data-era="today" role="tab" aria-selected="false"><span data-th="วันนี้">Today</span><small data-th="สานต่องานช่าง">Continuing the craft</small></button>
+              </div>
+              <div class="timeline-content" id="timeline-content" role="tabpanel">
+                <strong>Where it all began</strong>
+                <p>Joseph Tan establishes the family business in 1983, laying the foundation for a legacy in repair craftsmanship.</p>
+              </div>
+            </div>
+          </section>
+          <section class="section craft">
+            <div class="section-heading">
+              <div>
+                <div class="eyebrow" data-th="เบื้องหลังงานซ่อมที่แตกต่าง">THE THINGS THAT MAKE A DIFFERENCE</div>
+                <h2 data-th="ฝีมือที่เห็นได้ในทุกรายละเอียด">Craftsmanship you can see.</h2>
+              </div>
+              <p data-th="งานซ่อมที่ดีเริ่มจากการทำความเข้าใจวัสดุและสภาพของแต่ละชิ้น เพื่อเลือกเครื่องมือและวิธีซ่อมให้เหมาะสม">Expert care begins with attention to materials, tools and the individual needs of each item.</p>
+            </div>
+            <div class="craft-grid">
+              <article>
+                <div class="craft-photo tools"></div>
+                <h3 data-th="เครื่องมือเฉพาะทาง">Specialised equipment</h3>
+                <p data-th="ดูเครื่องมือและเทคนิคที่ช่างใช้ในงานซ่อมแต่ละประเภท">Show the tools and techniques behind every type of repair.</p>
+              </article>
+              <article>
+                <div class="craft-photo materials"></div>
+                <h3 data-th="วัสดุและอะไหล่">Materials &amp; replacement parts</h3>
+                <p data-th="ดูตัวเลือกอะไหล่โลหะ หนัง พื้นรองเท้า และชิ้นส่วนที่เหมาะกับของคุณ">Explore hardware, leather, soles and components suited to your belongings.</p>
+              </article>
+              <article>
+                <div class="craft-photo detail"></div>
+                <h3 data-th="ดูแลทั้งของใช้และของหรู">Luxury &amp; everyday care</h3>
+                <p data-th="ตั้งแต่รองเท้าคู่ที่ใส่ทุกวันไปจนถึงกระเป๋าแบรนด์เนมใบโปรด ทุกชิ้นควรได้รับการดูแลอย่างใส่ใจ">From favourite daily shoes to cherished designer pieces, each item deserves consideration.</p>
+              </article>
+            </div>
+            <div class="trust-panel">
+              <div>
+                <span class="eyebrow" data-th="ความไว้วางใจที่สั่งสมมา">TRUST BUILT OVER TIME</span>
+                <h3 data-th="ประสบการณ์สำคัญ">Experience matters.</h3>
+                <p data-th="เราสืบทอดฝีมือการซ่อมมาสองรุ่น นับตั้งแต่ปี 1983">Since 1983, two generations of repair craftsmanship.</p>
+              </div>
+              <div class="review-placeholder">
+                <strong data-th="รีวิวจาก Google">Google reviews</strong>
+                <span data-th="จะเพิ่มคะแนนที่ตรวจสอบแล้วและรีวิวจากลูกค้าจริง">Verified rating and genuine customer reviews to be added.</span>
+              </div>
+              <div class="review-placeholder">
+                <strong data-th="แบรนด์และวัสดุ">Brands &amp; materials</strong>
+                <span data-th="รอยืนยันรายชื่อแบรนด์ โลโก้ และวัสดุที่อนุญาตให้แสดง">Approved brand names, logos and materials to be confirmed.</span>
+              </div>
+            </div>
+          </section>
+          <section class="visit" id="visit">
+            <div>
+              <div class="eyebrow" data-th="ให้เราช่วยดู">LET US TAKE A LOOK</div>
+              <h2><span data-th="ทุกงานซ่อมเริ่มจาก">Every repair starts</span><br><span data-th="การพูดคุยกัน">with a conversation.</span></h2>
+              <p data-th="เล่าให้เราฟังว่าอยากซ่อมอะไร พร้อมส่งรูปให้เราช่วยประเมินเบื้องต้น">Tell us what needs fixing and share a photo of your item for an initial assessment.</p>
+              <button class="btn" data-quote data-th="ร่างข้อความสอบถาม">Prepare an Enquiry</button>
+            </div>
+            <div class="visit-details">
+              <h3 data-th="มาที่ร้าน Keyshoe">Find Keyshoe</h3>
+              <p><strong data-th="ที่ตั้งร้าน">Location</strong><br><span id="shop-location" data-th="Parkway Parade ชั้น 3 ห้อง #03-16">Parkway Parade #03-16</span></p>
+              <p><strong data-th="เวลาเปิดทำการ">Opening hours</strong><br><span id="shop-hours" data-th="ทุกวัน 11.00–21.00 น.">Daily 11am–9pm</span></p>
+              <p><strong data-th="ติดต่อเรา">Contact</strong><br><span data-th="จะเพิ่มข้อมูล WhatsApp และเบอร์โทรศัพท์">WhatsApp and phone details to be added</span></p>
+              <small data-th="เว็บไซต์นี้เป็นเพียงตัวอย่าง ยังใช้ช่องทางติดต่อหรือส่งข้อความสอบถามไม่ได้">Design preview only — contact details and enquiry delivery are not connected.</small>
+            </div>
+          </section>
+          <footer>
+            <a class="brand" href="#top" aria-label="Keyshoe home" data-th-aria="หน้าแรกของ Keyshoe">
+              <img src="assets/keyshoe.svg" width="294" height="92" alt="Keyshoe">
+            </a>
+            <span data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">Repair. Restore. Renew.</span>
+            <span data-th="ตัวอย่างเว็บไซต์ · ภาพประกอบ">Design concept · illustrative photography</span>
+          </footer>
+        </main>
+      </div>
+    </div>
+    <dialog id="detail-dialog" aria-labelledby="service-title">
+      <form method="dialog">
+        <button class="close" aria-label="Close service details" data-th-aria="ปิดรายละเอียดบริการ">×</button>
+      </form>
+      <div id="detail-content"></div>
+      <button class="btn" id="detail-quote" data-th="ขอประเมินราคา">Get a quote</button>
+    </dialog>
+    <dialog id="quote-dialog" aria-labelledby="enquiry-title">
+      <form method="dialog">
+        <button class="close" aria-label="Close enquiry" data-th-aria="ปิดแบบฟอร์มสอบถาม">×</button>
+      </form>
+      <h2 id="enquiry-title" data-th="อยากให้เราช่วยอะไร?">How can we help?</h2>
+      <p data-th="ร่างข้อความสอบถามราคาได้ที่นี่ เว็บไซต์ตัวอย่างนี้จะไม่ส่งข้อความของคุณ">Prepare a message to ask about pricing and timing. This preview does not send messages.</p>
+      <form id="quote-form">
+        <label for="quote-service" data-th="บริการ">Service</label>
+        <select id="quote-service" required></select>
+        <label for="description" data-th="บอกสิ่งที่ต้องการหรือปัญหาที่พบ">What do you need?</label>
+        <textarea id="description" rows="4" required placeholder="For example: the strap on my leather handbag has come away." data-th-placeholder="เช่น สายกระเป๋าหนังหลุดจากตัวกระเป๋า"></textarea>
+        <button class="btn" type="submit" data-th="ร่างข้อความสอบถาม">Prepare enquiry</button>
+      </form>
+      <div id="quote-result" hidden>
+        <h3 id="draft-title" data-th="ข้อความที่ร่างไว้">Your enquiry draft</h3>
+        <textarea id="draft" aria-labelledby="draft-title" rows="4" readonly></textarea>
+        <button class="btn" id="copy" type="button" data-th="คัดลอกข้อความ">Copy enquiry</button>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </dialog>
+    <script src="services.js?v=catalog1"></script>
+    <script src="app.js?v=phone-frame-1"></script>
+  </body>
+</html>

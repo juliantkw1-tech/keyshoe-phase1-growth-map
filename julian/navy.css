@@ -1,0 +1,66 @@
+/* Optional leather proof. A scale of 1 means one CSS pixel per source pixel.
+   The key light stays fixed when the grain changes size. */
+html[data-grain][data-finish="leather"] {
+  --grain: url('assets/navy-calfskin.webp');
+  --grain-size: calc(1254px * var(--grain-scale,.25));
+  --surface: #101524;
+  --paper: #1a263a;
+  --panel: #111b2c;
+  --ice: #0d1422;
+  --paste: #1a273b;
+  --story: #141c30;
+  --rule: #364760;
+  --copy: #dbe3ef;
+  --link: #88d9ff;
+  --light: #d7e1ee;
+  --navy-hide:
+    radial-gradient(ellipse 82% 90% at 3% 105%, #020510 1%, #060915ab 35%, transparent 92%),
+    radial-gradient(ellipse 48% 80% at 103% 46%, #354b60 0%, #2b3d54ad 31%, transparent 76%),
+    linear-gradient(108deg,#090d19 0%,#1b2235 32%,#253248 68%,#182438 100%);
+}
+html[data-grain][data-finish] :is(.header,footer,.story-copy,.visit,.hero-shade) {
+  background: var(--navy-hide);
+}
+html[data-grain][data-finish] :is(.hero-shade,.story-copy,.visit)::after { content:none; }
+html[data-grain][data-finish] :is(.header,footer,.story-copy,.visit,.hero-shade)::before {
+  background: var(--grain) center / var(--grain-size) auto repeat;
+  filter: grayscale(1) brightness(3.35) contrast(1.35);
+  mix-blend-mode: soft-light;
+  opacity: .86;
+}
+html[data-grain][data-finish] :is(.header,footer)::before { opacity: .68; }
+html[data-grain][data-finish] .proof { background: linear-gradient(105deg,#0a1120,#162237); }
+html[data-grain][data-finish] :is(.section,.results) {
+  background:
+    linear-gradient(100deg,#091020c9,#15213699 68%,#1d2c4299),
+    var(--grain) center top / var(--grain-size) auto repeat, var(--panel);
+}
+html[data-grain][data-finish] .service-card { background-color: var(--paste); }
+@container (min-width:721px) {
+  html[data-grain][data-finish] .hero-shade {
+    background: radial-gradient(ellipse 27% 68% at 47% 38%,#31465cbf,transparent),var(--navy-hide);
+  }
+}
+/* The controls belong to the preview, outside the simulated screen. */
+html[data-grain] .finish-switch { display:none; }
+.grain-tools:not([hidden]) {
+  display:flex;
+  flex:0 0 100%;
+  grid-column:1/-1;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  letter-spacing:normal;
+  min-height:36px;
+  font-size:13px;
+}
+.grain-tools label { color:#e1ebf4; }
+.grain-tools input { margin:0; width:clamp(95px,31vw,245px); height:36px; accent-color:#54d1ff; cursor:pointer; }
+.grain-tools input:focus-visible,.grain-tools a:focus-visible { outline-color:#8fe1ff; }
+.grain-tools output { min-width:38px; font-weight:bold; font-variant-numeric:tabular-nums; color:#91dfff; }
+.grain-tools a { color:#dbedfa; text-underline-offset:4px; text-decoration:underline; padding:8px 2px; }
+@media(max-width:420px){
+  .grain-tools:not([hidden]){gap:7px;font-size:12px}
+  .grain-tools input{flex:1;min-width:42px;max-width:158px}
+  .grain-tools output{min-width:32px}
+}
