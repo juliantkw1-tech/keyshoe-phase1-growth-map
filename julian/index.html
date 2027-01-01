@@ -12,12 +12,15 @@
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
         const query = new URLSearchParams(location.search);
+        const root = document.documentElement;
         const finish = query.has('grain') ? 'leather' : query.get('finish');
         if (!['mist', 'leather', 'walnut'].includes(finish)) {
-          // Share a single Soft Luxury colour without the background comparison controls.
-          const colour = query.get('theme');
+          // Shared themes use a fixed finish without the comparison controls.
+          const theme = query.get('theme');
+          const colour = theme === 'walnut-leather' ? 'walnut' : theme;
+          if (theme === 'walnut-leather') root.dataset.texture = 'calfskin';
           if (colour === 'mist' || colour === 'walnut') {
-            document.documentElement.dataset.finish = colour;
+            root.dataset.finish = colour;
             document.querySelector('meta[name="theme-color"]').content =
               colour === 'mist' ? '#d2e1e7' : '#44302a';
           }
@@ -28,13 +31,13 @@
           document.head.append(cover);
           return;
         }
-        const root = document.documentElement;
         root.dataset.customize = 'true';
         root.dataset.finish = finish;
         root.dataset.mood = query.get('mood') === 'soft' ? 'soft' : 'original';
         if (query.has('grain')) {
           const value = Number(query.get('grain'));
           root.dataset.mood = 'soft';
+          root.dataset.texture = 'calfskin';
           root.dataset.grain = String(Number.isInteger(value) && value >= 10 && value <= 100 ? value : 25);
         }
         if (query.get('board') === '1' && window.parent !== window)
@@ -43,7 +46,7 @@
     </script>
     <link rel="stylesheet" href="backgrounds.css?v=soft-navy-1">
     <link rel="stylesheet" href="soft-luxury.css?v=3">
-    <link rel="stylesheet" href="navy.css?v=1">
+    <link rel="stylesheet" href="navy.css?v=walnut-leather-1">
   </head>
   <body>
     <div class="previewbar">
