@@ -28,7 +28,8 @@ announcements.after(repeat);
 // and labels, keeping the original links, form fields and event handlers.
 const translations = [];
 for (const [source, target] of [
-  ['data-th', null], ['data-th-aria', 'aria-label'], ['data-th-placeholder', 'placeholder']
+  ['data-th', null], ['data-th-aria', 'aria-label'], ['data-th-placeholder', 'placeholder'],
+  ['data-th-alt', 'alt']
 ]) {
   for (const el of all('[' + source + ']')) {
     const en = target ? el.getAttribute(target) : el.textContent;
@@ -153,11 +154,6 @@ function setupShoePhotos() {
   const gallery = qs('.shoe-photos');
   const track = qs('.shoe-track');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const slot of track.querySelectorAll('[data-example]')) {
-    const service = services.find(item => item.id === slot.dataset.example);
-    if (service) slot.innerHTML = photo(service, true);
-    else slot.remove();
-  }
   const photos = [...track.children];
   if (photos.length <= 3) return;
   track.append(...photos.map(item => item.cloneNode(true)));
@@ -207,6 +203,66 @@ function setupShoePhotos() {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     seek(drift.currentTime + (event.key === 'ArrowRight' ? perPhoto : -perPhoto));
+  };
+}
+
+// Each file contains both halves. Fade the next image over the visible pair.
+function setupRepairPairs() {
+  const frame = qs('.pair-frame');
+  const items = [...frame.querySelectorAll('img')];
+  const count = qs('.pair-count');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const number = value => String(value).padStart(2, '0');
+  let index = 0, timer, visible = false, drag = null, fade;
+
+  function schedule() {
+    clearTimeout(timer);
+    if (visible && !document.hidden && !motion.matches && !drag) {
+      timer = setTimeout(() => change(1), 5000);
+    }
+  }
+  function change(step) {
+    const next = (index + step + items.length) % items.length;
+    const incoming = items[next];
+    if (!incoming.naturalWidth) {
+      incoming.loading = 'eager';
+      schedule();
+      return;
+    }
+    fade?.cancel();
+    frame.querySelector('.previous')?.classList.remove('previous');
+    items[index].className = 'previous';
+    items[index].setAttribute('aria-hidden', 'true');
+    incoming.className = 'current';
+    incoming.removeAttribute('aria-hidden');
+    if (!motion.matches) {
+      fade = incoming.animate([{opacity: 0}, {opacity: 1}], {duration: 1000, easing: 'ease-in-out'});
+    }
+    index = next;
+    count.textContent = number(index + 1) + ' / ' + number(items.length);
+    schedule();
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) for (const item of items) item.loading = 'eager';
+    schedule();
+  }).observe(frame);
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', schedule);
+  qs('.pair-prev').onclick = () => change(-1);
+  qs('.pair-next').onclick = () => change(1);
+  frame.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    drag = {id: event.pointerId, x: event.clientX};
+    frame.setPointerCapture(event.pointerId);
+    schedule();
+  };
+  frame.onpointerup = frame.onpointercancel = frame.onlostpointercapture = event => {
+    if (drag?.id !== event.pointerId) return;
+    const dx = event.clientX - drag.x;
+    drag = null;
+    if (event.type === 'pointerup' && Math.abs(dx) > 24) change(dx < 0 ? 1 : -1);
+    else schedule();
   };
 }
 
@@ -648,5 +704,6 @@ function changeLanguage(next) {
 all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(button.dataset.lang));
 fitPreview();
 setupShoePhotos();
+setupRepairPairs();
 renderLanguage();
 start();
