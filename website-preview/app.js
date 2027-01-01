@@ -103,9 +103,6 @@ const copy = {
 let lang = initialLanguage();
 let strings = copy[lang];
 const grid = qs('#service-grid > .service-grid');
-const shoeOverview = qs('#shoe-overview');
-const shoeList = qs('#shoe-services');
-const shoeGrid = shoeList.querySelector('.service-grid');
 const detail = qs('#detail-dialog');
 const quote = qs('#quote-dialog');
 const select = qs('#quote-service');
@@ -118,6 +115,12 @@ let copyStatus = '';
 
 // Search both languages, even when the visitor changes the display language.
 const categories = ['shoe', 'bag', 'key'];
+const guides = categories.map(category => {
+  const overview = qs('#' + category + '-overview');
+  const article = overview.querySelector('.service-guide');
+  const list = overview.querySelector('.service-list');
+  return {category, overview, article, list, grid: list.querySelector('.service-grid')};
+});
 const search = qs('#service-search');
 const clearSearch = qs('#clear-search');
 const normalise = value => value.normalize('NFC').toLowerCase().replace(/[-/&.,?!]+/g, ' ').trim();
@@ -150,9 +153,12 @@ function photo(service, after = false) {
 }
 
 // Two identical runs of photos make the end of the loop match the start.
-function setupShoePhotos() {
-  const gallery = qs('.shoe-photos');
-  const track = qs('.shoe-track');
+function setupPhotoStrip(gallery) {
+  const track = gallery.querySelector('.guide-track');
+  for (const slot of track.querySelectorAll('[data-example]')) {
+    const service = services.find(item => item.id === slot.dataset.example);
+    slot.innerHTML = photo(service, service.category !== 'key');
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const photos = [...track.children];
   if (photos.length <= 3) return;
@@ -206,11 +212,11 @@ function setupShoePhotos() {
   };
 }
 
-// Each file contains both halves. Fade the next image over the visible pair.
-function setupRepairPairs() {
-  const frame = qs('.pair-frame');
+// Each gallery fades independently, only while its frame is visible.
+function setupGallery(gallery) {
+  const frame = gallery.querySelector('.pair-frame');
   const items = [...frame.querySelectorAll('img')];
-  const count = qs('.pair-count');
+  const count = gallery.querySelector('.pair-count');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const number = value => String(value).padStart(2, '0');
   let index = 0, timer, visible = false, drag = null, fade;
@@ -249,8 +255,8 @@ function setupRepairPairs() {
   }).observe(frame);
   document.addEventListener('visibilitychange', schedule);
   motion.addEventListener('change', schedule);
-  qs('.pair-prev').onclick = () => change(-1);
-  qs('.pair-next').onclick = () => change(1);
+  gallery.querySelector('.pair-prev').onclick = () => change(-1);
+  gallery.querySelector('.pair-next').onclick = () => change(1);
   frame.onpointerdown = event => {
     if (!event.isPrimary || event.button !== 0) return;
     drag = {id: event.pointerId, x: event.clientX};
@@ -269,23 +275,32 @@ function setupRepairPairs() {
 function renderServices() {
   const query = normalise(search.value);
   const terms = query.split(/\s+/);
+  const detailGuide = guides.find(guide => location.hash === '#' + guide.list.id);
+  const categoryFilter = detailGuide?.category ?? filter;
+  all('[data-filter]').forEach(button => {
+    const selected = button.dataset.filter === categoryFilter;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', selected);
+  });
   const matches = services.filter(service =>
-    (filter === 'all' || filter === service.category) &&
+    (categoryFilter === 'all' || categoryFilter === service.category) &&
     terms.every(word => searchText.get(service.id).includes(word))
   );
   qs('#service-count').textContent = strings.count(matches.length);
-  clearSearch.hidden = !query && filter === 'all';
+  clearSearch.hidden = !query && categoryFilter === 'all';
   qs('#no-services').hidden = matches.length !== 0;
-  // Browsing starts with the illustrated overview. A search goes straight to matching cards.
-  shoeOverview.hidden = !!query || !['all', 'shoe'].includes(filter);
-  shoeList.hidden = location.hash !== '#shoe-services';
-  shoeGrid.replaceChildren();
+  // Browsing shows summaries. Each list has its own URL, while search goes straight to cards.
   grid.replaceChildren();
-  for (const category of categories) {
+  for (const guide of guides) {
+    const {category, overview, article, list} = guide;
     const group = matches.filter(service => service.category === category);
-    if (!group.length) continue;
-    const target = category === 'shoe' && !query ? shoeGrid : grid;
-    if (filter === 'all' && target === grid) {
+    overview.hidden = !!query || !group.length;
+    article.hidden = !!detailGuide;
+    list.hidden = guide !== detailGuide;
+    guide.grid.replaceChildren();
+    if (!group.length || (!query && list.hidden)) continue;
+    const target = query ? grid : guide.grid;
+    if (query && categoryFilter === 'all') {
       const heading = document.createElement('h3');
       heading.className = 'group-heading';
       heading.innerHTML = `${strings.groups[category]} <span>${group.length}</span>`;
@@ -315,54 +330,58 @@ function renderServices() {
 
 function setFilter(value) {
   filter = value;
-  all('[data-filter]').forEach(button => {
-    const selected = button.dataset.filter === filter;
-    button.classList.toggle('selected', selected);
-    button.setAttribute('aria-pressed', selected);
-  });
   renderServices();
 }
 
-// Support deep links and browser history as well as the link in the guide.
-window.addEventListener('hashchange', () => {
-  const showList = location.hash === '#shoe-services';
-  if ((showList || location.hash === '#shoe-repairs') && shoeOverview.hidden) {
+// Anchor the current history entry to the card that opened the list, even after scrolling.
+for (const {article} of guides) {
+  article.querySelector('.guide-link').addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    history.replaceState(history.state, '', '#' + article.id);
+  });
+}
+// Preserve the previous filter on return from a list, including browser Back.
+window.addEventListener('hashchange', event => {
+  const target = document.getElementById(location.hash.slice(1));
+  const linked = guides.find(guide => guide.article === target || guide.list === target);
+  const previous = new URL(event.oldURL).hash;
+  const oldList = guides.find(guide => previous === '#' + guide.list.id);
+  if (!linked && !oldList) return;
+  if (linked) {
     search.value = '';
-    setFilter('all');
+    if (filter !== linked.category) filter = 'all';
   }
-  shoeList.hidden = !showList;
-  if (showList) {
-    shoeList.querySelector('a').focus({preventScroll: true});
-    shoeList.scrollIntoView();
-  } else if (location.hash === '#shoe-repairs') {
-    qs('#shoe-repairs').scrollIntoView();
+  renderServices();
+  if (linked && target === linked.list) {
+    target.querySelector('a').focus({preventScroll: true});
   }
+  (target || oldList?.article)?.scrollIntoView();
 });
 
-function leaveShoeGuide() {
-  if (location.hash === '#shoe-services' || location.hash === '#shoe-repairs') {
+function leaveGuide() {
+  if (guides.some(({list, article}) => [list.id, article.id].includes(location.hash.slice(1)))) {
     history.replaceState(history.state, '', '#services');
   }
 }
 search.oninput = () => {
-  leaveShoeGuide();
+  leaveGuide();
   renderServices();
 };
 clearSearch.onclick = () => {
-  leaveShoeGuide();
+  leaveGuide();
   search.value = '';
   setFilter('all');
   search.focus({preventScroll: true});
 };
 all('[data-filter]').forEach(button => button.onclick = () => {
-  leaveShoeGuide();
+  leaveGuide();
   setFilter(button.dataset.filter);
-  if (filter === 'shoe' && !shoeOverview.hidden) {
-    qs('#shoe-repairs').scrollIntoView({block: 'nearest'});
-  }
+  const guide = guides.find(item => item.category === filter);
+  if (guide && !guide.overview.hidden) guide.article.scrollIntoView({block: 'nearest'});
 });
 all('[data-filter-link]').forEach(link => link.onclick = () => {
   search.value = '';
+  leaveGuide();
   setFilter(link.dataset.filterLink);
 });
 
@@ -553,7 +572,7 @@ function visibleSection() {
   const bottom = frame ? frame.bottom : window.innerHeight;
   // A linked section may start lower down when the browser reaches the end of the page.
   const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('main > section, #shoe-repairs, #shoe-services')) {
+  if (target?.matches('main > section, .service-guide, .service-list')) {
     const rect = target.getBoundingClientRect();
     if (rect.top < bottom - 60 && rect.bottom > top) return target;
   }
@@ -703,7 +722,7 @@ function changeLanguage(next) {
 
 all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(button.dataset.lang));
 fitPreview();
-setupShoePhotos();
-setupRepairPairs();
+all('.guide-photos').forEach(setupPhotoStrip);
+all('.repair-pairs').forEach(setupGallery);
 renderLanguage();
 start();
