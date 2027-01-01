@@ -535,12 +535,15 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   padding: var(--gap) var(--inset);
 }
 .shoe-photos {
-  position: relative;
   margin-inline: var(--inset);
   border-radius: 6px;
   overflow: hidden;
   background: #fffdfa;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
 }
+.shoe-photos:active { cursor: grabbing; }
 .shoe-track {
   --gutter: 4px;
   display: grid;
@@ -549,11 +552,8 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   grid-template-rows: minmax(0,1fr);
   gap: var(--gutter);
   height: min(28cqw, calc(var(--screen) * .135));
-  user-select: none;
-  touch-action: pan-y pinch-zoom;
-  cursor: grab;
+  pointer-events: none;
 }
-.shoe-track:active { cursor: grabbing; }
 .shoe-track > * {
   position: relative;
   overflow: hidden;
@@ -561,58 +561,8 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   height: 100%;
   object-fit: cover;
   object-position: 50% 60%;
-  pointer-events: none;
 }
 .shoe-track .shoe-heel { object-position: 50% 74%; }
-.shoe-photos button {
-  position: absolute;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 50%;
-  color: white;
-  background: #031a2fb3;
-  outline-offset: -2px;
-}
-.shoe-toggle { bottom: 4px; right: 4px; }
-.shoe-toggle::before {
-  content: "";
-  display: block;
-  width: 4px;
-  height: 12px;
-  border-inline: 3px solid currentColor;
-  margin: auto;
-}
-.shoe-toggle.is-paused::before {
-  width: 0;
-  height: 0;
-  border: 7px solid transparent;
-  border-left: 10px solid currentColor;
-  border-right: 0;
-  transform: translateX(1px);
-}
-.shoe-back, .shoe-next {
-  top: calc(50% - 16px);
-  opacity: 0;
-  pointer-events: none;
-}
-.shoe-back { left: 4px; }
-.shoe-next { right: 4px; }
-.shoe-back::before, .shoe-next::before {
-  content: "";
-  display: block;
-  margin: auto;
-  width: 8px;
-  height: 8px;
-  border-top: 2px solid;
-  border-right: 2px solid;
-  transform: translateX(2px) rotate(-135deg);
-}
-.shoe-next::before { transform: translateX(-2px) rotate(45deg); }
-.shoe-photos button:focus-visible { opacity: 1; outline-color: white; }
-@media (hover: hover) and (pointer: fine) {
-  .shoe-photos:hover button { opacity: 1; pointer-events: auto; }
-}
 .shoe-menu {
   list-style: none;
   display: grid;
