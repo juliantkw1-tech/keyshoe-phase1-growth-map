@@ -38,6 +38,44 @@ p{line-height:1.65}
 .stage{min-height:100vh}
 .shell{max-width:1600px;margin:auto;container-type:inline-size;background:var(--paper);box-shadow:0 0 45px #00000017}
 .shell.mobile{max-width:414px;margin:20px auto;border:1px solid var(--rule);border-radius:22px;overflow:hidden;box-shadow:0 10px 50px #0003}
+/* The simulated screen always lays out the same amount of content. Only its scale changes. */
+html.phone-preview {
+  --phone-width: 390px;
+  --phone-height: 844px;
+  overflow: hidden;
+  scroll-padding-top: 0;
+}
+.phone-preview body {
+  display: grid;
+  height: 100dvh;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.phone-preview .stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  min-height: 0;
+  overflow: clip;
+}
+.phone-preview .shell.mobile {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px #ffffff30, 0 10px 44px #0004;
+  transform: scale(var(--phone-scale, 1));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.phone-preview .shell::-webkit-scrollbar { display: none; }
+.phone-preview .shell:focus-visible { outline-color: var(--sky); }
+@media (prefers-reduced-motion: no-preference) {
+  .phone-preview .shell { scroll-behavior: smooth; }
+}
 .site{scroll-margin-top:24px}
 .brand{display:flex;align-items:center;min-height:44px;width:192px;flex:0 1 auto;min-width:0}
 .brand img{display:block;width:100%;height:auto}
@@ -559,6 +597,18 @@ html:lang(th) :is(#detail-dialog h3,.service-facts dt) { font-family: var(--thai
   dialog { --inset: 19px; }
   #quote-service { padding-inline: 8px; }
 }
+/* Native modal dialogs live outside the scrolling screen. Align them with its centre. */
+.phone-preview dialog {
+  --inset: 19px;
+  position: fixed;
+  margin: 0;
+  inset: var(--phone-center-y) auto auto 50%;
+  width: calc(var(--phone-width) - 28px);
+  max-height: calc(var(--phone-height) * .92);
+  transform: translate(-50%, -50%) scale(var(--phone-scale));
+}
+.phone-preview #quote-service { padding-inline: 8px; }
+.phone-preview #detail-dialog h2 { font-size: 1.6rem; }
 /* Keep wear at the bottom of a heel in view even on wide cards. */
 [data-service="heels"] .tile,
 [data-service="heel-repair"] .tile,

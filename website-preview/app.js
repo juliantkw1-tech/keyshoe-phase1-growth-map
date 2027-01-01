@@ -373,37 +373,77 @@ function showEra(key) {
 }
 all('[data-era]').forEach(button => button.onclick = () => showEra(button.dataset.era));
 
-const mobile=qs('#mobile'),desktop=qs('#desktop'),shell=qs('#shell');
+const mobile = qs('#mobile'), desktop = qs('#desktop'), shell = qs('#shell');
+const stage = qs('.stage'), previewBar = qs('.previewbar');
+const root = document.documentElement;
 const previewMode = params.get('view');
-let preferredView=['mobile','desktop'].includes(previewMode)?previewMode:null;
-function fitPreview(){
-  const w=document.documentElement.clientWidth;
-  const m=preferredView?preferredView==='mobile':w<=720;
-  const scaleDesktop=!m && w<1040;
-  shell.classList.toggle('mobile',m);
-  shell.style.width=scaleDesktop?'1280px':'';
-  shell.style.zoom=scaleDesktop?String(w/1280):'';
-  for(const button of [mobile,desktop]){
-    const pressed=button===(m?mobile:desktop);
-    button.classList.toggle('chosen',pressed);
-    button.setAttribute('aria-pressed',String(pressed));
+let preferredView = ['mobile','desktop'].includes(previewMode) ? previewMode : null;
+let framed = false, phoneScale = 1;
+
+function fitPhone() {
+  if (!framed) return;
+  const rect = stage.getBoundingClientRect();
+  // Fit the entire screen below the controls without changing its CSS viewport.
+  phoneScale = Math.max(.1, Math.min(1, (rect.width - 24) / shell.offsetWidth,
+    (rect.height - 28) / shell.offsetHeight));
+  root.style.setProperty('--phone-scale', phoneScale);
+  root.style.setProperty('--phone-center-y', (rect.top + rect.height / 2) + 'px');
+}
+
+function visibleSection() {
+  const frame = framed ? shell.getBoundingClientRect() : null;
+  const top = frame ? frame.top : previewBar.offsetHeight;
+  const bottom = frame ? frame.bottom : window.innerHeight;
+  // A linked section may start lower down when the browser reaches the end of the page.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('main > section')) {
+    const rect = target.getBoundingClientRect();
+    if (rect.top < bottom - 60 && rect.bottom > top) return target;
+  }
+  const y = top + 8;
+  return [...qs('.site').children].find(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.top <= y && rect.bottom > y;
+  });
+}
+
+function fitPreview() {
+  const isMobile = preferredView ? preferredView === 'mobile' : window.innerWidth <= 720;
+  // Real phones and the embedded design comparison already have their own viewport.
+  const handset = window.innerWidth <= 520 && matchMedia('(pointer: coarse)').matches;
+  const useFrame = isMobile && !handset && !root.hasAttribute('data-sample');
+  const changingView = shell.classList.contains('mobile') !== isMobile || useFrame !== framed;
+  const section = changingView && (framed ? shell.scrollTop : window.scrollY) > 0
+    ? visibleSection() : null;
+  if (framed && !useFrame) shell.scrollTo({top: 0, behavior: 'instant'});
+  framed = useFrame;
+  root.classList.toggle('phone-preview', framed);
+  shell.classList.toggle('mobile', isMobile);
+  if (framed) shell.tabIndex = 0;
+  else shell.removeAttribute('tabindex');
+  const w = root.clientWidth;
+  const scaleDesktop = !isMobile && w < 1040;
+  shell.style.width = scaleDesktop ? '1280px' : '';
+  shell.style.zoom = scaleDesktop ? String(w / 1280) : '';
+  fitPhone();
+  if (section) section.scrollIntoView({block: 'start', behavior: 'instant'});
+  for (const button of [mobile, desktop]) {
+    const pressed = button === (isMobile ? mobile : desktop);
+    button.classList.toggle('chosen', pressed);
+    button.setAttribute('aria-pressed', String(pressed));
   }
 }
-function view(mode){
-  const offset=qs('.previewbar').offsetHeight;
-  const sections=Array.from(shell.querySelectorAll('main > section'));
-  const section=sections.find(s=>s.getBoundingClientRect().bottom>offset && s.getBoundingClientRect().top<=offset);
-  preferredView=mode;
-  const url=new URL(location.href);
-  url.searchParams.set('view',mode);
-  history.replaceState(null,'',url);
+function view(mode) {
+  preferredView = mode;
+  const url = new URL(location.href);
+  url.searchParams.set('view', mode);
+  history.replaceState(null, '', url);
   fitPreview();
-  const top=section?window.scrollY+section.getBoundingClientRect().top-offset:0;
-  window.scrollTo({top,behavior:'instant'});
 }
 mobile.onclick=()=>view('mobile');
 desktop.onclick=()=>view('desktop');
 window.addEventListener('resize',fitPreview);
+new ResizeObserver(fitPhone).observe(stage);
 const menu = qs('.menu');
 const nav = qs('#nav');
 function setMenu(open) {
@@ -493,17 +533,14 @@ function changeLanguage(next) {
   if (next === lang) return;
 
   // Keep the current section in place when the new copy changes page height.
-  const midpoint = qs('.previewbar').offsetHeight + 1;
-  const current = [...qs('.site').children].find(el => {
-    const rect = el.getBoundingClientRect();
-    return rect.top <= midpoint && rect.bottom > midpoint;
-  });
+  const current = visibleSection();
   const oldTop = current?.getBoundingClientRect().top;
   lang = next;
   renderLanguage();
   if (current) {
     const shift = current.getBoundingClientRect().top - oldTop;
-    window.scrollBy({top: shift, behavior: 'instant'});
+    if (framed) shell.scrollBy({top: shift / phoneScale, behavior: 'instant'});
+    else window.scrollBy({top: shift, behavior: 'instant'});
   }
 }
 
