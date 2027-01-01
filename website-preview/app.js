@@ -158,7 +158,7 @@ function setupShoePhotos() {
   if (photos.length <= 3) return;
   track.append(...photos.map(item => item.cloneNode(true)));
 
-  const perPhoto = 5000;
+  const perPhoto = 3000;
   const duration = photos.length * perPhoto;
   const start = 'translateX(calc((100% + var(--gutter)) * ' + (-photos.length / 3) + '))';
   const drift = track.animate([{transform: start}, {transform: 'translateX(0)'}], {
@@ -218,7 +218,7 @@ function setupRepairPairs() {
   function schedule() {
     clearTimeout(timer);
     if (visible && !document.hidden && !motion.matches && !drag) {
-      timer = setTimeout(() => change(1), 5000);
+      timer = setTimeout(() => change(1), 3000);
     }
   }
   function change(step) {
