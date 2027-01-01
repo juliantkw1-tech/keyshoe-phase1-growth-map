@@ -506,19 +506,22 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   border-radius: 12px;
   box-shadow: 0 8px 22px #061a3026;
 }
-.shoe-guide h3 {
+#shoe-heading {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
-  padding: calc(var(--gap) * .8) 8px;
+  gap: 12px;
+  padding: calc(var(--gap) * .7) 8px;
   color: #fff;
-  font-size: clamp(25px, 7.6cqw, 36px);
+  font-family: var(--thai, system-ui, sans-serif);
+  font-size: clamp(20px, 3cqw, 24px);
+  font-weight: 600;
+  line-height: 1.4;
   background: #0c253b;
 }
-.shoe-guide h3::before, .shoe-guide h3::after {
+#shoe-heading::before, #shoe-heading::after {
   content: "";
-  width: 25px;
+  width: 1em;
   height: 2px;
   background: var(--orange);
 }
@@ -616,7 +619,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
     align-items: center;
     padding-bottom: var(--gap);
   }
-  .shoe-guide h3 { grid-column: 1 / -1; }
+  #shoe-heading { grid-column: 1 / -1; }
   .shoe-intro { grid-column: 1; }
   .shoe-photos { grid-column: 1; }
   .shoe-photos img { height: min(11cqw, calc(var(--screen) * .21)); }
