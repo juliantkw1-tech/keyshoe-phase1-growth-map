@@ -527,13 +527,13 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 .shoe-intro {
   font-size: clamp(14px, 3.9cqw, 18px);
+  font-weight: 600;
+  color: #08628a;
   text-align: center;
   line-height: 1.5;
   text-wrap: balance;
   padding: var(--gap) var(--inset);
 }
-.shoe-intro span:first-child { white-space: pre-line; }
-.shoe-intro span:last-child { display: block; color: #08628a; font-weight: 600; }
 .shoe-photos {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
