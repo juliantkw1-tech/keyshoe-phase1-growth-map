@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=service-buttons-2">
+    <link rel="stylesheet" href="style.css?v=service-buttons-3">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
@@ -416,9 +416,17 @@
                 <button data-era="second" role="tab" aria-selected="false"><span data-th="รุ่นที่สอง">2nd gen</span><small data-th="ส่งต่อฝีมือ">Passing it on</small></button>
                 <button data-era="today" role="tab" aria-selected="false"><span data-th="วันนี้">Today</span><small data-th="สานต่องานช่าง">Continuing the craft</small></button>
               </div>
-              <div class="timeline-content" id="timeline-content" role="tabpanel">
-                <strong>Where it all began</strong>
-                <p>Joseph Tan establishes the family business in 1983, laying the foundation for a legacy in repair craftsmanship.</p>
+              <div class="timeline-content">
+                <button type="button" class="timeline-toggle" aria-controls="timeline-content" aria-label="Pause timeline">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path class="pause-mark" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+                    <path class="play-mark" d="M4 2.5 13 8l-9 5.5Z"/>
+                  </svg>
+                </button>
+                <div id="timeline-content" role="tabpanel">
+                  <strong>Where it all began</strong>
+                  <p>Joseph Tan establishes the family business in 1983, laying the foundation for a legacy in repair craftsmanship.</p>
+                </div>
               </div>
             </div>
           </section>
@@ -522,6 +530,6 @@
       </div>
     </dialog>
     <script src="services.js?v=keys-remotes-1"></script>
-    <script src="app.js?v=optional-reel-1"></script>
+    <script src="app.js?v=timeline-shades-1"></script>
   </body>
 </html>

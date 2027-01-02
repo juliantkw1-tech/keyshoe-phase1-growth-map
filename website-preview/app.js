@@ -43,6 +43,7 @@ const copy = {
     description: qs('meta[name="description"]').content,
     menu: ['Open menu', 'Close menu'],
     playback: ['Pause slideshow', 'Play slideshow'],
+    timelinePlayback: ['Pause timeline', 'Play timeline'],
     announcementPlayback: ['Pause announcements', 'Resume announcements'],
     slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
     groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & Remotes'},
@@ -74,6 +75,7 @@ const copy = {
     description: 'เว็บไซต์ตัวอย่างของ Keyshoe ร้านซ่อมรองเท้า ฟื้นฟูกระเป๋า และตัดกุญแจ สืบทอดฝีมือจากรุ่นพ่อสู่รุ่นลูก',
     menu: ['เปิดเมนู', 'ปิดเมนู'],
     playback: ['หยุดสไลด์ชั่วคราว', 'เล่นสไลด์'],
+    timelinePlayback: ['หยุดไทม์ไลน์ชั่วคราว', 'เล่นไทม์ไลน์'],
     announcementPlayback: ['หยุดแถบประกาศชั่วคราว', 'เลื่อนแถบประกาศต่อ'],
     slides: ['หน้าร้าน Keyshoe ที่ Parkway Parade', 'ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'ตัดกุญแจด้วยเครื่อง', 'ช่างเจียรเก็บขอบกุญแจ'],
     groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
@@ -333,6 +335,17 @@ function setupGallery(gallery) {
   };
 }
 
+// Draw without replacement once per page. Navigation and language changes
+// keep the finishes in place and the light WhatsApp button stays separate.
+function assignMenuShades() {
+  const shades = ['slope', 'oval', 'band', 'corner', 'soft'];
+  for (const item of all('[data-workshop] .service-menu > :not([data-quote="chat"])')) {
+    if (!shades.length) break;
+    const index = Math.floor(Math.random() * shades.length);
+    item.dataset.shade = shades.splice(index, 1)[0];
+  }
+}
+
 function renderServices() {
   const detailGuide = guides.find(guide => location.hash === '#' + guide.list.id);
   const active = detailGuide || guides.find(guide => location.hash === '#' + guide.article.id);
@@ -545,19 +558,51 @@ qs('.pause').onclick = () => {
   start();
 };
 
-let era = '1983';
+const eraTabs = [...all('[data-era]')];
+const eraPanel = qs('#timeline-content');
+const eraToggle = qs('.timeline-toggle');
+const eraMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let era = '1983', eraTimer, eraVisible = false, eraPaused = eraMotion.matches;
+
+function scheduleEra() {
+  clearTimeout(eraTimer);
+  if (!eraVisible || document.hidden || eraPaused) return;
+  eraTimer = setTimeout(() => {
+    const index = eraTabs.findIndex(tab => tab.dataset.era === era);
+    showEra(eraTabs[(index + 1) % eraTabs.length].dataset.era);
+  }, 2000);
+}
+function showEraPlayback() {
+  eraToggle.classList.toggle('is-paused', eraPaused);
+  eraToggle.setAttribute('aria-label', strings.timelinePlayback[Number(eraPaused)]);
+}
+function setEraPaused(value) {
+  eraPaused = value;
+  showEraPlayback();
+  scheduleEra();
+}
 function showEra(key) {
+  const changed = key !== era;
   era = key;
-  all('[data-era]').forEach(button => {
+  eraTabs.forEach(button => {
     const selected = button.dataset.era === era;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-selected', selected);
   });
   const [heading, paragraph] = strings.eras[era];
-  qs('#timeline-content strong').textContent = heading;
-  qs('#timeline-content p').textContent = paragraph;
+  eraPanel.querySelector('strong').textContent = heading;
+  eraPanel.querySelector('p').textContent = paragraph;
+  if (changed && !eraMotion.matches) eraPanel.animate({opacity: [.6, 1]}, 180);
+  scheduleEra();
 }
-all('[data-era]').forEach(button => button.onclick = () => showEra(button.dataset.era));
+eraTabs.forEach(tab => tab.onclick = () => showEra(tab.dataset.era));
+eraToggle.onclick = () => setEraPaused(!eraPaused);
+eraMotion.addEventListener('change', () => setEraPaused(eraMotion.matches));
+document.addEventListener('visibilitychange', scheduleEra);
+new IntersectionObserver(([entry]) => {
+  eraVisible = entry.intersectionRatio >= .5;
+  scheduleEra();
+}, {threshold: .5}).observe(eraPanel);
 
 const mobile = qs('#mobile'), desktop = qs('#desktop'), shell = qs('#shell');
 const stage = qs('.stage'), previewBar = qs('.previewbar');
@@ -708,6 +753,7 @@ function renderLanguage() {
   showPlayback();
   showAnnouncementControl();
   showEra(era);
+  showEraPlayback();
   setMenu(nav.classList.contains('open'));
 }
 
@@ -732,6 +778,7 @@ function changeLanguage(next) {
 
 all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(button.dataset.lang));
 fitPreview();
+assignMenuShades();
 all('.guide-photos').forEach(setupPhotoStrip);
 all('.repair-pairs').forEach(setupGallery);
 if (params.get('reel') === '1') setupServiceReel();
