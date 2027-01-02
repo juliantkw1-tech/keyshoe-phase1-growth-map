@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=chat-tint-2">
+    <link rel="stylesheet" href="style.css?v=shoe-cleaning-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
@@ -180,12 +180,12 @@
                   </svg>
                   <span data-th="กุญแจและรีโมต">Keys &amp; Remotes</span>
                 </a>
-                <button type="button" data-quote="pickup" aria-haspopup="dialog">
+                <button type="button" data-service="shoe-cleaning" aria-haspopup="dialog" aria-controls="detail-dialog">
                   <svg class="service-symbol" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M4.5 17H2v-10A1.5 1.5 0 0 1 3.5 5.5H14V17H8.5M14 9h4.6l3.4 4.5V17h-1.5M14 17h2.5"/>
-                    <circle cx="6.5" cy="17" r="2"/><circle cx="18.5" cy="17" r="2"/>
+                    <path d="M2 18V11a.8.8 0 0 1 1.3-.6c2.3 2 4.5 1.6 6-1.1a.9.9 0 0 1 1.5-.2l4 4c1.1 1.1 2.5 1.6 4.1 1.9 1.9.4 3.1 1.5 3.1 3.3v.9a1.8 1.8 0 0 1-1.8 1.8H4a2 2 0 0 1-2-2Z"/>
+                    <path d="M2 17.2c5.6-.8 9.7 1.7 20 .2M12.8 11.2l-1.6 1.7M18 2c.5 2.9 1.1 3.5 4 4-2.9.5-3.5 1.1-4 4-.5-2.9-1.1-3.5-4-4 2.9-.5 3.5-1.1 4-4ZM6 3v4M4 5h4"/>
                   </svg>
-                  <span data-th="รับและส่งถึงบ้าน">Doorstep Pickup &amp; Delivery</span>
+                  <span data-th="ทำความสะอาดรองเท้า">Shoe Cleaning</span>
                 </button>
                 <button type="button" data-quote="chat" aria-haspopup="dialog" aria-label="Chat with Us on WhatsApp" data-th-aria="แชตกับเราทาง WhatsApp">
                   <img src="assets/whatsapp.svg?v=flat-1" alt="" width="24" height="24">
@@ -510,13 +510,11 @@
       <h2 id="enquiry-title">
         <span data-enquiry="quote" data-th="อยากให้เราช่วยอะไร?">How can we help?</span>
         <span data-enquiry="chat" hidden><img src="assets/whatsapp.svg?v=flat-1" alt="" width="32" height="32"> WhatsApp</span>
-        <span data-enquiry="pickup" hidden data-th="รับและส่งถึงบ้าน">Doorstep Pickup &amp; Delivery</span>
       </h2>
-      <p data-th="ร่างข้อความและคัดลอกไปใช้ใน WhatsApp ได้ที่นี่ เว็บตัวอย่างนี้ยังไม่ส่งข้อความหรือจองบริการ">Prepare a message to copy into WhatsApp. This preview won’t send a message or book a pickup.</p>
+      <p data-th="ร่างข้อความแล้วคัดลอกไปใช้ใน WhatsApp ได้ที่นี่ เว็บตัวอย่างนี้ยังไม่ส่งข้อความ">Prepare a message to copy into WhatsApp. This preview won’t send it.</p>
       <form id="quote-form">
         <label for="quote-service" data-th="บริการ">Service</label>
         <select id="quote-service" required></select>
-        <p id="pickup-note" hidden data-th="บอกเราว่าต้องการซ่อมอะไร พร้อมรหัสไปรษณีย์ เพื่อสอบถามพื้นที่ให้บริการ วันรับส่ง และค่าบริการ">Include your postal code and the item you need repaired to ask about coverage, pickup times and delivery fees.</p>
         <label for="description" data-th="บอกสิ่งที่ต้องการหรือปัญหาที่พบ">What do you need?</label>
         <textarea id="description" rows="4" required placeholder="For example: the strap on my leather handbag has come away." data-th-placeholder="เช่น สายกระเป๋าหนังหลุดจากตัวกระเป๋า"></textarea>
         <button class="btn" type="submit" data-th="ร่างข้อความสอบถาม">Prepare enquiry</button>
@@ -529,6 +527,6 @@
       </div>
     </dialog>
     <script src="services.js?v=keys-remotes-1"></script>
-    <script src="app.js?v=timeline-shades-1"></script>
+    <script src="app.js?v=shoe-cleaning-1"></script>
   </body>
 </html>

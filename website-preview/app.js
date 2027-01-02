@@ -57,8 +57,9 @@ const copy = {
     parts: 'Parts & compatibility',
     timing: 'Estimated turnaround',
     choose: 'Choose a service',
-    pickup: 'Doorstep Pickup & Delivery',
-    pickupDraft: description => `Hello Keyshoe, I’d like to ask about doorstep pickup and delivery.\n\n${description}\n\nDo you cover my area? Could you let me know the available times and fees?`,
+    cleaning: 'How we clean your shoes',
+    cleaningExample: 'AI illustration of shoe cleaning. Results vary by material and stain.',
+    cleaningPrompt: 'For example, my suede trainers have a stain near the toe.',
     other: 'Other service',
     missing: ['Please choose a service.', 'Please tell us what you need.'],
     draft: (service, description) => `Hello Keyshoe, I would like to enquire about ${service.toLowerCase()}.\n\n${description}\n\nCould you let me know the options, estimated price and turnaround time?`,
@@ -89,8 +90,9 @@ const copy = {
     parts: 'อะไหล่และรุ่นที่รองรับ',
     timing: 'ระยะเวลาโดยประมาณ',
     choose: 'เลือกบริการ',
-    pickup: 'รับและส่งถึงบ้าน',
-    pickupDraft: description => `สวัสดี Keyshoe ขอสอบถามบริการรับและส่งถึงบ้าน\n\n${description}\n\nพื้นที่นี้มีบริการรับส่งไหม รบกวนแจ้งวันเวลาและค่าบริการด้วยค่ะ`,
+    cleaning: 'วิธีทำความสะอาดรองเท้า',
+    cleaningExample: 'ภาพจำลองการทำความสะอาดรองเท้าสร้างด้วย AI ผลลัพธ์ขึ้นอยู่กับวัสดุและชนิดของคราบ',
+    cleaningPrompt: 'เช่น รองเท้าผ้าใบหนังกลับมีคราบบริเวณหัวรองเท้า',
     other: 'บริการอื่น ๆ',
     missing: ['กรุณาเลือกบริการ', 'กรุณาระบุสิ่งที่ต้องการ'],
     draft: (service, description) => `สวัสดี Keyshoe ขอสอบถามเกี่ยวกับบริการ${service}\n\n${description}\n\nรบกวนแจ้งตัวเลือก ราคา และระยะเวลาโดยประมาณได้ไหม ขอบคุณมาก`,
@@ -110,6 +112,7 @@ const detail = qs('#detail-dialog');
 const quote = qs('#quote-dialog');
 const select = qs('#quote-service');
 const description = qs('#description');
+const defaultPrompt = {en: description.placeholder, th: description.dataset.thPlaceholder};
 const form = qs('#quote-form');
 const result = qs('#quote-result');
 let activeService;
@@ -369,16 +372,20 @@ function renderServices() {
         <span class="service-body"><strong class="service-name">${name}</strong>
         <span class="service-summary">${summary}</span>
         <span class="service-open">${strings.options} <span aria-hidden="true">→</span></span></span>`;
-      button.onclick = () => {
-        activeService = service;
-        renderDetail();
-        detail.showModal();
-        detail.scrollTop = 0;
-      };
       grid.appendChild(button);
     }
   }
 }
+
+// The menu shortcut and catalogue cards open the same service and quote flow.
+qs('#services').addEventListener('click', event => {
+  const button = event.target.closest('button[data-service]');
+  if (!button) return;
+  activeService = services.find(item => item.id === button.dataset.service);
+  renderDetail();
+  detail.showModal();
+  detail.scrollTop = 0;
+});
 
 // Anchor the current history entry to the card that opened the list, even after scrolling.
 for (const {article} of guides) {
@@ -401,18 +408,20 @@ window.addEventListener('hashchange', event => {
 function renderDetail() {
   const {name, summary, options, materials, timing} = activeService[lang];
   const isKey = activeService.category === 'key';
+  const isCleaning = activeService.id === 'shoe-cleaning';
+  const stages = isCleaning && lang === 'th' ? ['ก่อนทำความสะอาด', 'หลังทำความสะอาด'] : strings.stages;
   const images = isKey
     ? `<div class="detail-image single">${photo(activeService)}</div>`
-    : strings.stages.map((stage, i) =>
+    : stages.map((stage, i) =>
       `<div class="detail-image">${photo(activeService, i === 1)}<span>${stage}</span></div>`
     ).join('');
   qs('#detail-content').innerHTML = `
     <figure class="detail-examples">
       ${images}
-      <figcaption>${isKey ? strings.keyExample : strings.example}</figcaption>
+      <figcaption>${isKey ? strings.keyExample : isCleaning ? strings.cleaningExample : strings.example}</figcaption>
     </figure>
     <h2 id="service-title">${name}</h2><p>${summary}</p>
-    <h3>${isKey ? strings.check : strings.repair}</h3>
+    <h3>${isKey ? strings.check : isCleaning ? strings.cleaning : strings.repair}</h3>
     <ul class="dialog-list">${options.map(option => '<li>' + option + '</li>').join('')}</ul>
     <dl class="service-facts">
       <dt>${isKey ? strings.parts : strings.materials}</dt><dd>${materials}</dd>
@@ -431,27 +440,24 @@ function renderEnquiry() {
     }
     select.appendChild(group);
   }
-  select.appendChild(new Option(strings.pickup, 'pickup'));
   select.appendChild(new Option(strings.other, 'other'));
   select.value = selected;
+  updatePrompt();
   if (!result.hidden) renderDraft();
   qs('#copy-status').textContent = strings[copyStatus] || '';
 }
 
-function updateEnquiry() {
-  const pickup = select.value === 'pickup';
-  const mode = pickup ? 'pickup' : quote.dataset.mode;
-  for (const heading of all('[data-enquiry]')) heading.hidden = heading.dataset.enquiry !== mode;
-  qs('#pickup-note').hidden = !pickup;
+function updatePrompt() {
+  description.placeholder = select.value === 'shoe-cleaning' ? strings.cleaningPrompt : defaultPrompt[lang];
 }
-select.addEventListener('change', updateEnquiry);
+select.addEventListener('change', updatePrompt);
 
 function openQuote(service = '', mode = 'quote') {
-  quote.dataset.mode = mode;
+  for (const heading of all('[data-enquiry]')) heading.hidden = heading.dataset.enquiry !== mode;
   result.hidden = true;
   form.hidden = false;
   select.value = service;
-  updateEnquiry();
+  updatePrompt();
   description.value = '';
   copyStatus = '';
   qs('#copy-status').textContent = '';
@@ -460,8 +466,7 @@ function openQuote(service = '', mode = 'quote') {
 }
 
 all('[data-quote]').forEach(button => button.onclick = () => {
-  const action = button.dataset.quote;
-  openQuote(action === 'pickup' ? 'pickup' : '', action === 'chat' ? 'chat' : 'quote');
+  openQuote('', button.dataset.quote || 'quote');
 });
 qs('#detail-quote').onclick = () => {
   detail.close();
@@ -475,9 +480,7 @@ qs('#detail-quote').onclick = () => {
 });
 
 function renderDraft() {
-  qs('#draft').value = select.value === 'pickup'
-    ? strings.pickupDraft(description.value.trim())
-    : strings.draft(select.selectedOptions[0].text, description.value.trim());
+  qs('#draft').value = strings.draft(select.selectedOptions[0].text, description.value.trim());
 }
 
 form.onsubmit = event => {

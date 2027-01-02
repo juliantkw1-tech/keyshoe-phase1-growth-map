@@ -624,7 +624,11 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   }
 }
 @container (max-width: 407px) {
-  [data-workshop]:lang(en) .service-menu > :is(a,button) { padding-block: 6px; }
+  /* Keep the existing two-line row height even when all labels fit one line. */
+  [data-workshop]:lang(en) .service-menu > :is(a,button) {
+    padding-block: 6px;
+    min-height: calc(2lh + 14px);
+  }
 }
 @container (max-width: 374px) {
   [data-workshop] .service-menu > :is(a,button) { padding-inline: 10px 5px; gap: 7px; }
@@ -979,7 +983,6 @@ html:lang(th) :is(#detail-dialog h3,.service-facts dt) { font-family: var(--thai
 #detail-quote { width: 100%; margin-top: 6px; }
 #enquiry-title { padding-right: 32px; font-size: clamp(1.6rem, 7.5vw, 2.1rem); text-wrap: balance; }
 #enquiry-title img { vertical-align: middle; }
-#pickup-note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
 @media (max-width: 520px) {
   dialog { --inset: 19px; }
   #quote-service { padding-inline: 8px; }
