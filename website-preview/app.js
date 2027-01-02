@@ -210,6 +210,7 @@ function setupServiceReel() {
   };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const tracks = [];
+  const opening = [];
   let visible = false;
 
   for (const {article, category} of guides) {
@@ -230,6 +231,7 @@ function setupServiceReel() {
     });
     // Two repeated tiles cover the visible window when the loop wraps.
     strip.append(...images, ...images.slice(0, 2).map(img => img.cloneNode()));
+    opening.push(...Array.from(strip.children).slice(-3));
     reel.append(strip);
     const offset = 100 * images.length / strip.childElementCount;
     const slide = strip.animate([
@@ -240,11 +242,26 @@ function setupServiceReel() {
     tracks.push(slide);
   }
   function sync() {
+    const play = visible && reel.classList.contains('ready') && !motion.matches &&
+      !document.hidden && !document.documentElement.dataset.sample;
     for (const slide of tracks) {
-      if (visible && !motion.matches && !document.hidden && !document.documentElement.dataset.sample) slide.play();
+      if (play) slide.play();
       else slide.pause();
     }
   }
+  // Decode the two visible rows and the incoming photos together before moving.
+  const preload = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    preload.disconnect();
+    await Promise.allSettled(opening.map(img => {
+      img.fetchPriority = 'auto';
+      img.loading = 'eager';
+      return img.decode();
+    }));
+    reel.classList.add('ready');
+    sync();
+  }, {rootMargin: '400px 0px'});
+  preload.observe(reel);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

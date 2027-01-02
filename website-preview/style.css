@@ -442,6 +442,10 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   mask-image: linear-gradient(to bottom, #000e 0%, #000d 27%, #0008 52%, #0002 80%, transparent 97%);
 }
 .service-reel:empty { display: none; }
+.service-reel:not(.ready) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .service-reel.ready { transition: opacity .35s ease-out; }
+}
 .service-reel img {
   display: block;
   width: 100%;
