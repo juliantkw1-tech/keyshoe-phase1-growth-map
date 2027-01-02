@@ -152,7 +152,7 @@ h3{font-size:1.55rem;line-height:1.25}
 .proof div:last-child{border:0}
 .proof strong{display:block;font:normal 24px Georgia,serif;color:var(--navy);margin-bottom:7px}
 .proof span{display:block;font-size:13px;color:var(--copy)}
-.section{padding:78px 6%}
+.section{--section-y:78px;--section-x:6cqw;padding:var(--section-y) var(--section-x)}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:29px}
 .section-heading .eyebrow,.story-copy .eyebrow,.visit .eyebrow{margin-bottom:12px}
 .section-heading p{color:var(--copy);max-width:410px;font-size:16px}
@@ -247,7 +247,7 @@ h1{font-size:clamp(42px,12.4cqw,70px);letter-spacing:-2.2px;margin:14px 0;line-h
 .proof span{font-size:11px;line-height:1.4}
 .proof div{padding:6px;min-width:0}
 .proof strong,.proof span{text-wrap:balance}
-.section{padding:50px 5%}
+.section{--section-y:50px;--section-x:5cqw}
 .section-heading{display:block;margin-bottom:20px}
 .section-heading p{margin-top:13px;font-size:15px}
 .eyebrow{font-size:10px;letter-spacing:1.7px}
@@ -424,6 +424,41 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 
 /* Service catalogue */
+/* Only the main navy layout uses Julian's workshop. Keep the image sized to
+   the live heading and menu, including when translated text wraps. */
+[data-workshop] .services-intro {
+  position: relative;
+  isolation: isolate;
+  --menu-fill: var(--panel);
+}
+[data-workshop] .services-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(-1 * var(--section-y)) calc(-1 * var(--section-x)) -20px;
+  background: url("assets/services-julian.webp") 58% 36% / cover no-repeat;
+  mask-image: linear-gradient(#000 80%, transparent);
+}
+@container (max-width: 720px) {
+  /* Leave space beside the copy for Julian, including on narrow phones. */
+  [data-workshop] .section-heading p { max-width: min(78%, 295px); }
+}
+@container (min-width: 721px) {
+  [data-workshop] .services-intro::before {
+    background-size: 55% auto;
+    background-position: right 42%;
+    mask-image: linear-gradient(90deg, transparent 45%, #000 74%),
+                linear-gradient(transparent, #000 16% 76%, transparent);
+    mask-composite: intersect;
+  }
+  [data-workshop] .services-intro .section-heading {
+    display: block;
+    width: 62%;
+    margin-bottom: 28px;
+  }
+  [data-workshop] .section-heading p { max-width: 55ch; margin-top: 16px; }
+}
 .services:has(.service-reel:not(:empty)) {
   --reel-height: clamp(108px, 33cqw, 255px);
   position: relative;
@@ -473,7 +508,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   gap: 6px;
   border-radius: 6px;
   border: 1px solid var(--rule);
-  background: transparent;
+  background: var(--menu-fill, transparent);
   color: var(--ink);
   padding: 8px 7px;
   min-height: 44px;

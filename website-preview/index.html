@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="theme-color" content="#172B40">
     <title>Keyshoe — Repair. Restore. Renew.</title>
-    <link rel="stylesheet" href="style.css?v=service-reel-3">
+    <link rel="stylesheet" href="style.css?v=services-julian-1">
     <script>
       // Explicit comparison links override the site's Soft Luxury navy theme.
       (() => {
@@ -19,6 +19,8 @@
           if (query.get('theme') === 'walnut') {
             root.dataset.finish = 'walnut';
             document.querySelector('meta[name="theme-color"]').content = '#44302a';
+          } else if (query.get('reel') !== '1') {
+            root.dataset.workshop = 'true';
           }
           const cover = document.createElement('link');
           cover.rel = 'preload';
@@ -150,27 +152,29 @@
             </div>
           </div>
           <section class="section services" id="services">
-            <div class="section-heading">
-              <div>
-                <div class="eyebrow" data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">REPAIR. RESTORE. RENEW.</div>
-                <h2 style="text-wrap: balance" data-th="ให้ผู้เชี่ยวชาญดูแลของใช้คู่ใจ">Expert care for your everyday essentials</h2>
+            <div class="services-intro">
+              <div class="section-heading">
+                <div>
+                  <div class="eyebrow" data-th="ซ่อม · ฟื้นฟู · คืนชีวิต">REPAIR. RESTORE. RENEW.</div>
+                  <h2 style="text-wrap: balance" data-th="ให้ผู้เชี่ยวชาญดูแลของใช้คู่ใจ">Expert care for your everyday essentials</h2>
+                </div>
+                <p style="text-wrap: balance" data-th="ที่ Keyshoe เราทำได้มากกว่าที่คุณคิด ทั้งซ่อมรองเท้า ฟื้นฟูกระเป๋าและเครื่องหนัง ทำกุญแจ และเปลี่ยนถ่านรีโมต ครบในที่เดียว">There’s more to Keyshoe than you might expect. We repair shoes, restore bags and leather goods, cut keys and replace remote batteries, all under one roof.</p>
               </div>
-              <p style="text-wrap: balance" data-th="ที่ Keyshoe เราทำได้มากกว่าที่คุณคิด ทั้งซ่อมรองเท้า ฟื้นฟูกระเป๋าและเครื่องหนัง ทำกุญแจ และเปลี่ยนถ่านรีโมต ครบในที่เดียว">There’s more to Keyshoe than you might expect. We repair shoes, restore bags and leather goods, cut keys and replace remote batteries, all under one roof.</p>
+              <nav class="service-menu" aria-label="Services and contact" data-th-aria="บริการและช่องทางติดต่อ">
+                <a href="#shoe-repairs" data-th="รองเท้า">Shoes</a>
+                <a href="#bag-repairs" data-th="กระเป๋าและเครื่องหนัง">Bags &amp; Leather</a>
+                <a href="#key-cutting" data-th="กุญแจและรีโมต">Keys &amp; Remotes</a>
+                <button type="button" data-quote="pickup" aria-haspopup="dialog" data-th="รับและส่งถึงบ้าน">Doorstep Pickup &amp; Delivery</button>
+                <button type="button" data-quote="chat" aria-haspopup="dialog" aria-label="Chat with Us on WhatsApp" data-th-aria="แชตกับเราทาง WhatsApp">
+                  <img src="assets/whatsapp.svg" alt="" width="27" height="27">
+                  <span data-th="แชตกับเรา">Chat with Us</span>
+                </button>
+                <a href="#shop-address">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+                  <span data-th="ที่ตั้งร้าน">Our Location</span>
+                </a>
+              </nav>
             </div>
-            <nav class="service-menu" aria-label="Services and contact" data-th-aria="บริการและช่องทางติดต่อ">
-              <a href="#shoe-repairs" data-th="รองเท้า">Shoes</a>
-              <a href="#bag-repairs" data-th="กระเป๋าและเครื่องหนัง">Bags &amp; Leather</a>
-              <a href="#key-cutting" data-th="กุญแจและรีโมต">Keys &amp; Remotes</a>
-              <button type="button" data-quote="pickup" aria-haspopup="dialog" data-th="รับและส่งถึงบ้าน">Doorstep Pickup &amp; Delivery</button>
-              <button type="button" data-quote="chat" aria-haspopup="dialog" aria-label="Chat with Us on WhatsApp" data-th-aria="แชตกับเราทาง WhatsApp">
-                <img src="assets/whatsapp.svg" alt="" width="27" height="27">
-                <span data-th="แชตกับเรา">Chat with Us</span>
-              </button>
-              <a href="#shop-address">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
-                <span data-th="ที่ตั้งร้าน">Our Location</span>
-              </a>
-            </nav>
             <div id="service-grid">
               <div class="service-overview" id="shoe-overview">
                 <article class="service-guide" id="shoe-repairs" aria-labelledby="shoe-heading">
