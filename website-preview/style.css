@@ -204,6 +204,17 @@ h3{font-size:1.55rem;line-height:1.25}
 .visit-details{border-left:1px solid #41637B;padding-left:35px}
 .visit-details p{font-size:14px;margin:15px 0}
 .visit-details small{color:var(--light);line-height:1.5;display:block}
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sky);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.map-link:hover { color: white; }
 footer{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:26px 6%;font-size:12px;color:var(--muted);flex-wrap:wrap}
 dialog{border-radius:12px;max-width:520px;width:calc(100% - 28px);padding:30px;background:var(--paper);border:1px solid var(--rule);color:var(--ink);box-shadow:0 20px 70px #0005;max-height:90vh;overflow:auto}
 dialog::backdrop{background:#031A2FB8}
@@ -429,53 +440,62 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 
 /* Service catalogue */
-.services .section-heading { margin-bottom: 22px; }
-.catalog-tools {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-  padding-block: 5px;
+.services:has(.service-reel:not(:empty)) {
+  --reel-height: clamp(108px, 33cqw, 255px);
+  position: relative;
+  padding-top: calc(var(--reel-height) - 10px);
 }
-.filters { display: flex; flex-wrap: wrap; gap: 7px; }
-.filters button {
+.service-reel {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--reel-height);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  mask-image: linear-gradient(to bottom, #000e 0%, #000d 27%, #0008 52%, #0002 80%, transparent 97%);
+}
+.service-reel:empty { display: none; }
+.service-reel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Trim the badges along the top and bottom of the album photos. */
+  aspect-ratio: 1.78;
+  object-fit: cover;
+}
+/* The heel lift slide has a separate text panel on the left. */
+.service-reel img[src$="/shoe-gallery/19.webp"] { object-view-box: inset(0 0 0 50%); }
+.services .section-heading { margin-bottom: 22px; }
+.service-menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+.service-menu > :is(a,button) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
   border-radius: 6px;
-  border: 1px solid #ACC6D5;
+  border: 1px solid var(--rule);
   background: transparent;
   color: var(--ink);
-  padding: 10px 17px;
+  padding: 8px 7px;
   min-height: 44px;
-  font-size: 14px;
-  line-height: 1.4;
+  min-width: 0;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
 }
-.filters button:hover { border-color: var(--link); }
-.filters button.selected { color: #fff; background: var(--link); border-color: var(--link); }
-.service-search { flex: 1 1 265px; position: relative; min-width: 0; }
-.service-search svg { position: absolute; left: 14px; top: calc(50% - 10px); color: var(--link); }
-.service-search input {
-  background: var(--paper);
-  color: var(--ink);
-  padding: 9px 12px 9px 43px;
-  width: 100%;
-  height: 44px;
-  border-radius: 6px;
-  border: 1px solid #ACC6D5;
-  font-size: 16px;
-}
-.service-search input::placeholder { color: var(--muted); opacity: 1; }
-.catalog-status {
-  min-height: 43px;
-  margin-bottom: 9px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--copy);
-  font-size: 14px;
-}
-#clear-search { padding: 10px 0; color: var(--link); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
-#no-services { padding: 24px; background: var(--ice); }
-#no-services button { margin-top: 14px; }
+.service-menu > :is(a,button):hover { color: var(--link); border-color: var(--link); }
+.service-menu a[aria-current] { color: #fff; background: var(--link); border-color: var(--link); }
 .service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .group-heading {
   grid-column: 1 / -1;
@@ -485,7 +505,6 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   font-size: 30px;
 }
 .group-heading:not(:first-child) { margin-top: 28px; }
-.group-heading span:last-child { font: 14px Arial,sans-serif; color: var(--link); }
 .group-heading::after { content: ""; height: 1px; flex: 1; background: var(--rule); margin-left: 7px; }
 
 /* The simulated phone has its own unscaled viewport. On a handset use the visible screen. */
@@ -761,18 +780,13 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 html:lang(th) .service-name { font: 500 21px/1.4 var(--thai-display); }
 html:lang(th) .service-summary { line-height: 1.6; }
 html:lang(th) .service-open { font-size: 14px; }
-@container (min-width: 980px) {
-  .service-search { max-width: 370px; margin-left: auto; }
-}
 @container (max-width: 1050px) {
   .service-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 15px; }
 }
 @container (max-width: 720px) {
   .services .section-heading { margin-bottom: 14px; }
-  .catalog-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
-  .filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .filters button, html:lang(th) .filters button { padding: 7px 4px; font-size: 14px; }
-  .catalog-status { font-size: 13px; margin-bottom: 4px; }
+  .service-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 20px; }
+  .service-menu > :is(a,button) { padding: 6px 4px; }
   .service-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
   .group-heading { font-size: 25px; }
   .group-heading:not(:first-child) { margin-top: 21px; }
@@ -785,10 +799,9 @@ html:lang(th) .service-open { font-size: 14px; }
   html:lang(th) .service-open { font-size: 13px; }
 }
 @container (max-width: 360px) {
-  .filters button, html:lang(th) .filters button { font-size: 13px; }
+  .service-menu { font-size: 13px; }
   .service-card .service-body { padding: 12px 9px; }
   .service-name { font-size: 17px; }
-  .catalog-status { flex-wrap: wrap; }
 }
 
 /* Details can scroll independently of the page on small screens. */
@@ -825,7 +838,9 @@ html:lang(th) :is(#detail-dialog h3,.service-facts dt) { font-family: var(--thai
 .service-facts { margin: 0; padding-top: 13px; border-top: 1px solid var(--rule); }
 .service-facts dd { margin: 3px 0 12px; }
 #detail-quote { width: 100%; margin-top: 6px; }
-#enquiry-title { padding-right: 23px; }
+#enquiry-title { padding-right: 32px; font-size: clamp(1.6rem, 7.5vw, 2.1rem); text-wrap: balance; }
+#enquiry-title img { vertical-align: middle; }
+#pickup-note { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
 @media (max-width: 520px) {
   dialog { --inset: 19px; }
   #quote-service { padding-inline: 8px; }

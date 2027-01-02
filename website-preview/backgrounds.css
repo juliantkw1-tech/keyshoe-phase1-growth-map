@@ -66,10 +66,8 @@ html[data-finish="walnut"] {
 }
 [data-finish] .proof { background-color: var(--ice); }
 [data-finish] .proof strong, [data-finish] .menu { color: var(--ink); }
-[data-finish] :is(.filters button, .service-search input, dialog select, dialog textarea) { border-color: var(--rule); }
-[data-finish] :is(.service-search input, dialog select, dialog textarea) { background: var(--paper); }
+[data-finish] dialog :is(select,textarea) { border-color: var(--rule); background: var(--paper); }
 [data-finish="leather"] dialog textarea::placeholder { color: var(--muted); opacity: 1; }
-[data-finish] .filters button:is(.selected,:hover) { border-color: var(--link); }
 [data-finish] .header nav, [data-finish] .header nav a { border-color: var(--rule); }
 [data-finish] .hero { background: var(--surface); }
 [data-finish] .hero-shade {
@@ -86,7 +84,7 @@ html[data-finish="walnut"] {
 [data-finish="mist"] .hero .btn.outline:hover { background: #ffffff52; }
 [data-finish="mist"] .hero :focus-visible { outline-color: var(--link); }
 [data-finish="mist"] .service-card { background-color: #ddecf2; }
-[data-finish="leather"] .filters button.selected { color: var(--night); }
+[data-finish="leather"] .service-menu a[aria-current] { color: var(--night); }
 [data-finish="leather"] :is(.proof, .heritage, .visit),
 [data-finish="walnut"] :is(.heritage, .visit) {
   background-color: var(--surface);

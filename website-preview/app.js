@@ -46,7 +46,6 @@ const copy = {
     announcementPlayback: ['Pause announcements', 'Resume announcements'],
     slides: ['KEYSHOE AT PARKWAY PARADE', 'THE ART OF BAG RESTORATION', 'EXPERT SHOE REPAIRS', 'PRECISION KEY CUTTING', 'FINISHING THE KEY BY HAND'],
     groups: {shoe: 'Shoes', bag: 'Bags & leather', key: 'Keys & Remotes'},
-    count: n => n === 1 ? '1 service' : n === 0 ? 'No matching services' : n + ' services',
     options: 'View details',
     stages: ['Before', 'After'],
     example: 'AI illustration of a possible repair. Results vary by item.',
@@ -57,6 +56,8 @@ const copy = {
     parts: 'Parts & compatibility',
     timing: 'Estimated turnaround',
     choose: 'Choose a service',
+    pickup: 'Doorstep Pickup & Delivery',
+    pickupDraft: description => `Hello Keyshoe, I’d like to ask about doorstep pickup and delivery.\n\n${description}\n\nDo you cover my area? Could you let me know the available times and fees?`,
     other: 'Other service',
     missing: ['Please choose a service.', 'Please tell us what you need.'],
     draft: (service, description) => `Hello Keyshoe, I would like to enquire about ${service.toLowerCase()}.\n\n${description}\n\nCould you let me know the options, estimated price and turnaround time?`,
@@ -76,7 +77,6 @@ const copy = {
     announcementPlayback: ['หยุดแถบประกาศชั่วคราว', 'เลื่อนแถบประกาศต่อ'],
     slides: ['หน้าร้าน Keyshoe ที่ Parkway Parade', 'ศิลปะการฟื้นฟูกระเป๋า', 'งานซ่อมรองเท้าโดยช่างผู้ชำนาญ', 'ตัดกุญแจด้วยเครื่อง', 'ช่างเจียรเก็บขอบกุญแจ'],
     groups: {shoe: 'รองเท้า', bag: 'กระเป๋าและเครื่องหนัง', key: 'กุญแจและรีโมต'},
-    count: n => n ? n + ' บริการ' : 'ไม่พบบริการที่ตรงกับคำค้น',
     options: 'ดูรายละเอียด',
     stages: ['ก่อนซ่อม', 'หลังซ่อม'],
     example: 'ภาพจำลองสร้างด้วย AI ผลลัพธ์จริงขึ้นอยู่กับสภาพของแต่ละชิ้น',
@@ -87,6 +87,8 @@ const copy = {
     parts: 'อะไหล่และรุ่นที่รองรับ',
     timing: 'ระยะเวลาโดยประมาณ',
     choose: 'เลือกบริการ',
+    pickup: 'รับและส่งถึงบ้าน',
+    pickupDraft: description => `สวัสดี Keyshoe ขอสอบถามบริการรับและส่งถึงบ้าน\n\n${description}\n\nพื้นที่นี้มีบริการรับส่งไหม รบกวนแจ้งวันเวลาและค่าบริการด้วยค่ะ`,
     other: 'บริการอื่น ๆ',
     missing: ['กรุณาเลือกบริการ', 'กรุณาระบุสิ่งที่ต้องการ'],
     draft: (service, description) => `สวัสดี Keyshoe ขอสอบถามเกี่ยวกับบริการ${service}\n\n${description}\n\nรบกวนแจ้งตัวเลือก ราคา และระยะเวลาโดยประมาณได้ไหม ขอบคุณมาก`,
@@ -102,18 +104,16 @@ const copy = {
 
 let lang = initialLanguage();
 let strings = copy[lang];
-const grid = qs('#service-grid > .service-grid');
 const detail = qs('#detail-dialog');
 const quote = qs('#quote-dialog');
 const select = qs('#quote-service');
 const description = qs('#description');
 const form = qs('#quote-form');
 const result = qs('#quote-result');
-let filter = 'all';
 let activeService;
 let copyStatus = '';
 
-// Search both languages, even when the visitor changes the display language.
+// The menu links directly to each overview. Only the selected detail list needs cards.
 const categories = ['shoe', 'bag', 'key'];
 const guides = categories.map(category => {
   const overview = qs('#' + category + '-overview');
@@ -121,22 +121,6 @@ const guides = categories.map(category => {
   const list = overview.querySelector('.service-list');
   return {category, overview, article, list, grid: list.querySelector('.service-grid')};
 });
-const search = qs('#service-search');
-const clearSearch = qs('#clear-search');
-const normalise = value => value.normalize('NFC').toLowerCase().replace(/[-/&.,?!]+/g, ' ').trim();
-const categoryTerms = {
-  shoe: 'shoe repairs shoes ซ่อมรองเท้า',
-  bag: 'bag repairs bags handbag leather ซ่อมกระเป๋า เครื่องหนัง',
-  key: 'keys กุญแจ'
-};
-const searchText = new Map(services.map(service => {
-  const fields = [service.keywords, categoryTerms[service.category]];
-  for (const locale of ['en', 'th']) {
-    const {name, summary, options, materials} = service[locale];
-    fields.push(name, summary, ...options, materials);
-  }
-  return [service.id, normalise(fields.join(' '))];
-}));
 
 // Each sheet has four columns and three rows, apart from the buckle pair.
 // The bag comparison and key cutter reuse the original preview photography.
@@ -215,6 +199,60 @@ function setupPhotoStrip(gallery) {
   };
 }
 
+// Start with the selected examples. Reuse the album URLs without coupling the
+// animation to the galleries' current slides, counters or gestures.
+function setupServiceReel() {
+  const reel = qs('.service-reel');
+  const columns = {
+    shoe: {cover: '13.webp', ms: 1650},
+    bag: {cover: '06.webp', ms: 1450},
+    key: {cover: '01.webp', ms: 1850}
+  };
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tracks = [];
+  let visible = false;
+
+  for (const {article, category} of guides) {
+    const photos = [...article.querySelectorAll('.pair-frame img')];
+    if (!photos.length) continue;
+    const {cover, ms} = columns[category];
+    const first = Math.max(0, photos.findIndex(photo => new URL(photo.src).pathname.endsWith(cover)));
+    const ordered = [...photos.slice(first), ...photos.slice(0, first)];
+    const strip = document.createElement('div');
+    const images = ordered.map(photo => {
+      const img = new Image();
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.fetchPriority = 'low';
+      img.src = photo.src;
+      return img;
+    });
+    // Two repeated tiles cover the visible window when the loop wraps.
+    strip.append(...images, ...images.slice(0, 2).map(img => img.cloneNode()));
+    reel.append(strip);
+    const offset = 100 * images.length / strip.childElementCount;
+    const slide = strip.animate([
+      {transform: `translateY(-${offset}%)`}, {transform: 'translateY(0)'}
+    ], {duration: images.length * ms, iterations: Infinity, easing: 'linear'});
+    slide.pause();
+    slide.currentTime = 0;
+    tracks.push(slide);
+  }
+  function sync() {
+    for (const slide of tracks) {
+      if (visible && !motion.matches && !document.hidden && !document.documentElement.dataset.sample) slide.play();
+      else slide.pause();
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(reel);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+}
+
 // Each gallery fades independently, only while its frame is visible.
 function setupGallery(gallery) {
   const frame = gallery.querySelector('.pair-frame');
@@ -276,40 +314,18 @@ function setupGallery(gallery) {
 }
 
 function renderServices() {
-  const query = normalise(search.value);
-  const terms = query.split(/\s+/);
   const detailGuide = guides.find(guide => location.hash === '#' + guide.list.id);
-  const categoryFilter = detailGuide?.category ?? filter;
-  all('[data-filter]').forEach(button => {
-    const selected = button.dataset.filter === categoryFilter;
-    button.classList.toggle('selected', selected);
-    button.setAttribute('aria-pressed', selected);
-  });
-  const matches = services.filter(service =>
-    (categoryFilter === 'all' || categoryFilter === service.category) &&
-    terms.every(word => searchText.get(service.id).includes(word))
-  );
-  qs('#service-count').textContent = strings.count(matches.length);
-  clearSearch.hidden = !query && categoryFilter === 'all';
-  qs('#no-services').hidden = matches.length !== 0;
-  // Browsing shows summaries. Each list has its own URL, while search goes straight to cards.
-  grid.replaceChildren();
-  for (const guide of guides) {
-    const {category, overview, article, list} = guide;
-    const group = matches.filter(service => service.category === category);
-    overview.hidden = !!query || !group.length;
+  const active = detailGuide || guides.find(guide => location.hash === '#' + guide.article.id);
+  for (const {category, overview, article, list, grid} of guides) {
+    const link = qs('.service-menu a[href="#' + article.id + '"]');
+    if (active?.article === article) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+    overview.hidden = !!detailGuide && detailGuide.list !== list;
     article.hidden = !!detailGuide;
-    list.hidden = guide !== detailGuide;
-    guide.grid.replaceChildren();
-    if (!group.length || (!query && list.hidden)) continue;
-    const target = query ? grid : guide.grid;
-    if (query && categoryFilter === 'all') {
-      const heading = document.createElement('h3');
-      heading.className = 'group-heading';
-      heading.innerHTML = `${strings.groups[category]} <span>${group.length}</span>`;
-      grid.appendChild(heading);
-    }
-    for (const service of group) {
+    list.hidden = detailGuide?.list !== list;
+    grid.replaceChildren();
+    if (list.hidden) continue;
+    for (const service of services.filter(item => item.category === category)) {
       const {name, summary} = service[lang];
       const button = document.createElement('button');
       button.type = 'button';
@@ -326,14 +342,9 @@ function renderServices() {
         detail.showModal();
         detail.scrollTop = 0;
       };
-      target.appendChild(button);
+      grid.appendChild(button);
     }
   }
-}
-
-function setFilter(value) {
-  filter = value;
-  renderServices();
 }
 
 // Anchor the current history entry to the card that opened the list, even after scrolling.
@@ -343,49 +354,15 @@ for (const {article} of guides) {
     history.replaceState(history.state, '', '#' + article.id);
   });
 }
-// Preserve the previous filter on return from a list, including browser Back.
+// Reveal the destination before jumping, including when returning from a list.
 window.addEventListener('hashchange', event => {
   const target = document.getElementById(location.hash.slice(1));
-  const linked = guides.find(guide => guide.article === target || guide.list === target);
   const previous = new URL(event.oldURL).hash;
   const oldList = guides.find(guide => previous === '#' + guide.list.id);
-  if (!linked && !oldList) return;
-  if (linked) {
-    search.value = '';
-    if (filter !== linked.category) filter = 'all';
-  }
+  const linkedList = guides.find(guide => target === guide.list);
   renderServices();
-  if (linked && target === linked.list) {
-    target.querySelector('a').focus({preventScroll: true});
-  }
-  (target || oldList?.article)?.scrollIntoView();
-});
-
-function leaveGuide() {
-  if (guides.some(({list, article}) => [list.id, article.id].includes(location.hash.slice(1)))) {
-    history.replaceState(history.state, '', '#services');
-  }
-}
-search.oninput = () => {
-  leaveGuide();
-  renderServices();
-};
-clearSearch.onclick = () => {
-  leaveGuide();
-  search.value = '';
-  setFilter('all');
-  search.focus({preventScroll: true});
-};
-all('[data-filter]').forEach(button => button.onclick = () => {
-  leaveGuide();
-  setFilter(button.dataset.filter);
-  const guide = guides.find(item => item.category === filter);
-  if (guide && !guide.overview.hidden) guide.article.scrollIntoView({block: 'nearest'});
-});
-all('[data-filter-link]').forEach(link => link.onclick = () => {
-  search.value = '';
-  leaveGuide();
-  setFilter(link.dataset.filterLink);
+  if (linkedList) target.querySelector('a').focus({preventScroll: true});
+  if (oldList || linkedList) (target || oldList?.article)?.scrollIntoView();
 });
 
 function renderDetail() {
@@ -421,16 +398,27 @@ function renderEnquiry() {
     }
     select.appendChild(group);
   }
+  select.appendChild(new Option(strings.pickup, 'pickup'));
   select.appendChild(new Option(strings.other, 'other'));
   select.value = selected;
   if (!result.hidden) renderDraft();
   qs('#copy-status').textContent = strings[copyStatus] || '';
 }
 
-function openQuote(service = '') {
+function updateEnquiry() {
+  const pickup = select.value === 'pickup';
+  const mode = pickup ? 'pickup' : quote.dataset.mode;
+  for (const heading of all('[data-enquiry]')) heading.hidden = heading.dataset.enquiry !== mode;
+  qs('#pickup-note').hidden = !pickup;
+}
+select.addEventListener('change', updateEnquiry);
+
+function openQuote(service = '', mode = 'quote') {
+  quote.dataset.mode = mode;
   result.hidden = true;
   form.hidden = false;
   select.value = service;
+  updateEnquiry();
   description.value = '';
   copyStatus = '';
   qs('#copy-status').textContent = '';
@@ -438,7 +426,10 @@ function openQuote(service = '') {
   quote.scrollTop = 0;
 }
 
-all('[data-quote]').forEach(button => button.onclick = () => openQuote());
+all('[data-quote]').forEach(button => button.onclick = () => {
+  const action = button.dataset.quote;
+  openQuote(action === 'pickup' ? 'pickup' : '', action === 'chat' ? 'chat' : 'quote');
+});
 qs('#detail-quote').onclick = () => {
   detail.close();
   openQuote(activeService.id);
@@ -451,7 +442,9 @@ qs('#detail-quote').onclick = () => {
 });
 
 function renderDraft() {
-  qs('#draft').value = strings.draft(select.selectedOptions[0].text, description.value);
+  qs('#draft').value = select.value === 'pickup'
+    ? strings.pickupDraft(description.value.trim())
+    : strings.draft(select.selectedOptions[0].text, description.value.trim());
 }
 
 form.onsubmit = event => {
@@ -694,7 +687,7 @@ function renderLanguage() {
   all('[data-lang]').forEach(button => {
     button.setAttribute('aria-pressed', button.dataset.lang === lang);
   });
-  setFilter(filter);
+  renderServices();
   if (activeService) renderDetail();
   renderEnquiry();
   setSlide(slide);
@@ -727,5 +720,6 @@ all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(butto
 fitPreview();
 all('.guide-photos').forEach(setupPhotoStrip);
 all('.repair-pairs').forEach(setupGallery);
+setupServiceReel();
 renderLanguage();
 start();
