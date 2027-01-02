@@ -520,28 +520,21 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 .service-menu a[aria-current] { color: #fff; background: var(--link); border-color: var(--link); }
 .service-menu .service-symbol { display: none; }
 
-/* Satin finish on the navy workshop menu. All six buttons have a solid base. */
+/* Keep the original menu grid and corners, with a matte, opaque navy fill. */
 [data-workshop] .service-menu {
-  gap: 10px;
-  font: 500 15px/1.3 'Keyshoe Thai', system-ui, sans-serif;
+  font-family: 'Keyshoe Thai', system-ui, sans-serif;
+  font-weight: 500;
 }
 [data-workshop] .service-menu > :is(a,button) {
-  min-height: 60px;
-  padding: 8px 14px;
-  gap: 11px;
-  border: 0;
-  border-radius: 16px;
+  gap: 8px;
+  border-color: transparent;
   text-align: left;
   color: #fff;
-  background:
-    radial-gradient(ellipse 55% 145% at 4% 118%, #d8f3fa70, transparent 90%),
-    radial-gradient(ellipse 52% 155% at 100% -32%, #96e9f76e, transparent 89%),
-    linear-gradient(125deg, #385a76, #223e57 58%, #294962 80%, #253b53) #243f59;
-  box-shadow: inset 0 1px 0 #e6faff33, 0 3px 8px #01132826;
+  background: linear-gradient(115deg, #34536c, #29445c 65%, #2d4a62) #29445c;
 }
 [data-workshop] .service-menu [data-quote="chat"] {
   color: #12324a;
-  background: linear-gradient(123deg, #fff, #def1f6 68%, #eafaff) #eef8fc;
+  background: #e2eff5;
 }
 [data-workshop] .service-menu svg {
   display: block;
@@ -555,7 +548,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 [data-workshop] .service-menu :is(svg,img) { flex: none; }
 [data-workshop] .service-menu a[aria-current] {
-  background: linear-gradient(120deg, #cfedff, #90dafa) var(--link);
+  background: #a9ddf5;
   color: var(--night);
 }
 [data-workshop] .service-menu > :focus-visible {
@@ -563,28 +556,29 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  [data-workshop] .service-menu > * { transition: box-shadow .18s ease, transform .18s ease; }
+  [data-workshop] .service-menu > * { transition: border-color .18s ease, transform .18s ease; }
 }
 @media (hover: hover) {
-  [data-workshop] .service-menu > :hover {
-    box-shadow: inset 0 0 0 1px #cef3ff99, inset 0 0 28px #fff1, 0 4px 12px #01132842;
-  }
+  [data-workshop] .service-menu > :hover { border-color: #91c6e3; }
 }
 [data-workshop] .service-menu > :active {
-  box-shadow: inset 0 2px 10px #071e3738;
   transform: translateY(1px);
 }
+/* Match the old row heights even when a label wraps beside a new icon. */
+@container (min-width: 721px) {
+  [data-workshop] .service-menu { font-size: 15px; }
+  [data-workshop] .service-menu > :is(a,button) { min-height: 45px; padding-block: 1px; }
+}
 @container (max-width: 720px) {
-  [data-workshop] .service-menu { gap: 9px; font-size: 14px; }
   [data-workshop] .service-menu > :is(a,button) {
-    min-height: 58px;
-    padding: 8px 6px 8px 14px;
-    gap: 10px;
+    padding: 2px 6px 2px 12px;
     justify-content: flex-start;
   }
 }
+@container (max-width: 407px) {
+  [data-workshop]:lang(en) .service-menu > :is(a,button) { padding-block: 6px; }
+}
 @container (max-width: 374px) {
-  [data-workshop] .service-menu { font-size: 13px; gap: 7px; }
   [data-workshop] .service-menu > :is(a,button) { padding-inline: 10px 5px; gap: 7px; }
   [data-workshop] .service-menu :is(svg,img) { width: 21px; height: 21px; }
 }
