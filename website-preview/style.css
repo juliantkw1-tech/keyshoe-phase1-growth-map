@@ -581,7 +581,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 [data-workshop] .service-menu [data-quote="chat"] {
   border-color: transparent;
   color: var(--chat-ink, #12324a);
-  background: var(--chat-fill, #cadde7);
+  background: var(--chat-fill, #b8cdd9);
 }
 [data-workshop] .service-menu svg {
   display: block;
