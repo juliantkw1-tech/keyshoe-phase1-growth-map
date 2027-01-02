@@ -59,7 +59,7 @@ html[data-finish="walnut"] {
   background-image: linear-gradient(var(--veil),var(--veil)), var(--grain);
   background-size: auto, var(--grain-size) auto;
 }
-[data-finish] :is(.section:not(.results), .proof) {
+[data-finish] :is(.section, .proof) {
   background-color: var(--panel);
   background-image: linear-gradient(var(--panel-tint),var(--panel-tint)), var(--grain);
   background-size: auto, var(--grain-size) auto;

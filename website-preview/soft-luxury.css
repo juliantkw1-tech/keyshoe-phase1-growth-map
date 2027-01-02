@@ -68,7 +68,7 @@ html[data-finish="walnut"]:not([data-customize]) .pair-caption :is(button,.pair-
 html[data-finish="walnut"]:not([data-customize]) .pair-caption button:hover { color: var(--key); }
 html[data-finish="walnut"]:not([data-customize]) .guide-link:focus-visible { outline-color: var(--link); }
 html[data-finish="walnut"]:not([data-customize]) :is(.pair-frame,.service-photo,.detail-image) { background-color: var(--ice); }
-html[data-finish="walnut"]:not([data-customize]) :is(.tag,.story-caption,.detail-image > span:last-child:not(.tile)) { background: #35251fdb; }
+html[data-finish="walnut"]:not([data-customize]) .detail-image > span:last-child:not(.tile) { background: #35251fdb; }
 html[data-finish="walnut"]:not([data-customize]) .hero-pagination .pause { background: #35251f66; }
 html[data-finish="walnut"]:not([data-customize]) dialog::backdrop { background: #24160fb8; }
 
@@ -119,7 +119,7 @@ html[data-mood="soft"][data-finish] .proof {
   border: 0;
   box-shadow: inset 0 1px 0 #ffffff17, inset 0 -1px 0 #1020330e;
 }
-html[data-mood="soft"] .section:not(.results) {
+html[data-mood="soft"] .section {
   background:
     radial-gradient(ellipse 100% 540px at 0 0, var(--paper), transparent),
     linear-gradient(112deg,var(--panel),var(--ice));

@@ -30,7 +30,7 @@ html[data-grain][data-finish] :is(.header,footer,.story-copy,.visit,.hero-shade)
 }
 html[data-grain][data-finish] :is(.header,footer)::before { opacity: .68; }
 html[data-grain][data-finish] .proof { background: linear-gradient(105deg,#0a1120,#162237); }
-html[data-grain][data-finish] :is(.section,.results) {
+html[data-grain][data-finish] .section {
   background:
     linear-gradient(100deg,#091020c9,#15213699 68%,#1d2c4299),
     var(--grain) center top / var(--grain-size) auto repeat, var(--panel);

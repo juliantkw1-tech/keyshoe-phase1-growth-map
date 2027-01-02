@@ -525,12 +525,6 @@ qs('.pause').onclick = () => {
   start();
 };
 
-qs('#compare-range').oninput = event => {
-  const value = event.target.value;
-  qs('#before').style.clipPath = 'inset(0 ' + (100 - value) + '% 0 0)';
-  qs('#handle').style.left = value + '%';
-};
-
 let era = '1983';
 function showEra(key) {
   era = key;
@@ -568,7 +562,7 @@ function visibleSection() {
   const bottom = frame ? frame.bottom : window.innerHeight;
   // A linked section may start lower down when the browser reaches the end of the page.
   const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches('main > section, .service-guide, .service-list')) {
+  if (target?.matches('main > section, .service-guide, .service-list, #results')) {
     const rect = target.getBoundingClientRect();
     if (rect.top < bottom - 60 && rect.bottom > top) return target;
   }

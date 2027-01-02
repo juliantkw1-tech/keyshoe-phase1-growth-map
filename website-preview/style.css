@@ -156,27 +156,9 @@ h3{font-size:1.55rem;line-height:1.25}
 .section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:29px}
 .section-heading .eyebrow,.story-copy .eyebrow,.visit .eyebrow{margin-bottom:12px}
 .section-heading p{color:var(--copy);max-width:410px;font-size:16px}
-.results{background:var(--ice)}
-.compare-row{display:grid;grid-template-columns:1.55fr 1fr;gap:50px;align-items:center}
-.compare{height:410px;border-radius:9px;position:relative;overflow:hidden;background:#D5E6EE}
-.before,.after{position:absolute;inset:0;background-size:cover;background-position:center}
-.before{background-image:url('assets/before.jpg');clip-path:inset(0 52% 0 0)}
-.after{background-image:url('assets/after.jpg')}
-.tag{position:absolute;top:13px;background:#07243BDE;color:#fff;padding:8px 10px;font-size:11px;letter-spacing:1px}
-.before-tag{left:13px}
-.after-tag{right:13px}
-.handle{position:absolute;left:48%;top:0;height:100%;width:2px;background:white;display:grid;place-items:center;pointer-events:none}
-.handle span{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:var(--orange);color:var(--night);position:absolute;box-shadow:0 3px 8px #0004;font-size:24px}
-#compare-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
-.compare:focus-within{outline:3px solid var(--key);outline-offset:4px}
-.compare-copy h3{font-size:34px;margin:12px 0}
-.compare-copy p{color:var(--copy);margin-bottom:20px}
 .text-link{color:var(--link);display:inline-block;font-size:14px;font-weight:700;border-bottom:1px solid var(--key);padding-bottom:4px}
-.compare-copy small{display:block;margin-top:19px;color:var(--muted);font-size:12px;line-height:1.4}
-.heritage{display:grid;grid-template-columns:1fr 1.1fr;background:var(--navy);color:#F6FCFF}
-.story-photo{background:var(--night) url('assets/workshop.jpg') center/cover;min-height:490px;position:relative}
-.story-caption{position:absolute;bottom:14px;left:15px;right:15px;color:white;background:#031A2FB8;padding:10px;font-size:11px;line-height:1.5}
-.story-copy{padding:65px 9% 60px}
+.heritage{background:var(--navy);color:#F6FCFF}
+.story-copy{padding:65px 6% 60px}
 .story-copy .eyebrow,.visit .eyebrow{color:var(--sky)}
 .story-copy h2{font-size:clamp(2.6rem,4.2vw,4.5rem)}
 .story-copy p{margin:24px 0;color:var(--light)}
@@ -187,6 +169,13 @@ h3{font-size:1.55rem;line-height:1.25}
 .timeline-content{min-height:112px}
 .timeline-content strong{font-size:16px}
 .timeline-content p{margin:8px 0 0;font-size:14px}
+@container (min-width: 900px){
+  .story-copy{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto max-content auto auto;column-gap:7%;align-items:start}
+  .story-copy > h2{grid-column:1;grid-row:2 / 4}
+  .story-copy > p{grid-column:1;grid-row:4;margin-bottom:0}
+  .story-copy .timeline{grid-column:2;grid-row:2;margin:4px 0 18px}
+  .story-copy .timeline-content{grid-column:2;grid-row:3 / 5;min-height:0}
+}
 .craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .craft-photo{aspect-ratio:1.65;background:var(--navy) center/cover}
 .tools{background-image:url('assets/machinery.jpg')}
@@ -263,11 +252,6 @@ h1{font-size:clamp(42px,12.4cqw,70px);letter-spacing:-2.2px;margin:14px 0;line-h
 .section-heading p{margin-top:13px;font-size:15px}
 .eyebrow{font-size:10px;letter-spacing:1.7px}
 h2{font-size:38px;letter-spacing:-1.2px}
-.compare-row{grid-template-columns:1fr;gap:22px}
-.compare{height:auto;aspect-ratio:1.13}
-.compare-copy h3{font-size:29px}
-.heritage{grid-template-columns:1fr}
-.story-photo{min-height:320px}
 .story-copy{padding:36px 6%}
 .story-copy h2{font-size:42px}
 .story-copy p{margin:18px 0}
@@ -392,7 +376,7 @@ html:lang(th) {
   --thai-display: 'Keyshoe Thai Serif', 'Noto Serif Thai', 'Thonburi', 'Leelawadee UI', Tahoma, serif;
   font-family: var(--thai);
 }
-:lang(th) :is(.previewbar, .kicker, .eyebrow, .hero-since span, .hero-caption, .tag) {
+:lang(th) :is(.previewbar, .kicker, .eyebrow, .hero-since span, .hero-caption) {
   letter-spacing: normal;
 }
 
