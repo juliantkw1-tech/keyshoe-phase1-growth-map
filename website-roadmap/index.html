@@ -16,13 +16,16 @@
 .actions .primary{color:#153c32;padding:9px 13px;border-radius:9px}
 .actions a:hover,.demo a:hover,.guide-links a:hover,.cb a:hover{text-decoration:underline;text-underline-offset:4px}
 .actions .primary:hover{text-decoration:none}
-.demo{padding:8px 20px;margin:12px 0 0;gap:20px}
+.demo{padding:8px 20px;margin:12px 0 0;gap:0 20px}
 .demo a{min-height:44px}
 .demo b{font-size:15px;margin-right:auto}
 .preview-variant{display:flex;align-items:center;gap:16px}
 .preview-variant strong{display:flex;align-items:center;gap:8px;font-size:14px}
 .preview-variant strong::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--swatch)}
 .preview-variant + .preview-variant{border-left:1px solid #dce1db;padding-left:20px}
+.saved-reel{flex-basis:100%;display:flex;align-items:center;gap:16px;border-top:1px solid #e7ebe5;color:#52685e;font-size:13px}
+.saved-reel span{margin-right:auto;padding-block:8px;line-height:1.4;text-wrap:balance}
+.saved-reel a{white-space:nowrap}
 #photo-checklist:target,#inspiration:target{border-color:#407155}
 #collection{width:min(1240px,96vw);max-width:none;padding:0;overflow:hidden;height:min(950px,93vh);height:min(950px,93dvh);max-height:100dvh}
 body:has(dialog[open]){overflow:hidden}
@@ -325,6 +328,11 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
   <strong>Walnut</strong>
   <a id="walnut-mobile" href="../website-preview/?view=mobile&amp;lang=en&amp;v=7d336ea&amp;theme=walnut" target="_blank" rel="noopener" aria-label="Walnut mobile preview">Mobile ↗</a>
   <a href="../website-preview/?view=desktop&amp;lang=en&amp;v=7d336ea&amp;theme=walnut" target="_blank" rel="noopener" aria-label="Walnut desktop preview">Desktop ↗</a>
+ </div>
+ <div class="saved-reel" id="saved-reel">
+  <span>Saved preview · Scrolling service photos</span>
+  <a href="../website-preview/?view=mobile&amp;lang=en&amp;reel=1#services" target="_blank" rel="noopener" aria-label="Navy preview with scrolling service photos">Navy ↗</a>
+  <a href="../website-preview/?view=mobile&amp;lang=en&amp;theme=walnut&amp;reel=1#services" target="_blank" rel="noopener" aria-label="Walnut preview with scrolling service photos">Walnut ↗</a>
  </div>
 </nav>
 <section aria-label="Project resources" class="library">

@@ -202,7 +202,10 @@ function setupPhotoStrip(gallery) {
 // Start with the selected examples. Reuse the album URLs without coupling the
 // animation to the galleries' current slides, counters or gestures.
 function setupServiceReel() {
-  const reel = qs('.service-reel');
+  const reel = document.createElement('div');
+  reel.className = 'service-reel';
+  reel.setAttribute('aria-hidden', 'true');
+  qs('#services').prepend(reel);
   const columns = {
     shoe: {cover: '13.webp', ms: 1650},
     bag: {cover: '06.webp', ms: 1450},
@@ -731,6 +734,6 @@ all('[data-lang]').forEach(button => button.onclick = () => changeLanguage(butto
 fitPreview();
 all('.guide-photos').forEach(setupPhotoStrip);
 all('.repair-pairs').forEach(setupGallery);
-setupServiceReel();
+if (params.get('reel') === '1') setupServiceReel();
 renderLanguage();
 start();
