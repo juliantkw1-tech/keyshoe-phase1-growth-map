@@ -443,8 +443,8 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 }
 
 /* Service catalogue */
-/* Only the main navy layout uses Julian's workshop. Keep the image sized to
-   the live heading and menu, including when translated text wraps. */
+/* Both main themes size Julian's workshop to the heading and menu,
+   including when translated text wraps. */
 [data-workshop] .services-intro {
   position: relative;
   isolation: isolate;
@@ -539,42 +539,49 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 .service-menu a[aria-current] { color: #fff; background: var(--link); border-color: var(--link); }
 .service-menu .service-symbol { display: none; }
 
-/* Keep the original menu grid and corners, with a matte, opaque navy fill. */
+/* Both palettes use the same opaque buttons and highlight positions. */
 [data-workshop] .service-menu {
+  --slope: #2a4a64, #19354e 18%, #0b2034 32% 86%, #122a41;
+  --oval: #0a1f34 44%, #122b42 66%, #2b4962 96%;
+  --band-light: #31566e;
+  --band: #172f47, #0a1e31 30% 70%, #152e44;
+  --corner-light: #2a4965;
+  --corner: #1e3c55, #10273e 31%, #0e2339 45% 85%, #142f46;
+  --soft-light: #304d66;
+  --soft: #1b344d, #0f243b 45% 55%, #18314a;
   font-family: 'Keyshoe Thai', system-ui, sans-serif;
   font-weight: 500;
 }
 [data-workshop] .service-menu > :is(a,button) {
   gap: 8px;
-  border-color: #5c7c9544;
+  border-color: var(--menu-border, #5c7c9544);
   text-align: left;
   color: #fff;
-  background: #0a1f34;
+  background: var(--menu-fill, #0a1f34);
 }
 /* Five matte finishes share a dark area under the text. */
 [data-workshop] .service-menu [data-shade="slope"] {
-  background-image: linear-gradient(100deg, #2a4a64, #19354e 18%, #0b2034 32% 86%, #122a41);
+  background-image: linear-gradient(100deg, var(--slope));
 }
 [data-workshop] .service-menu [data-shade="oval"] {
-  background-image: radial-gradient(ellipse 68% 108% at 59% 50%,
-    #0a1f34 44%, #122b42 66%, #2b4962 96%);
+  background-image: radial-gradient(ellipse 68% 108% at 59% 50%, var(--oval));
 }
 [data-workshop] .service-menu [data-shade="band"] {
-  background-image: radial-gradient(ellipse 36% 135% at 0 60%, #31566e, transparent 97%),
-    linear-gradient(#172f47, #0a1e31 30% 70%, #152e44);
+  background-image: radial-gradient(ellipse 36% 135% at 0 60%, var(--band-light), transparent 97%),
+    linear-gradient(var(--band));
 }
 [data-workshop] .service-menu [data-shade="corner"] {
-  background-image: radial-gradient(ellipse 56% 120% at 4% 8%, #2a4965, transparent 70%),
-    linear-gradient(100deg, #1e3c55, #10273e 31%, #0e2339 45% 85%, #142f46);
+  background-image: radial-gradient(ellipse 56% 120% at 4% 8%, var(--corner-light), transparent 70%),
+    linear-gradient(100deg, var(--corner));
 }
 [data-workshop] .service-menu [data-shade="soft"] {
-  background-image: radial-gradient(ellipse 36% 145% at 0 50%, #304d66, transparent),
-    linear-gradient(#1b344d, #0f243b 45% 55%, #18314a);
+  background-image: radial-gradient(ellipse 36% 145% at 0 50%, var(--soft-light), transparent),
+    linear-gradient(var(--soft));
 }
 [data-workshop] .service-menu [data-quote="chat"] {
   border-color: transparent;
-  color: #12324a;
-  background: #e2eff5;
+  color: var(--chat-ink, #12324a);
+  background: var(--chat-fill, #cadde7);
 }
 [data-workshop] .service-menu svg {
   display: block;
@@ -589,7 +596,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
 [data-workshop] .service-menu :is(svg,img) { flex: none; }
 [data-workshop] .service-menu a[aria-current] {
   border-color: transparent;
-  background: #a9ddf5;
+  background: var(--menu-selected, #a9ddf5);
   color: var(--night);
 }
 [data-workshop] .service-menu > :focus-visible {
@@ -600,7 +607,7 @@ html:lang(th) dialog :is(textarea,select) { line-height: 1.6; }
   [data-workshop] .service-menu > * { transition: border-color .18s ease, transform .18s ease; }
 }
 @media (hover: hover) {
-  [data-workshop] .service-menu > :hover { border-color: #91c6e3; }
+  [data-workshop] .service-menu > :hover { border-color: var(--menu-hover, #91c6e3); }
 }
 [data-workshop] .service-menu > :active {
   transform: translateY(1px);
