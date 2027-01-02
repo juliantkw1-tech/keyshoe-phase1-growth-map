@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyshoe · เปรียบเทียบสีปุ่มบริการซ่อมรองเท้า</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c1a27;color:#f6f5f1;font:16px Arial,'Keyshoe Thai',Tahoma,sans-serif}
+h1,h2,h3,p{margin:0}button{font:inherit;border:0;background:none;color:inherit;padding:0;cursor:pointer}
+button:focus-visible{outline:3px solid #83d7f9;outline-offset:3px}
+main{max-width:1520px;margin:auto;padding:16px 28px 24px}
+header,header div,h2,.copy,.choices button{display:flex;align-items:center}
+header{gap:16px;justify-content:space-between;border-bottom:1px solid #304557;padding-bottom:15px}
+header div{gap:22px}
+header img{width:134px}
+h1{font-weight:400;font-size:23px;padding-left:22px;border-left:1px solid #456073}
+header nav,.preset-intro{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}
+a{color:#94ddff;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+.preset-intro{justify-content:space-between;padding-top:12px;gap:6px 14px}
+.preset-intro h2{font:700 21px/1.4 'Keyshoe Thai',Arial,sans-serif;padding:0}
+.preset-intro p{color:#b9d0df;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+section{container-type:inline-size;--screen:844px}
+h2{gap:12px;font:400 23px Georgia,serif;padding:16px 0 13px}
+h2 span{color:#83d7f9;font:700 13px Arial;letter-spacing:.1em}
+.copy{width:100%;justify-content:center;gap:9px;min-height:46px;margin-top:5px;border-radius:6px;color:#d0e4f1;font:15px Consolas,monospace}
+.copy:hover,.choices button:hover{background:#182f43}
+.copy:before,.choices button:before{content:"";display:block;width:21px;height:21px;border-radius:50%;background:var(--bg);border:1px solid #ffffff50}
+.copy svg{color:#91bed5}.choices{display:none}
+@font-face {
+  font-family: 'Keyshoe Thai';
+  src: url('../../website-preview/assets/fonts/NotoSansThai-Regular.ttf') format('truetype');
+  unicode-range: U+0E00-0E7F;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Keyshoe Thai';
+  src: url('../../website-preview/assets/fonts/NotoSansThai-Bold.ttf') format('truetype');
+  unicode-range: U+0E00-0E7F;
+  font-weight: 700;
+  font-display: swap;
+}
+.service-guide {
+  --inset: clamp(12px, 3.7cqw, 24px);
+  --gap: clamp(8px, calc(var(--screen) * .019), 18px);
+  --guide-paper: #fffdfa;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+
+  overflow: auto;
+  background: var(--guide-paper);
+  color: #122f46;
+  border: 1px solid #afc4cf;
+  border-radius: 12px;
+  box-shadow: 0 8px 22px #061a3026;
+}
+.service-guide .guide-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: calc(var(--gap) * .65) var(--inset) max(18px, calc(var(--gap) * 2.1));
+  color: #fff;
+  font-family: var(--thai, system-ui, sans-serif);
+  font-size: clamp(20px, 3cqw, 24px);
+  font-weight: 600;
+  line-height: 1.4;
+  background: linear-gradient(to bottom, #0c253b, #1d405b 36%, #536d82 59%, #b5c4cc 80%, var(--guide-paper));
+}
+.service-guide .guide-heading svg {
+  width: auto;
+  height: 1.4em;
+}
+.guide-intro {
+  font-size: clamp(14px, 3.9cqw, 18px);
+  font-weight: 600;
+  color: #08628a;
+  text-align: center;
+  line-height: 1.5;
+  text-wrap: balance;
+  padding: var(--gap) var(--inset) 0;
+}
+.guide-photos {
+  margin: calc(var(--gap) * .4) var(--inset) 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fffdfa;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+
+}
+.guide-track {
+  --gutter: 4px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 2 * var(--gutter)) / 3);
+  grid-template-rows: minmax(0,1fr);
+  gap: var(--gutter);
+  height: min(28cqw, calc(var(--screen) * .135));
+  pointer-events: none;
+}
+.guide-track > * {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  background: white;
+  border-radius: 5px;
+}
+.guide-track .tile:not(.original) { width: max(103cqw, 103cqh); }
+/* Fit each silhouette independently of the phone or desktop tile proportions. */
+.guide-track img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--fit);
+  height: auto;
+  transform: translate(-50%, calc(-1 * var(--focus)));
+}
+.guide-menu {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: calc(var(--gap) * .62) 10px;
+  margin: 0;
+  padding: calc(var(--gap) * .8) var(--inset) calc(var(--gap) * 1.2);
+  font-size: clamp(13px, 3.5cqw, 17px);
+  line-height: 1.45;
+}
+.guide-menu li { display: flex; align-items: baseline; gap: 7px; }
+.guide-menu li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ed7923;
+  flex: none;
+  align-self: flex-start;
+  margin-top: .48em;
+}
+.repair-pairs {
+  width: min(calc(100% - 2 * var(--inset)), calc(var(--screen) * .41));
+  justify-self: center;
+}
+.pair-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #eaf2f5;
+  border-radius: 6px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+
+}
+.pair-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  visibility: hidden;
+  pointer-events: none;
+}
+.pair-frame img.previous { visibility: visible; }
+.pair-frame img.current { visibility: visible; z-index: 1; }
+.pair-caption {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #455f72;
+  margin-top: 3px;
+}
+.pair-caption span:first-child { margin-right: auto; }
+.pair-count { font-variant-numeric: tabular-nums; color: #0c253b; font-weight: 600; }
+.pair-caption button {
+  width: 34px;
+  height: 32px;
+  touch-action: manipulation;
+  display: grid;
+  place-items: center;
+  color: #0c253b;
+  background: none;
+}
+.pair-caption button:hover { color: #0076a9; }
+.pair-caption button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: rotate(45deg);
+}
+.pair-caption .pair-prev::before { transform: rotate(-135deg); }
+.guide-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 46px;
+  background: var(--bg);
+  color: var(--fg);
+  font-size: clamp(14px,3.85cqw,17px);
+  font-weight: 700;
+  padding: 8px;
+  margin: 4px var(--inset) var(--gap);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.guide-link:active{filter:brightness(.94)}
+.pair-caption button{pointer-events:none}
+@container(max-width:323px){.guide-menu{gap:8px 4px;font-size:clamp(11px,3.85cqw,12.4px)}.guide-menu li{gap:4px}.guide-menu li:before{width:5px;height:5px}}
+@media(max-width:1300px){main{max-width:840px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header img{width:106px}h1{font-size:20px}header p{font-size:12px}}
+@media(max-width:700px){
+main{max-width:410px;padding:12px 14px}
+header{flex-direction:column;gap:5px;padding-bottom:8px}
+header div{gap:10px}header img{width:25vw;max-width:100px}h1{font-size:clamp(14px,4.5vw,18px);padding-left:10px}
+.grid>section:not(.active){display:none}
+.grid{grid-template-columns:1fr}
+.grid h2{display:none}
+header nav,.preset-intro{font-size:13px}
+.preset-intro{padding-top:0}
+.preset-intro h2{font-size:18px}
+.preset-intro p{order:1;width:100%}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);margin:10px 0;gap:3px}
+.choices button{flex-direction:column;gap:6px;padding:6px 0;border-radius:6px;font-size:clamp(11px,3.2vw,13px);color:#cadce7}
+.choices button[aria-pressed=true]{background:#1d3549;box-shadow:inset 0 0 0 1px #80cbed;color:#fff}
+.service-guide{--gap:clamp(9px,1.55dvh,15px)}
+}
+</style>
+<link rel="stylesheet" href="picker.css">
+<main>
+<header>
+ <div><img src="../../website-preview/assets/keyshoe.svg" alt="Keyshoe"><h1>สีปุ่มบริการซ่อมรองเท้า</h1></div>
+ <nav aria-label="เมนูสีปุ่ม">
+  <a href="../index.html#button-colours">← โรดแมป</a>
+  <a href="#custom-colour">เลือกสีเอง</a>
+  <a href="#presets">เทียบ 4 สี</a>
+ </nav>
+</header>
+<div id="custom-colour"></div>
+<div class="preset-intro" id="presets">
+ <h2>เปรียบเทียบ 4 สี</h2>
+ <p>แตะปุ่มหรือรหัสสีเพื่อคัดลอก</p>
+ <a href="comparison.png" target="_blank" rel="noopener">ดูภาพขนาดเต็ม ↗</a>
+</div>
+<div class="choices" role="group" aria-label="เลือกสีปุ่ม"></div>
+<div class="grid"></div>
+</main>
+<template>
+<section>
+<h2><span></span></h2>
+
+<article lang="en" class="service-guide">
+  <h3 class="guide-heading">
+    <svg aria-hidden="true" width="52" height="32" viewBox="0 0 52 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 22c0-5 1-11 2-14a1.6 1.6 0 0 1 2.7-.6c4.7 5.2 10.7 3 13.2-2.1a2 2 0 0 1 3-.8l11.2 8.9c2.7 2.1 5.5 2.7 8.6 3.2 3.2.5 5.3 2.2 5.3 5.4"/>
+      <path d="M4 15c6.7 0 9 2.9 10.5 7M25.5 6l-3.3 4M30 9.5l-3.3 4M34.4 13l-3.2 3.9"/>
+      <path d="M3 22h16c8.7 0 15.8 3.8 30 0v2.8c0 4.5-16.8 4.8-25.5 3.5-6.2-.9-12.8-.3-18.5-.3a2 2 0 0 1-2-2Z" stroke="#8fe1ff"/>
+    </svg>
+    <span>Shoe Repairs</span>
+  </h3>
+  <div class="guide-photos">
+    <div class="guide-track" aria-hidden="true">
+      <span style="--fit:min(114cqw,168cqh);--focus:54%"><img src="../../website-preview/assets/shoe-types/03.webp" alt=""></span>
+      <span style="--fit:min(96cqw,130cqh);--focus:50%"><img src="../../website-preview/assets/shoe-types/04.webp" alt=""></span>
+      <span style="--fit:min(94cqw,138cqh);--focus:50%"><img src="../../website-preview/assets/shoe-types/05.webp" alt=""></span>
+    </div>
+  </div>
+  <p class="guide-intro">We repair all types of shoes</p>
+  <ul class="guide-menu">
+    <li>Soles &amp; heels</li>
+    <li>Gluing &amp; stitching</li>
+    <li>Linings &amp; insoles</li>
+    <li>Buckles &amp; eyelets</li>
+    <li>Leather &amp; colour</li>
+    <li>Cleaning &amp; polishing</li>
+  </ul>
+  <div class="repair-pairs" role="group" aria-label="Shoe repair examples and comparisons">
+    <div class="pair-frame">
+      <img src="../../website-preview/assets/shoe-gallery/03.webp" alt="Sandal soles, before and after" width="1200" height="900" class="current">
+    </div>
+    <div class="pair-caption">
+      <span>Our Work Samples</span>
+      <button type="button" disabled class="pair-prev" aria-label="Previous comparison"></button>
+      <span class="pair-count">13 / 20</span>
+      <button type="button" disabled class="pair-next" aria-label="Next comparison"></button>
+    </div>
+  </div>
+  <button type="button" class="guide-link">
+    <span>View all shoe services</span>
+    <svg width="21" height="20" viewBox="0 0 21 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h16m-6-6 6 6-6 6"/></svg>
+  </button>
+</article>
+<button type="button" class="copy"><span aria-live="polite"></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1v1"/></svg></button>
+</section>
+</template>
+<script>
+const colours=[
+ ['Deep Navy','#193A54','#fff'],
+ ['Mist Blue','#C8E4F1','#0C253B'],
+ ['Muted Teal','#25665F','#fff'],
+ ['Warm Sand','#E6CFAB','#0C253B']
+];
+async function copyHex(code){
+ try{await navigator.clipboard.writeText(code);return true}catch{
+  const t=document.createElement('textarea');t.value=code;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();
+  try{return document.execCommand('copy')}catch{return false}finally{t.remove()}
+ }
+}
+colours.forEach(([name,bg,fg],i)=>{
+ const card=document.querySelector('template').content.firstElementChild.cloneNode(true);
+ const tab=document.createElement('button');tab.textContent=name;tab.style.setProperty('--bg',bg);
+ tab.setAttribute('aria-pressed',i===0);tab.onclick=()=>{
+  document.querySelectorAll('.choices button').forEach(btn=>btn.setAttribute('aria-pressed',btn===tab));
+  document.querySelectorAll('.grid>section').forEach(s=>s.classList.toggle('active',s===card));
+ };
+ document.querySelector('.choices').append(tab);
+ if(!i)card.classList.add('active');
+ card.style.setProperty('--bg',bg);card.style.setProperty('--fg',fg);
+ card.querySelector('h2 span').textContent='0'+(i+1);card.querySelector('h2').append(name);
+ const label=card.querySelector('.copy span');label.textContent=bg;let timer;
+ for(const btn of card.querySelectorAll('.copy,.guide-link')){
+  btn.title='คัดลอก '+bg;
+  btn.setAttribute('aria-label','คัดลอกสี '+name+' '+bg);
+  btn.onclick=async()=>{
+   const ok=await copyHex(bg);clearTimeout(timer);
+   label.textContent=bg;
+   if(ok){label.textContent='คัดลอกแล้ว  '+bg;timer=setTimeout(()=>label.textContent=bg,1600)}
+   else{const r=document.createRange();r.selectNodeContents(label);getSelection().removeAllRanges();getSelection().addRange(r)}
+  }
+ }
+ document.querySelector('.grid').append(card);
+});
+</script>
+<script src="picker.js"></script>
+</html>

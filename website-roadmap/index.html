@@ -26,6 +26,23 @@
 .saved-reel{flex-basis:100%;display:flex;align-items:center;gap:16px;border-top:1px solid #e7ebe5;color:#52685e;font-size:13px}
 .saved-reel span{margin-right:auto;padding-block:8px;line-height:1.4;text-wrap:balance}
 .saved-reel a{white-space:nowrap}
+#button-colours{display:flex;align-items:center;gap:14px;margin-top:12px;padding:13px 20px;border:1px solid #dce1db;border-radius:15px;background:white;scroll-margin-top:16px}
+#button-colours h2{font-size:15px;letter-spacing:normal;margin:0 0 5px}
+#button-colours p{margin:0;font-size:13px;line-height:1.5;color:#52685e}
+#button-colours .actions{margin-left:auto;gap:0 18px}
+#button-colours .actions a{white-space:nowrap}
+.colour-thumbnail img{display:block;width:100px;height:auto;border-radius:6px}
+@media(max-width:850px){
+ #button-colours{display:grid;grid-template-columns:auto 1fr;gap:9px 12px;padding:14px 15px 9px}
+ #button-colours .actions{grid-column:1/-1;justify-content:space-between;margin:0;gap:0 8px}
+ .colour-thumbnail img{width:80px}
+}
+@media(max-width:380px){
+ #button-colours{padding-inline:10px}
+ #button-colours .actions a{font-size:12px}
+ #button-colours .actions .primary{padding-inline:8px}
+ .colour-thumbnail img{width:65px}
+}
 #photo-checklist:target,#inspiration:target{border-color:#407155}
 #collection{width:min(1240px,96vw);max-width:none;padding:0;overflow:hidden;height:min(950px,93vh);height:min(950px,93dvh);max-height:100dvh}
 body:has(dialog[open]){overflow:hidden}
@@ -335,6 +352,20 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #a8
   <a href="../website-preview/?view=mobile&amp;lang=en&amp;theme=walnut&amp;reel=1#services" target="_blank" rel="noopener" aria-label="Walnut preview with scrolling service photos">Walnut ↗</a>
  </div>
 </nav>
+<section id="button-colours" lang="th" aria-labelledby="colour-title">
+ <a class="colour-thumbnail" href="button-colours/comparison.png" target="_blank" rel="noopener">
+  <img src="button-colours/comparison.png" alt="เปิดภาพเปรียบเทียบสีปุ่มบริการทั้ง 4 สี" width="1520" height="940">
+ </a>
+ <div>
+  <h2 id="colour-title">สีปุ่มบริการ <span lang="en">· Shoe Repairs</span></h2>
+  <p>ลองสีบนปุ่มแล้วคัดลอกรหัส HEX</p>
+ </div>
+ <div class="actions">
+  <a class="primary" href="button-colours/index.html" target="_blank" rel="noopener">เลือกสีเอง ↗</a>
+  <a href="button-colours/index.html#presets" target="_blank" rel="noopener">เทียบ 4 สี ↗</a>
+  <a href="button-colours/comparison.png" target="_blank" rel="noopener">เปิดภาพใหญ่ ↗</a>
+ </div>
+</section>
 <section aria-label="Project resources" class="library">
 <section class="resource" id="inspiration" aria-labelledby="design-heading">
  <img src="../website-preview/assets/service-1.jpg" alt="">
